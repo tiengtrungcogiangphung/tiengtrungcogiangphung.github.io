@@ -7,7 +7,7 @@ window.TTGP = {
 
   // Địa chỉ "Ứng dụng web" lấy từ Google Apps Script (bắt đầu bằng https://script.google.com/...).
   // Để trống '' = CHẾ ĐỘ THỬ: ai cũng vào học được, điểm không gửi về cho cô.
-  mayChu: '',
+  mayChu: 'https://script.google.com/macros/s/AKfycby6eyk84EkaBZeAespcQ7hnXrbidb2L8atpS1dY3nye9prXQim38QNLpoVkyvIMXV6HnQ/exec',
 
   // Thông tin liên hệ ở cuối trang (để trống '' thì mục đó không hiện):
   zalo: '',        // ví dụ: '0912345678'
