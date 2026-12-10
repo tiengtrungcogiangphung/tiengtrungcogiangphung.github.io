@@ -161,6 +161,10 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 .b-red{background:var(--red);color:#fff;justify-content:center;margin-top:4px}.b-red:hover{background:var(--redd)}.b-red:disabled{opacity:.6;cursor:wait}
 .lmsg{min-height:24px;font-size:15px;color:var(--red);text-align:center}
 .demo{margin-top:16px;font-size:14px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+.khoa-h{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:6px 16px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding:10px 0 10px;margin-top:6px}
+.khoa-h h3{font-size:22px;font-weight:800}.kprog{font-size:15px;color:var(--muted)}.kprog b{color:var(--red)}
+.game.locked .face{filter:grayscale(.9) brightness(.9)}.game.locked{background:var(--paper)}
+.lockp{color:var(--muted)!important}.donel{background:#176638!important}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:18px}
 </style>
 <section class="band" id="tro-choi">
@@ -172,7 +176,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
       </div>
       <div class="tools" id="tools">
         <div class="chips" role="group" aria-label="Lọc theo cấp độ" id="chips"></div>
-        <input class="search" id="q" type="search" placeholder="Tìm: bộ Nhân, 人, rén…" aria-label="Tìm trò chơi">
+        <input class="search" id="q" type="search" placeholder="Tìm: bài 1, bộ Nhân, 人…" aria-label="Tìm bài học">
       </div>
     </div>
     <div class="games" id="games"></div>
@@ -273,7 +277,8 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 /* Nội dung website (tên, liên hệ, danh sách bài) nằm trong file cau-hinh.js */
 const SITE=window.TTGP||{ten:'Tiếng Trung Cô Giang Phùng',GAMES:[]};
 const GAMES=SITE.GAMES||[];
-const tk=window.TK||{canDangNhap:()=>false,phien:()=>null,khoaTienDo:()=>'ttgp-tien-do',guiHangCho:()=>Promise.resolve('ok'),dangXuat(){}};
+const tk=window.TK||{canDangNhap:()=>false,phien:()=>null,khoaTienDo:()=>'ttgp-tien-do',guiHangCho:()=>Promise.resolve('ok'),dangXuat(){},VONG:[0,1,2,3,5],soVongQua:()=>0,hoanThanh:()=>false,coKhoa:()=>true,moKhoa:()=>true,baiTruoc:()=>null};
+const KHOA=SITE.KHOA||[];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -282,25 +287,36 @@ let P=load(),level='Tất cả';
 
 $('siteName').textContent=SITE.ten;$('yr').textContent=new Date().getFullYear();
 const ready=GAMES.filter(g=>g.san);
-$('facts').innerHTML=`<div><b>${ready.length}</b>bài học</div><div><b>${ready.reduce((a,g)=>a+(g.tu||0),0)}</b>từ vựng</div><div><b>HSK 1–2</b>cấp độ</div>`;
+const khoaCuaEm=()=>KHOA.filter(k=>tk.coKhoa(k.ma));
+function facts(){const ks=khoaCuaEm(),gs=ready.filter(g=>ks.some(k=>k.ma===g.khoa));$('facts').innerHTML=`<div><b>${ks.length}</b>khóa học</div><div><b>${gs.length}</b>bài học</div><div><b>${gs.reduce((a,g)=>a+(g.tu||0),0)}</b>từ vựng</div>`}
 
-const LEVELS=['Tất cả','HSK 1','HSK 2'];
-function chips(){$('chips').innerHTML=LEVELS.map(l=>`<button class="chip" aria-pressed="${l===level}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}
+function chips(){const ks=khoaCuaEm();$('chips').hidden=ks.length<2;$('chips').innerHTML=['Tất cả',...ks.map(k=>k.ma)].map(l=>`<button class="chip" aria-pressed="${l===level}" data-l="${esc(l)}">${esc(l==='Tất cả'?l:(KHOA.find(k=>k.ma===l)||{}).ten||l)}</button>`).join('')}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;level=b.dataset.l;chips();render()});
 $('q').addEventListener('input',render);
 
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 function render(){
-  const q=norm($('q').value.trim());
-  const list=GAMES.filter(g=>(level==='Tất cả'||g.cap.includes(level))&&(!q||norm([g.bai?'bai '+g.bai:'',g.ten,g.bo,g.han,g.cap.join(' ')].join(' ')).includes(q)));
-  $('games').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Chưa có trò chơi phù hợp. Thử từ khóa khác nhé.</div>';
+  const q=norm($('q').value.trim()),ks=khoaCuaEm().filter(k=>level==='Tất cả'||k.ma===level);
+  if(!ks.length){$('games').innerHTML='<div class="empty">Tài khoản của em chưa được mở khóa học nào. Em nhắn cô Giang Phùng nhé.</div>';return}
+  let html='';
+  for(const k of ks){
+    const all=GAMES.filter(g=>g.khoa===k.ma),list=all.filter(g=>!q||norm([g.bai?'bai '+g.bai:'',g.ten,g.bo,g.han,k.ten].join(' ')).includes(q));
+    if(!list.length)continue;
+    const xong=all.filter(g=>g.san&&tk.hoanThanh(g.id)).length,co=all.filter(g=>g.san).length;
+    html+=`<div class="khoa-h"><div><h3>${esc(k.ten)}</h3>${k.moTa?`<span class="small">${esc(k.moTa)}</span>`:''}</div><span class="kprog">Đã hoàn thành <b>${xong}/${co}</b> bài</span></div>`+list.map(card).join('');
+  }
+  $('games').innerHTML=html||'<div class="empty">Chưa có bài phù hợp. Thử từ khóa khác nhé.</div>';
 }
 function card(g){
-  const p=P[g.id],inner=`<div class="face" style="--c:${esc(g.mau)}">${g.san?'':'<span class="soonlbl">Sắp ra mắt</span>'}<span class="han">${esc(g.han)}</span></div>
-   <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta"><span class="han">${esc(g.bo)}</span>${g.san?` · ${g.tu} từ · ${g.vong} vòng chơi`:''}</div>
-   <div class="tags">${g.cap.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>
-   ${g.san?(p?`<div class="prog">Đã chơi ${p.luot} lượt · Tốt nhất ${p.best}%<div class="bar"><i style="width:${Math.min(100,p.best)}%"></i></div></div>`:'<div class="prog">▶ Bắt đầu chơi</div>'):''}</div>`;
-  return g.san?`<a class="game" href="${esc(g.file)}">${inner}</a>`:`<div class="game soon" aria-disabled="true">${inner}</div>`;
+  const open=g.san&&tk.moKhoa(g),truoc=tk.baiTruoc(g),n=tk.soVongQua(g.id),V=tk.VONG.length,done=g.san&&tk.hoanThanh(g.id);
+  const lbl=!g.san?'<span class="soonlbl">Sắp ra mắt</span>':!open?'<span class="soonlbl">🔒 Đang khóa</span>':done?'<span class="soonlbl donel">✅ Hoàn thành</span>':'';
+  const prog=!g.san?'':!open?`<div class="prog lockp">🔒 Hoàn thành Bài ${esc(truoc&&truoc.bai)} để mở bài này</div>`
+    :done?'<div class="prog">✅ Đã qua đủ các vòng · chơi lại để ôn</div>'
+    :n?`<div class="prog">Đã qua ${n}/${V} vòng <span class="small">(mỗi vòng cần ≥${esc(SITE.diemQua||70)}%)</span><div class="bar"><i style="width:${Math.round(n/V*100)}%"></i></div></div>`
+    :'<div class="prog">▶ Bắt đầu học</div>';
+  const inner=`<div class="face" style="--c:${esc(g.mau)}">${lbl}<span class="han">${esc(g.han)}</span></div>
+   <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta"><span class="han">${esc(g.bo)}</span>${g.san?` · ${g.tu} từ · ${g.vong} vòng chơi`:''}</div>${prog}</div>`;
+  return open?`<a class="game" href="${esc(g.file)}">${inner}</a>`:`<div class="game ${g.san?'locked':'soon'}" aria-disabled="true">${inner}</div>`;
 }
 
 function progress(){
@@ -329,7 +345,7 @@ function gate(){
   const o=$('out');if(o)o.onclick=()=>{tk.dangXuat();refresh()};
   $('han').textContent=s&&s.hetHan?'🗓️ Tài khoản của em dùng được đến hết ngày '+s.hetHan+'.':'';
 }
-function refresh(){gate();P=load();render();progress()}
+function refresh(){gate();P=load();facts();chips();render();progress()}
 $('lform').addEventListener('submit',async e=>{
   e.preventDefault();const ma=$('lgMa').value.trim(),mk=$('lgMk').value;
   if(!ma||!mk){$('lmsg').textContent='Em nhập đủ Gmail và mật khẩu nhé.';return}
@@ -338,7 +354,7 @@ $('lform').addEventListener('submit',async e=>{
   catch(err){$('lmsg').textContent='Không kết nối được. Em kiểm tra mạng Internet rồi thử lại nhé.'}
   $('lbtn').disabled=false;$('lbtn').textContent='Đăng nhập';
 });
-chips();contacts();refresh();tk.guiHangCho().then(r=>{if(r==='phien')refresh()});
+contacts();refresh();tk.guiHangCho().then(r=>{refresh()});
 window.addEventListener('pageshow',refresh);
 }
 </script>
