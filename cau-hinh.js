@@ -19,6 +19,7 @@ window.TTGP = {
   // Qua đủ 5 vòng của một bài thì bài tiếp theo trong khóa mới mở.
   // (Nhớ sửa cả DIEM_QUA trong Apps Script cho giống.)
   diemQua: 70,
+  diemQuaVong: { 5: 50 },   // riêng vòng 5 Luyện nói chỉ cần 50% (nhớ sửa DIEM_QUA_VONG trong Apps Script cho giống)
 
   /* CÁC KHÓA HỌC
      "ma" phải giống mã cô ghi ở cột "Khóa học" trong trang tính HocVien.
