@@ -180,9 +180,9 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
       <div class="lcard">
         <div class="seal han big">学</div>
         <h3>Đăng nhập để vào học</h3>
-        <p class="small">Mã học viên và mật khẩu do cô Giang Phùng cấp. Quên mật khẩu thì em nhắn cô nhé.</p>
+        <p class="small">Đăng nhập bằng Gmail em đã đăng ký với cô Giang Phùng. Quên mật khẩu thì em nhắn cô nhé.</p>
         <form id="lform" novalidate>
-          <label>Mã học viên<input id="lgMa" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+          <label>Gmail<input id="lgMa" type="email" inputmode="email" placeholder="tenem@gmail.com" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
           <label>Mật khẩu<input id="lgMk" type="password" autocomplete="current-password" required></label>
           <button class="btn b-red" id="lbtn" type="submit">Đăng nhập</button>
           <div id="lmsg" class="lmsg" aria-live="polite"></div>
@@ -234,7 +234,8 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
   <div class="wrap me">
     <div>
       <h2>Tiến độ của em</h2>
-      <p class="lead">Kết quả được lưu ngay trên điện thoại hoặc máy tính em đang dùng, không cần đăng nhập.</p>
+      <p class="lead">Kết quả được lưu ngay trên điện thoại hoặc máy tính em đang dùng.</p>
+      <p class="small" id="han"></p>
       <div class="stat" id="stat"></div>
     </div>
     <div>
@@ -326,11 +327,12 @@ function gate(){
   $('cta').textContent=locked?'🔐 Đăng nhập để học':'🎮 Vào học ngay';
   $('who').innerHTML=s?`<span>👋 ${esc(s.ten)}</span><button id="out">Đăng xuất</button>`:locked?'<button class="in" onclick="document.getElementById(\'tro-choi\').scrollIntoView();document.getElementById(\'lgMa\').focus()">Đăng nhập</button>':'';
   const o=$('out');if(o)o.onclick=()=>{tk.dangXuat();refresh()};
+  $('han').textContent=s&&s.hetHan?'🗓️ Tài khoản của em dùng được đến hết ngày '+s.hetHan+'.':'';
 }
 function refresh(){gate();P=load();render();progress()}
 $('lform').addEventListener('submit',async e=>{
   e.preventDefault();const ma=$('lgMa').value.trim(),mk=$('lgMk').value;
-  if(!ma||!mk){$('lmsg').textContent='Em nhập đủ mã học viên và mật khẩu nhé.';return}
+  if(!ma||!mk){$('lmsg').textContent='Em nhập đủ Gmail và mật khẩu nhé.';return}
   $('lbtn').disabled=true;$('lbtn').textContent='Đang kiểm tra…';$('lmsg').textContent='';
   try{const r=await tk.dangNhap(ma,mk);if(r.ok){$('lgMk').value='';refresh();tk.guiHangCho();$('tro-choi').scrollIntoView()}else $('lmsg').textContent=r.loi||'Đăng nhập chưa được, em thử lại nhé.'}
   catch(err){$('lmsg').textContent='Không kết nối được. Em kiểm tra mạng Internet rồi thử lại nhé.'}
