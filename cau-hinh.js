@@ -40,6 +40,9 @@ window.TTGP = {
     { id: 'bo-thu', khoa: 'HSK12', bai: 5, file: 'games/bo-thu.html', han: '手', ten: 'Giải mã bộ Thủ', bo: '手 / 扌', tu: 13, vong: 5, mau: '#b5530f', san: true },
     { id: 'bo-tho', khoa: 'HSK12', bai: 6, file: 'games/bo-tho.html', han: '土', ten: 'Giải mã bộ Thổ', bo: '土', tu: 17, vong: 5, mau: '#8b4a2b', san: true },
     { id: 'bo-moc', khoa: 'HSK12', bai: 7, file: 'games/bo-moc.html', han: '木', ten: 'Giải mã bộ Mộc', bo: '木', tu: 16, vong: 5, mau: '#2e6b3a', san: true },
-    { id: 'bo-muc', khoa: 'HSK12', bai: 8, file: 'games/bo-muc.html', han: '目', ten: 'Giải mã bộ Mục', bo: '目', tu: 7, vong: 5, mau: '#264b7d', san: true }
+    { id: 'bo-muc', khoa: 'HSK12', bai: 8, file: 'games/bo-muc.html', han: '目', ten: 'Giải mã bộ Mục', bo: '目', tu: 7, vong: 5, mau: '#264b7d', san: true },
+    { id: 'bo-tam', khoa: 'HSK12', bai: 9, file: 'games/bo-tam.html', han: '心', ten: 'Giải mã bộ Tâm', bo: '心 / 忄', tu: 11, vong: 5, mau: '#9e2a3a', san: true },
+    { id: 'bo-thuy', khoa: 'HSK12', bai: 10, file: 'games/bo-thuy.html', han: '水', ten: 'Giải mã bộ Thủy', bo: '水 / 氵', tu: 8, vong: 5, mau: '#1f6b8a', san: true },
+    { id: 'bo-nhat', khoa: 'HSK12', bai: 11, file: 'games/bo-nhat.html', han: '日', ten: 'Giải mã bộ Nhật', bo: '日', tu: 14, vong: 5, mau: '#b5501a', san: true }
   ]
 };
