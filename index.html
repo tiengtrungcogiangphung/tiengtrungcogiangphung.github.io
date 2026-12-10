@@ -369,7 +369,7 @@ function card(g){
   const lbl=!g.san?'<span class="soonlbl">Sắp ra mắt</span>':!open?'<span class="soonlbl">🔒 Đang khóa</span>':done?'<span class="soonlbl donel">✅ Hoàn thành</span>':'';
   const prog=!g.san?'':!open?`<div class="prog lockp">🔒 Hoàn thành Bài ${esc(truoc&&truoc.bai)} để mở bài này</div>`
     :done?'<div class="prog">✅ Đã qua đủ các vòng · chơi lại để ôn</div>'
-    :n?`<div class="prog">Đã qua ${n}/${V} vòng <span class="small">(mỗi vòng cần ≥${esc(SITE.diemQua||70)}%)</span><div class="bar"><i style="width:${Math.round(n/V*100)}%"></i></div></div>`
+    :n?`<div class="prog">Đã qua ${n}/${V} vòng <span class="small">(mỗi vòng cần ≥${esc(SITE.diemQua||70)}%, riêng Luyện nói ≥${esc((SITE.diemQuaVong||{})[5]??(SITE.diemQua||70))}%)</span><div class="bar"><i style="width:${Math.round(n/V*100)}%"></i></div></div>`
     :'<div class="prog">▶ Bắt đầu học</div>';
   const gap=open&&g.tu?`<div class="small">👀 Đã gặp ${Math.min(daGap(g),g.tu)}/${g.tu} từ</div>`:'';
   const inner=`<div class="face" style="--c:${esc(g.mau)}">${lbl}<span class="han">${esc(g.han)}</span></div>
