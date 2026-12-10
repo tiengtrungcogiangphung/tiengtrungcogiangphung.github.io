@@ -172,8 +172,9 @@ code{background:#efe7fb;padding:1px 5px;border-radius:5px;font-size:15px}
 </section>
 </main>
 
-<script src="../cau-hinh.js?v=20261210b"></script>
-<script src="../chung.js?v=20261210b"></script>
+<script src="../cau-hinh.js?v=20261210d"></script>
+<script src="../chung.js?v=20261210d"></script>
+<script src="../dong-am.js?v=1"></script>
 <script id="vocab" type="application/json">
 {
  "settings": {
@@ -471,7 +472,11 @@ function mark(i,ok){if(seen.has(i))return;seen.add(i);if(ok)points+=10;else wron
 
 /* ---------- vòng 6: luyện nói (nhận giọng nói) ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null,listening=false,tries=0;
+/* chữ đồng âm (cùng phiên âm, cùng thanh điệu): máy hay nghe ra chữ khác cùng âm, vẫn tính là đọc đúng */
+const DONG_AM=(()=>{const m={};String(window.TTGP_DONG_AM||'').split('|').forEach(g=>{for(const c of g)m[c]=(m[c]||'')+g});return m})();
+function khop(h,t){if(h.includes(t))return true;const n=t.length;for(let s=0;s+n<=h.length;s++){let ok=true;for(let k=0;k<n;k++){const x=h[s+k],y=t[k];if(x!==y&&!(DONG_AM[y]||'').includes(x)){ok=false;break}}if(ok)return true}return false}
+function khopTu(alts){const w=W[order[q]];const targets=[w.chu,...String(w.chapNhan||'').split(/[,，;；、\s]+/)].map(clean).filter(Boolean);return alts.map(clean).filter(Boolean).some(h=>targets.some(t=>khop(h,t)))}
+let rec=null,listening=false,tries=0,micSan=false;
 const clean=s=>String(s||'').replace(/[\s\p{P}\p{S}A-Za-z0-9]/gu,'');
 function stopListening(){listening=false;if(rec){try{rec.onend=rec.onerror=rec.onresult=null;rec.abort()}catch(e){}rec=null}}
 const nextSpeakBtn=()=>`<button class="primary" id="next" onclick="q++;speakRound()">${q+1<order.length?'Câu tiếp theo →':'Xem kết quả'}</button>`;
@@ -480,30 +485,35 @@ function speakRound(){
   if(q>=order.length)return finish();
   const i=order[q],w=W[i];tries=0;locked=false;
   stats(`Câu ${q+1}/${order.length}`);
-  $('game').innerHTML=`<div class="big han">${esc(w.chu)}</div><p><b class="opt-py">${esc(w.phienAm)}</b> · ${esc(w.nghia)}</p><p>${spk(i)} Nghe mẫu, rồi bấm micro và đọc to, rõ từ này.</p>`+
+  $('game').innerHTML=`<div class="big han">${esc(w.chu)}</div><p><b class="opt-py">${esc(w.phienAm)}</b> · ${esc(w.nghia)}</p><p>${spk(i)} Nghe mẫu, rồi bấm micro, chờ hiện “Nói ngay!” và đọc to, rõ từ này.</p><p class="small">Mẹo: từ chỉ có 1 chữ, em có thể đọc 2 lần liền, ví dụ “${esc(w.chu)}, ${esc(w.chu)}”.</p>`+
     (SR?'<p class="small">Cần có mạng Internet và cho phép trình duyệt dùng micro.</p>':'<p class="small">⚠️ Trình duyệt này chưa hỗ trợ chấm phát âm (hãy dùng Chrome, Edge hoặc Safari trên iPhone). Bạn vẫn luyện được: đọc to, nghe mẫu 🔊 rồi tự chấm.</p>');
   $('feedback').innerHTML='';speakActions();
 }
 function speakActions(){
-  $('actions').innerHTML=SR?`<button class="primary mic ${listening?'on':''}" onclick="listen()">${listening?'👂 Đang nghe… hãy nói':'🎤 Bấm và nói'}</button><button onclick="skipSpeak()">Bỏ qua →</button>`
+  $('actions').innerHTML=SR?`<button class="primary mic ${listening?'on':''}" onclick="listen()">${listening?(micSan?'👂 Nói ngay!':'⏳ Đang mở micro…'):'🎤 Bấm và nói'}</button><button onclick="skipSpeak()">Bỏ qua →</button>`
     :`<button class="good" onclick="selfSpeak(true)">✓ Mình đọc đúng</button><button class="bad" onclick="selfSpeak(false)">✗ Chưa đúng</button>`;
 }
 function listen(){
   if(listening||locked)return;
   try{speechSynthesis.cancel()}catch(e){}
   let got=false;const r=new SR();rec=r;
-  r.lang='zh-CN';r.interimResults=false;r.continuous=false;r.maxAlternatives=5;
-  r.onresult=e=>{got=true;judge([...e.results[0]].map(a=>a.transcript))};
+  r.lang='zh-CN';r.interimResults=true;r.continuous=false;r.maxAlternatives=10;micSan=false;
+  r.onaudiostart=()=>{if(rec!==r)return;micSan=true;speakActions()};
+  r.onresult=e=>{if(rec!==r)return;const alts=[];let fin=false;
+    for(let k=0;k<e.results.length;k++){const R=e.results[k];if(R.isFinal)fin=true;for(let j=0;j<R.length;j++)alts.push(R[j].transcript)}
+    alts.push([...e.results].map(R=>R[0].transcript).join(''));
+    if(khopTu(alts)){got=true;stopListening();judge(alts,true);return}   // đúng là chấm ngay, không chờ máy nghe xong
+    if(fin){got=true;listening=false;rec=null;try{r.abort()}catch(x){}judge(alts,false)}
+    else{const h=clean(alts[0]);if(h)$('feedback').innerHTML='👂 Máy đang nghe: <b class="han" style="font-size:22px">'+esc(h)+'</b>'}};
   r.onerror=e=>{if(rec!==r)return;listening=false;const M={'not-allowed':'🎤 Trình duyệt chưa được phép dùng micro. Bấm biểu tượng micro / ổ khóa trên thanh địa chỉ, chọn “Cho phép”, rồi thử lại.','service-not-allowed':'🎤 Trình duyệt chặn chức năng nhận giọng nói. Hãy mở file bằng Google Chrome hoặc Microsoft Edge.','no-speech':'🤫 Chưa nghe thấy gì. Bấm micro rồi nói ngay, to và rõ hơn nhé.','audio-capture':'🎤 Không tìm thấy micro trên máy này.','network':'📶 Cần có mạng Internet để chấm phát âm.','aborted':''};$('feedback').innerHTML=M[e.error]??('Có lỗi khi nhận giọng nói ('+esc(e.error)+'). Thử lại nhé.');speakActions()};
   r.onend=()=>{if(rec!==r||!listening)return;listening=false;if(!got&&!locked)$('feedback').innerHTML='🤫 Chưa nghe rõ, thử lại nhé.';speakActions()};
   listening=true;$('feedback').innerHTML='';speakActions();
   try{r.start()}catch(e){listening=false;speakActions()}
 }
-function judge(alts){
+function judge(alts,okSan){
   listening=false;const i=order[q],w=W[i];
-  const targets=[w.chu,...String(w.chapNhan||'').split(/[,，;；、\s]+/)].map(clean).filter(Boolean);
   const heard=alts.map(clean).filter(Boolean);
-  const ok=heard.some(h=>targets.some(t=>h.includes(t)));
+  const ok=okSan??khopTu(alts);
   const shown=`<b class="han" style="font-size:26px">${esc(heard[0]||alts[0]||'…')}</b>`;
   if(ok){locked=true;points+=10;sound(true);stats(`Câu ${q+1}/${order.length}`);$('feedback').innerHTML='✅ Tuyệt vời! Máy nghe được: '+shown+card(i);$('actions').innerHTML=nextSpeakBtn();return}
   tries++;sound(false);
