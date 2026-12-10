@@ -11,11 +11,15 @@
   }
   window.TK = {
     canDangNhap: function () { return !!C.mayChu; },
-    phien: function () { return get(PHIEN); },
+    phien: function () {
+      var p = get(PHIEN), m = p && String(p.hetHan || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (m && new Date() >= new Date(+m[3], +m[2] - 1, +m[1] + 1)) { set(PHIEN, null); return null; }  // hết hạn: đăng xuất
+      return p;
+    },
     dangNhap: function (ma, mk) {
       return api({ action: 'login', ma: ma, mk: mk }).then(function (r) {
         if (r.ok) {
-          set(PHIEN, { ma: r.ma, ten: r.ten, lop: r.lop, token: r.token });
+          set(PHIEN, { ma: r.ma, ten: r.ten, lop: r.lop, token: r.token, hetHan: r.hetHan || '' });
           // điểm chưa gửi được của chính em này: gắn phiên mới để gửi lại
           set(CHO, (get(CHO) || []).map(function (it) { if (String(it.ma).toLowerCase() === String(r.ma).toLowerCase()) it.token = r.token; return it; }));
         }
