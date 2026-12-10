@@ -47,6 +47,10 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
 .who{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
 .who button{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:6px 14px;min-height:38px;font-size:14px}
 .who .in{background:var(--red);color:#fff;border-color:var(--red)}
+.mtd{position:fixed;inset:0;z-index:20;background:#22172ecc;display:grid;place-items:center;padding:16px}
+.mtd-k{background:var(--card);border-radius:22px;padding:24px 20px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.mtd-k h3{font-size:22px}.mtd-k .btn{width:100%;justify-content:center}
+.mtd-o{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;min-height:auto;padding:4px}
 .lapp{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff4d6;border:1px solid #f6c343;font-size:14px;line-height:1.5}
 @media(max-width:600px){.who{order:-1;margin-left:auto}.menu{width:100%;justify-content:space-between;padding-bottom:8px;gap:0}.menu a{padding:6px 5px;font-size:13px}}
 </style>
@@ -474,7 +478,28 @@ function refresh(){gate();P=load();facts();chips();render();progress();huyHieu()
 /* ghi nhớ Gmail + mật khẩu: điền sẵn Gmail lần trước, nhờ trình duyệt lưu mật khẩu */
 const GM='ttgp-gmail';
 try{const g=localStorage.getItem(GM);if(g&&!$('lgMa').value)$('lgMa').value=g}catch(e){}
-if(/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\//i.test(navigator.userAgent)){$('lapp').hidden=false}
+/* mở trong Zalo / Facebook: yêu cầu mở bằng Chrome hoặc Safari (ở trong đó máy không nhớ đăng nhập) */
+(function(){
+  const UA=navigator.userAgent;if(!/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\//i.test(UA))return;
+  $('lapp').hidden=false;
+  const and=/Android/i.test(UA),ios=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&'ontouchend' in document);
+  const url=location.href.split('#')[0];
+  const link=and?'intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end'
+    :ios?'x-safari-'+url:url;
+  const tb=and?'Chrome':'Safari';
+  const o=document.createElement('div');o.className='mtd';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="mtd-k"><div class="seal han big">学</div><h3>Em mở trang bằng ${tb} nhé</h3>
+    <p>Em đang mở trong <b>Zalo / Facebook</b>. Ở đây máy <b>không nhớ đăng nhập</b>, lần nào em cũng phải đăng nhập lại.</p>
+    <a class="btn b-red" id="mtdMo" href="${esc(link)}">Mở bằng ${tb}</a>
+    <button class="btn" type="button" id="mtdChep">📋 Sao chép link</button>
+    <p class="small" id="mtdTb"></p>
+    <p class="small">Nếu nút trên không mở được: bấm <b>⋯</b> ở góc trên màn hình, chọn <b>“Mở bằng trình duyệt”</b>${ios?' (hoặc “Mở trong Safari”)':''}.</p>
+    <button class="mtd-o" type="button" id="mtdO">Vẫn học trong Zalo</button></div>`;
+  document.body.appendChild(o);
+  $('mtdChep').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('mtdTb').textContent='✅ Đã sao chép. Em mở '+tb+', dán link vào ô địa chỉ rồi bấm Đi.'}catch(e){$('mtdTb').textContent='Link: '+url}};
+  $('mtdO').onclick=()=>{o.remove()};
+  try{if(and&&!sessionStorage.getItem('ttgp-mo-tb')){sessionStorage.setItem('ttgp-mo-tb','1');setTimeout(()=>{location.href=link},400)}}catch(e){}
+})();
 let tuDong=false;
 function goiYMatKhau(){ // Chrome/Android: tự điền và đăng nhập bằng mật khẩu đã lưu
   if(tuDong||tk.phien()||!tk.canDangNhap()||!window.PasswordCredential||!navigator.credentials)return;tuDong=true;
