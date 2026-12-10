@@ -56,6 +56,9 @@ sup.star{font-size:14px;color:#b0861b}
 .scope{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
 .scope button{padding:9px 16px;border-radius:999px;font-size:16px}
 .scope button.on{background:#6338a1;color:#fff;border-color:#6338a1}
+#nav button.passed{background:#d8f5df;border-color:#8fd19e;color:#176638}
+#nav button.passed::after{content:' ✓';font-weight:bold}
+#passInfo{margin:10px 0 0}
 .mic{font-size:20px;padding:16px 28px;border-radius:999px}
 .mic.on{background:#c0392b;animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 12px #c0392b33}}
@@ -108,6 +111,7 @@ code{background:#efe7fb;padding:1px 5px;border-radius:5px;font-size:15px}
   <button onclick="start(3)">📖 4. Đọc chữ đoán nghĩa</button>
   <button onclick="start(5)">🎤 5. Luyện nói</button>
 </nav>
+<p class="small center" id="passInfo"></p>
 
 <section id="play">
   <div class="stats"><span id="status">Chọn vòng chơi</span><span id="score">0 điểm</span><span id="clock">⏱ 0 giây</span></div>
@@ -415,30 +419,45 @@ function selfSpeak(ok){if(locked)return;locked=true;const i=order[q];if(ok)point
 
 /* ---------- kết quả ---------- */
 function finish(){
+  const before=markNav();
   clearInterval(timer);clearTimeout(retryTimer);stopListening();stats('Hoàn thành');
   const wl=[...wrong],pct=maxPoints?points/maxPoints:0,medal=pct>=.9?'🏆':pct>=.7?'🥈':'💪';wrongLast=wl;
   saveProgress(Math.round(pct*100));
   $('game').innerHTML=`<h2>${medal} Hoàn thành vòng “${MODES[mode]}”!</h2><div class="score-big">${points}/${maxPoints}</div><p>Thời gian: ${fmt(seconds)}</p>`+(wl.length?`<h3>Từ cần ôn lại (${wl.length})</h3><div class="review">${wl.map(i=>card(i)).join('')}</div>`:'<p>🎉 Không sai từ nào. Tuyệt vời!</p>');
   $('feedback').innerHTML='';
   $('actions').innerHTML=(wl.length?`<button class="primary" onclick="start(mode,wrongLast)">🔁 Ôn lại ${wl.length} từ sai</button>`:'')+'<button onclick="start(mode)">Chơi lại cả bài</button><button onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Chọn vòng khác</button>';
-  sendScore(wl);
+  checkDone(before);sendScore(wl,before);
 }
 
 /* ---------- lưu tiến độ cho website ---------- */
-function saveProgress(pct){try{const K=window.TK?TK.khoaTienDo():'ttgp-tien-do',G=DATA.settings.maGame||'game';const P=JSON.parse(localStorage.getItem(K))||{};const g=P[G]||{luot:0,best:0,lichSu:[]};g.luot=(g.luot||0)+1;g.best=Math.max(g.best||0,pct);g.lichSu=[{t:Date.now(),vong:MODES[mode],diem:points+'/'+maxPoints},...(g.lichSu||[])].slice(0,20);P[G]=g;localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
+function saveProgress(pct){try{const K=window.TK?TK.khoaTienDo():'ttgp-tien-do',G=DATA.settings.maGame||'game';const P=JSON.parse(localStorage.getItem(K))||{};const g=P[G]||{luot:0,best:0,lichSu:[]};g.luot=(g.luot||0)+1;g.best=Math.max(g.best||0,pct);if(!onTap){g.vong=g.vong||{};g.vong[mode]=Math.max(g.vong[mode]||0,pct)}g.lichSu=[{t:Date.now(),vong:MODES[mode],diem:points+'/'+maxPoints},...(g.lichSu||[])].slice(0,20);P[G]=g;localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
+
+/* ---------- tiến độ bài: qua đủ các vòng thì hoàn thành ---------- */
+const VONG_QUA=[0,1,2,3,5];
+const diemQua=()=>(window.TTGP&&TTGP.diemQua)||70;
+function tienDoBai(){const id=DATA.settings.maGame||'game';if(window.TK)return TK.tienDo(id);try{return ((JSON.parse(localStorage.getItem('ttgp-tien-do'))||{})[id]||{}).vong||{}}catch(e){return {}}}
+function markNav(){
+  const t=tienDoBai(),d=diemQua();let n=0;
+  document.querySelectorAll('#nav button').forEach(b=>{const m=+(((b.getAttribute('onclick')||'').match(/start\((\d)\)/)||[])[1]);const ok=(t[m]||0)>=d;b.classList.toggle('passed',ok);if(ok&&VONG_QUA.includes(m))n++});
+  $('passInfo').innerHTML=n===VONG_QUA.length?'✅ Em đã hoàn thành bài này! Chơi lại bất cứ lúc nào để ôn.':`Để hoàn thành bài: đạt từ ${d}% trở lên ở cả ${VONG_QUA.length} vòng · Em đã qua <b>${n}/${VONG_QUA.length}</b> vòng`;
+  return n;
+}
+let doneShown=false;
+function checkDone(before){const n=markNav();if(!doneShown&&before<VONG_QUA.length&&n===VONG_QUA.length&&$('game')){doneShown=true;const c=document.createElement('div');c.className='card';c.style.textAlign='center';c.innerHTML='🎉 <b>Chúc mừng! Em đã hoàn thành '+esc(tenBai())+'.</b><br>Bài tiếp theo trong khóa đã được mở ở trang chủ.';$('game').prepend(c)}}
 
 /* ---------- gửi điểm về cho cô (khi website có tài khoản) ---------- */
 function tenBai(){const G=(window.TTGP&&TTGP.GAMES||[]).find(g=>g.id===DATA.settings.maGame);return G?(G.bai?'Bài '+G.bai+' · ':'')+G.ten:DATA.settings.tieuDe}
-function sendScore(wl){
+function sendScore(wl,before){
   if(!window.TK||!TK.canDangNhap())return;
   const box=document.createElement('p');box.id='sendStatus';box.className='small';box.textContent='📤 Đang gửi điểm cho cô…';$('game').appendChild(box);
-  TK.guiDiem({bai:tenBai(),vong:MODES[mode]+scopeLabel(),diem:points,toiDa:maxPoints,giay:seconds,tuSai:wl.map(i=>W[i].chu).join(' ')})
-   .then(r=>{box.textContent=r==='ok'?'✅ Đã gửi điểm cho cô.':r==='phien'?'⚠️ Phiên đăng nhập đã hết. Em về trang chủ đăng nhập lại, điểm sẽ tự gửi.':r==='khong'?'':'📶 Chưa gửi được vì mất mạng. Điểm đã được lưu và sẽ tự gửi lại khi có mạng.'});
+  TK.guiDiem({bai:tenBai(),maBai:DATA.settings.maGame||'',vongSo:onTap?'':mode,vong:MODES[mode]+scopeLabel(),diem:points,toiDa:maxPoints,giay:seconds,tuSai:wl.map(i=>W[i].chu).join(' ')})
+   .then(r=>{checkDone(before);box.textContent=r==='ok'?'✅ Đã gửi điểm cho cô.':r==='phien'?'⚠️ Phiên đăng nhập đã hết. Em về trang chủ đăng nhập lại, điểm sẽ tự gửi.':r==='khong'?'':'📶 Chưa gửi được vì mất mạng. Điểm đã được lưu và sẽ tự gửi lại khi có mạng.'});
 }
 function loginGate(){
   if(!window.TK||!TK.canDangNhap())return true;
   const s=TK.phien();
-  if(!s){location.replace((DATA.settings.trangChu||'../index.html')+'#tro-choi');return false}
+  const home=(DATA.settings.trangChu||'../index.html')+'#tro-choi',G=(window.TTGP&&TTGP.GAMES||[]).find(g=>g.id===DATA.settings.maGame);
+  if(!s||(G&&(!TK.coKhoa(G.khoa)||!TK.moKhoa(G)))){location.replace(home);return false}
   const b=$('brand');b.textContent='👋 '+s.ten+' · '+(DATA.settings.thuongHieu||'');
   TK.guiHangCho();return true;
 }
@@ -532,7 +551,7 @@ function pasteIn(replace){
 }
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 
-renderHeader();welcome();loginGate();
+renderHeader();welcome();loginGate();markNav();
 </script>
 </body>
 </html>
