@@ -271,18 +271,23 @@ function start(m,subset){
   clearTimeout(retryTimer);clearInterval(timer);stopListening();
   mode=m;onTap=!!(subset&&subset.length);q=0;points=0;seconds=0;wrong=new Set();seen=new Set();picked=null;
   const n=perRound(),pool=subset&&subset.length?subset.filter(i=>i<W.length):(!scopeAll&&n)?pickWords(n):W.map((_,i)=>i);
+  if(!(subset&&subset.length)&&!(!scopeAll&&n))markAllSeen();
   order=shuffle(pool);maxPoints=10*order.length;
   $('clock').textContent='⏱ 0 giây';
   timer=setInterval(()=>$('clock').textContent='⏱ '+fmt(++seconds),1000);
   if(m===1)memoryInit();else if(m===4)tree();else if(m===5)speakRound();else quiz();
   $('play').scrollIntoView({behavior:'smooth',block:'start'});
+  markNav();
 }
 
 /* ---------- phạm vi từ: 10 từ ngẫu nhiên hoặc cả bài ---------- */
 function perRound(){const n=parseInt(DATA.settings.soTuMoiLuot,10);return n>0&&n<W.length?n:0}
+const seenKey=()=>'ttgp-tu-'+(DATA.settings.maGame||'game')+(window.TK&&TK.phien()?'-'+String(TK.phien().ma).toLowerCase():'');
+function seenMap(){try{return JSON.parse(localStorage.getItem(seenKey()))||{}}catch(e){return {}}}
+function seenCount(){const st=seenMap();return W.filter(w=>(st[w.chu]||0)>0).length}
+function markAllSeen(){const st=seenMap();W.forEach(w=>st[w.chu]=(st[w.chu]||0)+1);try{localStorage.setItem(seenKey(),JSON.stringify(st))}catch(e){}}
 function pickWords(n){
-  const K='ttgp-tu-'+(DATA.settings.maGame||'game')+(window.TK&&TK.phien()?'-'+String(TK.phien().ma).toLowerCase():'');
-  let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  const K=seenKey(),st=seenMap();
   const all=shuffle(W.map((_,i)=>i)).sort((a,b)=>(st[W[a].chu]||0)-(st[W[b].chu]||0)); // ưu tiên từ ít gặp
   const pick=all.slice(0,n);pick.forEach(i=>st[W[i].chu]=(st[W[i].chu]||0)+1);
   try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
@@ -440,6 +445,7 @@ function markNav(){
   const t=tienDoBai(),d=diemQua();let n=0;
   document.querySelectorAll('#nav button').forEach(b=>{const m=+(((b.getAttribute('onclick')||'').match(/start\((\d)\)/)||[])[1]);const ok=(t[m]||0)>=d;b.classList.toggle('passed',ok);if(ok&&VONG_QUA.includes(m))n++});
   $('passInfo').innerHTML=n===VONG_QUA.length?'✅ Em đã hoàn thành bài này! Chơi lại bất cứ lúc nào để ôn.':`Để hoàn thành bài: đạt từ ${d}% trở lên ở cả ${VONG_QUA.length} vòng · Em đã qua <b>${n}/${VONG_QUA.length}</b> vòng`;
+  $('passInfo').innerHTML+=' · 👀 Đã gặp <b>'+seenCount()+'/'+W.length+'</b> từ';
   return n;
 }
 let doneShown=false;
