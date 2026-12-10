@@ -4,7 +4,7 @@
   var C = window.TTGP || {};
   var PHIEN = 'ttgp-phien', CHO = 'ttgp-cho-gui', dangGui = false;
   var VONG = [0, 1, 2, 3, 5];   // các vòng phải qua để hoàn thành 1 bài
-  function capNhatTienDo(td) { var p = get(PHIEN); if (p && td) { p.tienDo = td; set(PHIEN, p); } }
+  function capNhatTienDo(td, sn) { var p = get(PHIEN); if (p && td) { p.tienDo = td; if (sn != null) p.soNgay = +sn || 0; set(PHIEN, p); } }
   function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function api(body) {
@@ -21,7 +21,7 @@
     dangNhap: function (ma, mk) {
       return api({ action: 'login', ma: ma, mk: mk }).then(function (r) {
         if (r.ok) {
-          set(PHIEN, { ma: r.ma, ten: r.ten, lop: r.lop, khoa: r.khoa || [], tienDo: r.tienDo || {}, token: r.token, hetHan: r.hetHan || '' });
+          set(PHIEN, { ma: r.ma, ten: r.ten, lop: r.lop, khoa: r.khoa || [], tienDo: r.tienDo || {}, soNgay: +r.soNgay || 0, token: r.token, hetHan: r.hetHan || '' });
           // điểm chưa gửi được của chính em này: gắn phiên mới để gửi lại
           set(CHO, (get(CHO) || []).map(function (it) { if (String(it.ma).toLowerCase() === String(r.ma).toLowerCase()) it.token = r.token; return it; }));
         }
@@ -39,6 +39,12 @@
     },
     soVongQua: function (id) { var t = this.tienDo(id), d = C.diemQua || 70; return VONG.filter(function (v) { return (t[v] || 0) >= d; }).length; },
     hoanThanh: function (id) { return this.soVongQua(id) === VONG.length; },
+    /* số ngày em đã học: lấy số lớn hơn giữa trang tính và lịch sử trên máy này */
+    soNgay: function () {
+      var p = get(PHIEN), P = get(this.khoaTienDo()) || {}, ngay = {}, k;
+      for (k in P) ((P[k] && P[k].lichSu) || []).forEach(function (h) { if (h && h.t) { var d = new Date(h.t); ngay[d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate()] = 1; } });
+      return Math.max(Object.keys(ngay).length, (p && +p.soNgay) || 0);
+    },
     coKhoa: function (ma) {          // học viên có được học khóa này không
       if (!C.mayChu) return true;
       var p = get(PHIEN); if (!p) return false;
@@ -70,7 +76,7 @@
       return q.reduce(function (p, it) {
         return p.then(function () {
           return api(Object.assign({ action: 'score' }, it)).then(function (r) {
-            if (r.ok && r.tienDo) capNhatTienDo(r.tienDo);
+            if (r.ok && r.tienDo) capNhatTienDo(r.tienDo, r.soNgay);
             if (!r.ok) { con.push(it); kq = r.loi === 'PHIEN' ? 'phien' : (kq === 'phien' ? kq : 'mang'); }
           }).catch(function () { con.push(it); if (kq === 'ok') kq = 'mang'; });
         });
