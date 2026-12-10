@@ -29,6 +29,20 @@
       });
     },
     dangXuat: function () { set(PHIEN, null); },
+    /* lấy tiến độ mới nhất từ trang tính của cô (học trên máy khác cũng được cập nhật) */
+    dongBo: function () {
+      var p = this.phien(), self = this;
+      if (!C.mayChu || !p || !p.token) return Promise.resolve('bo-qua');
+      return api({ action: 'sync', ma: p.ma, token: p.token }).then(function (r) {
+        if (r.ok) {
+          var q = get(PHIEN); if (!q) return 'bo-qua';
+          q.tienDo = r.tienDo || {}; q.soNgay = +r.soNgay || 0; q.khoa = r.khoa || q.khoa; q.hetHan = r.hetHan || ''; if (r.ten) q.ten = r.ten;
+          set(PHIEN, q); return 'ok';
+        }
+        if (r.loi === 'PHIEN') { self.dangXuat(); return 'phien'; }
+        return 'loi';
+      }).catch(function () { return 'mang'; });
+    },
     VONG: VONG,
     /* điểm cao nhất từng vòng của 1 bài: gộp dữ liệu từ trang tính và trên máy này */
     tienDo: function (id) {
