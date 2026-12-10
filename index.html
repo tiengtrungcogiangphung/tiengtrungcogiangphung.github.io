@@ -47,13 +47,13 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
 .who{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
 .who button{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:6px 14px;min-height:38px;font-size:14px}
 .who .in{background:var(--red);color:#fff;border-color:var(--red)}
-@media(max-width:600px){.who{order:-1;margin-left:auto}.menu{width:100%;justify-content:space-between;padding-bottom:8px}.menu a{padding:6px 8px;font-size:14px}}
+@media(max-width:600px){.who{order:-1;margin-left:auto}.menu{width:100%;justify-content:space-between;padding-bottom:8px;gap:0}.menu a{padding:6px 5px;font-size:13px}}
 </style>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#"><span class="seal han">学</span><span id="siteName">Tiếng Trung Cô Giang Phùng</span></a>
     <nav class="menu" aria-label="Mục chính">
-      <a href="#tro-choi">Bài học</a><a href="#cach-hoc">Cách học</a><a href="#tien-do">Tiến độ</a><a href="#lien-he">Liên hệ</a>
+      <a href="#tro-choi">Bài học</a><a href="#cach-hoc">Cách học</a><a href="#tien-do">Tiến độ</a><a href="#phan-thuong">Phần thưởng</a><a href="#lien-he">Liên hệ</a>
     </nav>
     <div class="who" id="who"></div>
   </div>
@@ -124,6 +124,29 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
         <text x="92" y="122" text-anchor="middle" class="han" font-size="62" fill="#ffe9e9">学</text>
       </g>
     </svg>
+  </div>
+</section>
+
+<style>
+.chao{background:var(--paper);border-bottom:1px solid var(--line)}
+.chao .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;padding-block:clamp(32px,5vw,56px)}
+.anh{width:clamp(140px,18vw,190px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid var(--card);box-shadow:0 0 0 3px var(--sun),0 14px 30px #4b1a2a26;background:var(--red);display:grid;place-items:center;color:#fff}
+.anh img{width:100%;height:100%;object-fit:cover;display:block}
+.anh .han{font-size:clamp(56px,7vw,76px)}
+.chao h2{font-size:clamp(24px,3.4vw,34px)}
+.chao h2 small{display:block;font-size:15px;font-weight:600;color:var(--red);margin-bottom:6px;letter-spacing:.02em}
+.chao p{margin:12px 0 0;max-width:62ch;font-size:clamp(16px,1.7vw,18px)}
+.ky{margin-top:12px;font-weight:700;color:var(--red)}
+@media(max-width:600px){.chao .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<section class="chao" id="co-giang">
+  <div class="wrap">
+    <div class="anh" id="anhCo"><img src="images/co-giang.jpg" alt="Cô Giang Phùng" onerror="this.parentNode.innerHTML='&lt;span class=&quot;han&quot;&gt;江&lt;/span&gt;'"></div>
+    <div>
+      <h2><small>Lời chào từ cô</small>Chào mừng các em đến với góc học tập của cô Giang Phùng!</h2>
+      <p>Cô mong muốn giúp các em học tiếng Trung bằng phương pháp dễ hiểu, dễ nhớ và đầy hứng thú. Mỗi ngày chỉ cần 10–15 phút, chúng ta sẽ cùng nhau chinh phục tiếng Trung.</p>
+      <div class="ky">Cô Giang Phùng</div>
+    </div>
   </div>
 </section>
 
@@ -250,6 +273,32 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 </section>
 
 <style>
+.thuong{background:var(--paper);border-block:1px solid var(--line)}
+.huy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.hh{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.hh .ic{font-size:44px;line-height:1.1;margin-bottom:6px}
+.hh h3{font-size:18px;font-weight:800}
+.hh .dk{font-size:15px;color:var(--muted)}
+.hh .tt{margin-top:6px;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--paper);color:var(--muted)}
+.hh.co{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun) inset,0 10px 24px #f6c34333}
+.hh.co .tt{background:#176638;color:#fff}
+.hh:not(.co) .ic{filter:grayscale(1);opacity:.45}
+.tongHuy{font-weight:700;color:var(--red)}
+.chuc{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;z-index:9;background:#22172e;color:#fff;padding:14px 18px;border-radius:16px;box-shadow:0 14px 30px #0005;font-weight:600;max-width:540px;display:flex;gap:12px;align-items:center;font-size:16px}
+.chuc span{flex:1}
+.chuc button{background:var(--sun);color:#3a1e00;padding:6px 16px;min-height:38px;font-size:15px;flex-shrink:0;white-space:nowrap}
+@media(max-width:700px){.huy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band thuong" id="phan-thuong">
+  <div class="wrap">
+    <h2>Phần thưởng của em</h2>
+    <p class="lead">Học đều mỗi ngày để mở khóa đủ 6 huy hiệu. <span class="tongHuy" id="tongHuy"></span></p>
+    <div class="huy" id="huy"></div>
+  </div>
+</section>
+<div class="chuc" id="chuc" role="status" hidden></div>
+
+<style>
 .foot{background:#22172e;color:#efe7f6;padding-block:clamp(40px,5vw,64px) 28px}
 .foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
 .foot h2{color:#fff}
@@ -270,8 +319,8 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
   </div>
 </footer>
 
-<script src="cau-hinh.js?v=20261210b"></script>
-<script src="chung.js?v=20261210b"></script>
+<script src="cau-hinh.js?v=20261210c"></script>
+<script src="chung.js?v=20261210c"></script>
 <script>
 {
 /* Nội dung website (tên, liên hệ, danh sách bài) nằm trong file cau-hinh.js */
@@ -347,7 +396,34 @@ function gate(){
   const o=$('out');if(o)o.onclick=()=>{tk.dangXuat();refresh()};
   $('han').textContent=s&&s.hetHan?'🗓️ Tài khoản của em dùng được đến hết ngày '+s.hetHan+'.':'';
 }
-function refresh(){gate();P=load();facts();chips();render();progress()}
+const HUY=[
+  {id:'cham-chi',ic:'🥉',ten:'Chăm chỉ',dk:'Hoàn thành 1 bài'},
+  {id:'tri-nho',ic:'🥈',ten:'Trí nhớ tốt',dk:'Đạt 80% một vòng'},
+  {id:'cao-thu',ic:'🥇',ten:'Cao thủ chữ Hán',dk:'Đạt 100% một vòng'},
+  {id:'kien-tri',ic:'🔥',ten:'Kiên trì',dk:'Học 7 ngày'},
+  {id:'sieu',ic:'💎',ten:'Siêu trí nhớ',dk:'Không sai từ nào: cả 5 vòng của một bài đều 100%'},
+  {id:'bac-thay',ic:'👑',ten:'Bậc thầy bộ thủ',dk:'Hoàn thành 10 bài'}];
+function huyHieu(){
+  const gs=ready.filter(g=>khoaCuaEm().some(k=>k.ma===g.khoa));
+  let xong=0,cao=0,du100=false;
+  for(const g of gs){const t=tk.tienDo(g.id);if(tk.hoanThanh(g.id))xong++;for(const v of tk.VONG)cao=Math.max(cao,+t[v]||0);if(tk.VONG.every(v=>(+t[v]||0)>=100))du100=true}
+  const ngay=tk.soNgay?tk.soNgay():0;
+  const kq={'cham-chi':[xong>=1,Math.min(xong,1)+'/1 bài'],'tri-nho':[cao>=80,'Cao nhất '+cao+'%'],'cao-thu':[cao>=100,'Cao nhất '+cao+'%'],
+    'kien-tri':[ngay>=7,Math.min(ngay,7)+'/7 ngày'],'sieu':[du100,du100?'':'Chưa có bài nào'],'bac-thay':[xong>=10,Math.min(xong,10)+'/10 bài']};
+  const co=HUY.filter(h=>kq[h.id][0]);
+  $('huy').innerHTML=HUY.map(h=>{const [ok,tt]=kq[h.id];return `<div class="hh${ok?' co':''}"><div class="ic" aria-hidden="true">${h.ic}</div><h3>${esc(h.ten)}</h3><div class="dk">${esc(h.dk)}</div><div class="tt">${ok?'✓ Đã nhận':esc(tt||'Chưa nhận')}</div></div>`}).join('');
+  $('tongHuy').textContent=tk.phien()||!tk.canDangNhap()?`Em đã có ${co.length}/${HUY.length} huy hiệu.`:'';
+  // chúc mừng huy hiệu mới
+  const p=tk.phien(),K='ttgp-huy-hieu'+(p?'-'+String(p.ma).toLowerCase():'');
+  let da=[];try{da=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+  const moi=co.filter(h=>!da.includes(h.id));
+  if(moi.length&&(p||!tk.canDangNhap())){
+    $('chuc').innerHTML=`<span>🎉 Chúc mừng! Em vừa nhận huy hiệu ${moi.map(h=>h.ic+' '+esc(h.ten)).join(', ')}</span><button type="button">Tuyệt!</button>`;
+    $('chuc').hidden=false;$('chuc').querySelector('button').onclick=()=>{$('chuc').hidden=true};
+    try{localStorage.setItem(K,JSON.stringify(co.map(h=>h.id)))}catch(e){}
+  }
+}
+function refresh(){gate();P=load();facts();chips();render();progress();huyHieu()}
 $('lform').addEventListener('submit',async e=>{
   e.preventDefault();const ma=$('lgMa').value.trim(),mk=$('lgMk').value;
   if(!ma||!mk){$('lmsg').textContent='Em nhập đủ Gmail và mật khẩu nhé.';return}
