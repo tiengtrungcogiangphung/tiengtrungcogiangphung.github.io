@@ -327,7 +327,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 </footer>
 
 <script src="cau-hinh.js?v=20261210c"></script>
-<script src="chung.js?v=20261210c"></script>
+<script src="chung.js?v=20261210d"></script>
 <script>
 {
 /* Nội dung website (tên, liên hệ, danh sách bài) nằm trong file cau-hinh.js */
@@ -476,8 +476,12 @@ $('lform').addEventListener('submit',async e=>{
   catch(err){$('lmsg').textContent='Không kết nối được. Em kiểm tra mạng Internet rồi thử lại nhé.'}
   $('lbtn').disabled=false;$('lbtn').textContent='Đăng nhập';
 });
-contacts();refresh();tk.guiHangCho().then(r=>{refresh()});
-window.addEventListener('pageshow',refresh);
+let lanDB=0;
+function dongBo(){const now=Date.now();if(now-lanDB<15000||!tk.dongBo)return;lanDB=now;
+  Promise.resolve(tk.guiHangCho()).then(()=>tk.dongBo()).then(kq=>{if(kq!=='bo-qua')refresh()})}
+contacts();refresh();dongBo();
+window.addEventListener('pageshow',()=>{refresh();dongBo()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)dongBo()});
 }
 </script>
 </body>
