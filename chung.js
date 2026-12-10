@@ -3,6 +3,8 @@
 (function () {
   var C = window.TTGP || {};
   var PHIEN = 'ttgp-phien', CHO = 'ttgp-cho-gui', dangGui = false;
+  var VONG = [0, 1, 2, 3, 5];   // các vòng phải qua để hoàn thành 1 bài
+  function capNhatTienDo(td) { var p = get(PHIEN); if (p && td) { p.tienDo = td; set(PHIEN, p); } }
   function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function api(body) {
@@ -19,7 +21,7 @@
     dangNhap: function (ma, mk) {
       return api({ action: 'login', ma: ma, mk: mk }).then(function (r) {
         if (r.ok) {
-          set(PHIEN, { ma: r.ma, ten: r.ten, lop: r.lop, token: r.token, hetHan: r.hetHan || '' });
+          set(PHIEN, { ma: r.ma, ten: r.ten, lop: r.lop, khoa: r.khoa || [], tienDo: r.tienDo || {}, token: r.token, hetHan: r.hetHan || '' });
           // điểm chưa gửi được của chính em này: gắn phiên mới để gửi lại
           set(CHO, (get(CHO) || []).map(function (it) { if (String(it.ma).toLowerCase() === String(r.ma).toLowerCase()) it.token = r.token; return it; }));
         }
@@ -27,6 +29,26 @@
       });
     },
     dangXuat: function () { set(PHIEN, null); },
+    VONG: VONG,
+    /* điểm cao nhất từng vòng của 1 bài: gộp dữ liệu từ trang tính và trên máy này */
+    tienDo: function (id) {
+      var p = get(PHIEN), out = {}, a = (p && p.tienDo && p.tienDo[id]) || {}, b = ((get(this.khoaTienDo()) || {})[id] || {}).vong || {}, k;
+      for (k in a) out[k] = Math.max(out[k] || 0, +a[k] || 0);
+      for (k in b) out[k] = Math.max(out[k] || 0, +b[k] || 0);
+      return out;
+    },
+    soVongQua: function (id) { var t = this.tienDo(id), d = C.diemQua || 70; return VONG.filter(function (v) { return (t[v] || 0) >= d; }).length; },
+    hoanThanh: function (id) { return this.soVongQua(id) === VONG.length; },
+    coKhoa: function (ma) {          // học viên có được học khóa này không
+      if (!C.mayChu) return true;
+      var p = get(PHIEN); if (!p) return false;
+      return (p.khoa || []).map(function (x) { return String(x).toUpperCase(); }).indexOf(String(ma).toUpperCase()) >= 0;
+    },
+    baiTruoc: function (g) {         // bài phải hoàn thành trước bài g (null nếu không có)
+      if (!g || !g.bai || g.bai <= 1) return null;
+      return (C.GAMES || []).filter(function (x) { return x.khoa === g.khoa && x.bai === g.bai - 1; })[0] || null;
+    },
+    moKhoa: function (g) { var t = this.baiTruoc(g); return !t || this.hoanThanh(t.id); },
     khoaTienDo: function () { var p = get(PHIEN); return 'ttgp-tien-do' + (p ? '-' + String(p.ma).toLowerCase() : ''); },
     choGui: function () { return (get(CHO) || []).length; },
     /* trả về: 'ok' | 'mang' (chưa gửi được, sẽ gửi lại) | 'phien' (cần đăng nhập lại) | 'khong' (chế độ thử) */
@@ -48,6 +70,7 @@
       return q.reduce(function (p, it) {
         return p.then(function () {
           return api(Object.assign({ action: 'score' }, it)).then(function (r) {
+            if (r.ok && r.tienDo) capNhatTienDo(r.tienDo);
             if (!r.ok) { con.push(it); kq = r.loi === 'PHIEN' ? 'phien' : (kq === 'phien' ? kq : 'mang'); }
           }).catch(function () { con.push(it); if (kq === 'ok') kq = 'mang'; });
         });
