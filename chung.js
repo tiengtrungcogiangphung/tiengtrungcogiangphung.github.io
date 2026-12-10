@@ -51,7 +51,7 @@
       for (k in b) out[k] = Math.max(out[k] || 0, +b[k] || 0);
       return out;
     },
-    soVongQua: function (id) { var t = this.tienDo(id), d = C.diemQua || 70; return VONG.filter(function (v) { return (t[v] || 0) >= d; }).length; },
+    soVongQua: function (id) { var t = this.tienDo(id), d = C.diemQua || 70, dv = C.diemQuaVong || {}; return VONG.filter(function (v) { return (t[v] || 0) >= (dv[v] != null ? dv[v] : d); }).length; },
     hoanThanh: function (id) { return this.soVongQua(id) === VONG.length; },
     /* số ngày em đã học: lấy số lớn hơn giữa trang tính và lịch sử trên máy này */
     soNgay: function () {
