@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiếng Trung Cô Giang Phùng</title>
+<meta name="claude:search" content="Website học tiếng Trung cho học viên của lớp Tiếng Trung Cô Giang Phùng. Trang chủ có thư viện trò chơi ôn từ vựng HSK 1–2 theo bộ thủ, lọc theo cấp độ, tìm kiếm và lưu tiến độ học trên máy. Phong cách thẻ chữ Hán, nền đỏ son và vàng nắng, giống một cuốn sổ tay luyện chữ.">
+<meta name="description" content="Học tiếng Trung qua trò chơi: giải mã bộ thủ, ôn từ vựng HSK 1–2, luyện nghe và luyện nói cùng Cô Giang Phùng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ấm áp, khích lệ, như lớp học của cô — rõ ràng cho học viên mọi lứa tuổi
+   IDEA: cuốn sổ tay luyện chữ Hán: thẻ từ, ô chữ điền, con dấu đỏ
+   PICTURE: chồng thẻ chữ 人 / 你 / 他 nghiêng, con dấu 学 và mặt trời của logo
+   COLOUR+TYPE: đỏ son chủ đạo, vàng nắng phụ, mực tím than; Be Vietnam Pro + Noto Serif SC cho chữ Hán
+   LAYOUT: thanh menu → băng đỏ hero → thư viện trò chơi → cách học → tiến độ → liên hệ/chân trang */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16121c);--paper:light-dark(#fff8ef,#221b2a);--ink:light-dark(#22172e,#f3ecf8);--muted:light-dark(#6c5e7a,#b8aac6);
+--red:light-dark(#c8202f,#e0414f);--redd:light-dark(#9e1622,#b52733);--sun:#f6c343;--line:light-dark(#eadfd2,#3a3044);--card:light-dark(#ffffff,#1d1724);--grid:light-dark(#f1d9d9,#3a2630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.han{font-family:"Noto Serif SC","Songti SC","SimSun","Noto Sans SC","PingFang SC","Microsoft YaHei",serif;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.lead{color:var(--muted);max-width:62ch;margin:10px 0 0}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12px 22px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:46px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;margin-right:auto}
+.seal{width:38px;height:38px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:inset 0 0 0 2px #ffffff55}
+.menu{display:flex;gap:4px;flex-wrap:wrap}
+.menu a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:600;color:var(--muted)}
+.menu a:hover{background:var(--paper);color:var(--ink)}
+.who{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.who button{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:6px 14px;min-height:38px;font-size:14px}
+.who .in{background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:600px){.who{order:-1;margin-left:auto}.menu{width:100%;justify-content:space-between;padding-bottom:8px}.menu a{padding:6px 8px;font-size:14px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="seal han">学</span><span id="siteName">Tiếng Trung Cô Giang Phùng</span></a>
+    <nav class="menu" aria-label="Mục chính">
+      <a href="#tro-choi">Bài học</a><a href="#cach-hoc">Cách học</a><a href="#tien-do">Tiến độ</a><a href="#lien-he">Liên hệ</a>
+    </nav>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(#ffffff10 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffffff10 1px,transparent 1px) 0 0/44px 44px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.kicker{display:inline-block;background:#ffffff22;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:800;margin:14px 0 14px}
+.hero h1 .han{color:var(--sun);font-size:1.05em;white-space:nowrap}
+.hero p{font-size:clamp(17px,1.8vw,19px);max-width:46ch;margin:0 0 24px;color:#ffeaea}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.b-sun{background:var(--sun);color:#3a1e00}.b-sun:hover{background:#ffd666}
+.b-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffffaa}.b-ghost:hover{background:#ffffff1a}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;font-size:15px;color:#ffdede}
+.facts b{display:block;font-size:26px;color:#fff;line-height:1.1}
+.pic{aspect-ratio:1/0.9;width:100%;max-width:520px;justify-self:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.pic{max-width:400px}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Góc học tập của học viên</span>
+      <h1>Học tiếng Trung <br>qua trò chơi <span class="han">玩中学</span></h1>
+      <p>Giải mã bộ thủ, nhớ chữ Hán bằng mẹo liên tưởng, luyện nghe và luyện nói, ôn lại đúng những từ mình hay quên.</p>
+      <div class="cta">
+        <a class="btn b-sun" href="#tro-choi" id="cta">🎮 Vào học ngay</a>
+        <a class="btn b-ghost" href="#cach-hoc">Cách học hiệu quả</a>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+    <svg class="pic" viewBox="0 0 520 470" role="img" aria-label="Chồng thẻ chữ Hán 人, 你, 他 cùng con dấu chữ 学">
+      <defs>
+        <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#5a0008" flood-opacity=".38"/></filter>
+        <pattern id="tian" width="1" height="1" patternContentUnits="objectBoundingBox">
+          <rect width="1" height="1" fill="none" stroke="#e9b7b7" stroke-width=".012"/>
+          <path d="M0 .5H1M.5 0V1" stroke="#efc9c9" stroke-width=".006" stroke-dasharray=".03 .025"/>
+          <path d="M0 0L1 1M1 0L0 1" stroke="#f3d6d6" stroke-width=".005" stroke-dasharray=".03 .025"/>
+        </pattern>
+      </defs>
+      <circle cx="430" cy="78" r="56" fill="#f6c343"/>
+      <circle cx="430" cy="78" r="56" fill="none" stroke="#ffe39a" stroke-width="10" stroke-dasharray="4 16" transform="rotate(10 430 78)"/>
+      <g filter="url(#sh)">
+        <g transform="rotate(-14 150 270)">
+          <rect x="40" y="150" width="210" height="250" rx="22" fill="#fff7ea"/>
+          <text x="145" y="300" text-anchor="middle" class="han" font-size="120" fill="#5a3d8f">你</text>
+          <text x="145" y="362" text-anchor="middle" font-size="26" font-weight="600" fill="#8b7aa3" font-family="Be Vietnam Pro,sans-serif">nǐ</text>
+        </g>
+        <g transform="rotate(12 390 290)">
+          <rect x="290" y="170" width="200" height="240" rx="22" fill="#fff7ea"/>
+          <text x="390" y="314" text-anchor="middle" class="han" font-size="116" fill="#5a3d8f">他</text>
+          <text x="390" y="374" text-anchor="middle" font-size="26" font-weight="600" fill="#8b7aa3" font-family="Be Vietnam Pro,sans-serif">tā</text>
+        </g>
+        <g transform="rotate(-2 265 250)">
+          <rect x="150" y="96" width="232" height="300" rx="24" fill="#ffffff"/>
+          <rect x="178" y="124" width="176" height="176" fill="url(#tian)"/>
+          <text x="266" y="270" text-anchor="middle" class="han" font-size="150" fill="#c8202f">人</text>
+          <text x="266" y="344" text-anchor="middle" font-size="30" font-weight="800" fill="#22172e" font-family="Be Vietnam Pro,sans-serif">rén</text>
+          <text x="266" y="374" text-anchor="middle" font-size="19" fill="#6c5e7a" font-family="Be Vietnam Pro,sans-serif">người</text>
+        </g>
+      </g>
+      <g transform="rotate(8 92 96)">
+        <rect x="42" y="46" width="100" height="100" rx="14" fill="#9e1622" stroke="#ffd9d9" stroke-width="4"/>
+        <rect x="54" y="58" width="76" height="76" rx="8" fill="none" stroke="#ffd9d9" stroke-width="2"/>
+        <text x="92" y="122" text-anchor="middle" class="han" font-size="62" fill="#ffe9e9">学</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.band{padding-block:clamp(44px,6vw,84px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;flex-wrap:wrap;margin-bottom:22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px 16px;min-height:42px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{font:inherit;font-size:16px;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(260px,100%)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
+.game .face{height:150px;display:grid;place-items:center;position:relative;background:var(--c);color:#fff}
+.game .face::after{content:"";position:absolute;inset:16px;border:1.5px dashed #ffffff66;border-radius:14px}
+.game .face .han{font-size:84px;line-height:1}
+.game .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.game h3{font-size:20px;font-weight:800}
+.game .meta{font-size:14px;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.prog{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--red)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--red)}
+.game.soon{opacity:.72}.game.soon .face{background:repeating-linear-gradient(135deg,#8f8399 0 14px,#9a8ea4 14px 28px)}
+.soonlbl{position:absolute;top:12px;right:12px;background:#22172e;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;z-index:1}
+.baino{font-size:13px;font-weight:800;color:var(--red);letter-spacing:.02em}
+.login{display:grid;place-items:center;padding:10px 0 20px}
+.lcard{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center;box-shadow:0 18px 40px #4b1a2a18}
+.lcard .big{width:64px;height:64px;font-size:36px;margin:0 auto 12px;border-radius:14px}
+.lcard h3{font-size:24px;font-weight:800}
+.lcard form{display:flex;flex-direction:column;gap:12px;margin-top:16px;text-align:left}
+.lcard label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:600}
+.lcard input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.b-red{background:var(--red);color:#fff;justify-content:center;margin-top:4px}.b-red:hover{background:var(--redd)}.b-red:disabled{opacity:.6;cursor:wait}
+.lmsg{min-height:24px;font-size:15px;color:var(--red);text-align:center}
+.demo{margin-top:16px;font-size:14px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:18px}
+</style>
+<section class="band" id="tro-choi">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Bài học &amp; trò chơi</h2>
+        <p class="lead">Mỗi bài là một nhóm từ theo bộ thủ. Chọn một bài, chơi đủ các vòng, rồi ôn lại những từ còn sai.</p>
+      </div>
+      <div class="tools" id="tools">
+        <div class="chips" role="group" aria-label="Lọc theo cấp độ" id="chips"></div>
+        <input class="search" id="q" type="search" placeholder="Tìm: bộ Nhân, 人, rén…" aria-label="Tìm trò chơi">
+      </div>
+    </div>
+    <div class="games" id="games"></div>
+    <div id="login" class="login" hidden>
+      <div class="lcard">
+        <div class="seal han big">学</div>
+        <h3>Đăng nhập để vào học</h3>
+        <p class="small">Mã học viên và mật khẩu do cô Giang Phùng cấp. Quên mật khẩu thì em nhắn cô nhé.</p>
+        <form id="lform" novalidate>
+          <label>Mã học viên<input id="lgMa" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+          <label>Mật khẩu<input id="lgMk" type="password" autocomplete="current-password" required></label>
+          <button class="btn b-red" id="lbtn" type="submit">Đăng nhập</button>
+          <div id="lmsg" class="lmsg" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+    <p class="demo" id="demo" hidden>🧪 Chế độ thử: chưa bật tài khoản học viên, ai cũng vào học được và điểm chưa gửi về cho cô.</p>
+  </div>
+</section>
+
+<style>
+.how{background:var(--paper);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:26px;counter-reset:s}
+.step{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line);position:relative}
+.step .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:var(--red);color:#fff;margin-bottom:12px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:16px}
+.tip{margin-top:22px;padding:14px 18px;border-radius:16px;background:var(--card);border-left:5px solid var(--sun);font-size:16px}
+</style>
+<section class="band how" id="cach-hoc">
+  <div class="wrap">
+    <h2>Học thế nào cho nhớ lâu?</h2>
+    <p class="lead">Mỗi buổi chỉ cần 10–15 phút, làm theo bốn bước sau.</p>
+    <div class="steps">
+      <div class="step"><div class="ic han">人</div><h3>1. Giải mã bộ thủ</h3><p>Nhìn công thức chữ (亻 + 也 …) và mẹo liên tưởng để hiểu vì sao chữ mang nghĩa đó.</p></div>
+      <div class="step"><div class="ic">🔊</div><h3>2. Nghe và đọc theo</h3><p>Bấm 🔊 để nghe mẫu. Chú ý thanh điệu, vì nhiều chữ chỉ khác nhau ở thanh.</p></div>
+      <div class="step"><div class="ic">🎮</div><h3>3. Chơi đủ các vòng</h3><p>Chữ → nghĩa, nghĩa → chữ, nghe → phiên âm, rồi tự nói. Nhớ theo nhiều chiều sẽ bền hơn.</p></div>
+      <div class="step"><div class="ic">🔁</div><h3>4. Ôn lại từ sai</h3><p>Cuối mỗi vòng, bấm “Ôn lại từ sai”. Hôm sau quay lại chơi thêm một lần nữa.</p></div>
+    </div>
+    <div class="tip">💡 Mẹo nhỏ: dùng <b>Google Chrome</b> hoặc <b>Safari</b> để nghe phát âm và luyện nói. Mở trang trong Zalo hay Messenger có thể không có tiếng.</div>
+  </div>
+</section>
+
+<style>
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.stat div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.stat b{display:block;font-size:clamp(28px,4vw,40px);color:var(--red);line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+.hist{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 18px}
+.hist .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hist .row:last-child{border:0}
+.hist .row span{color:var(--muted);white-space:nowrap}
+.small{font-size:14px;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--muted);text-decoration:underline;font-size:14px;font-weight:400}
+@media(max-width:820px){.me{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tien-do">
+  <div class="wrap me">
+    <div>
+      <h2>Tiến độ của em</h2>
+      <p class="lead">Kết quả được lưu ngay trên điện thoại hoặc máy tính em đang dùng, không cần đăng nhập.</p>
+      <div class="stat" id="stat"></div>
+    </div>
+    <div>
+      <div class="hist" id="hist"></div>
+      <p class="small">Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ sẽ bắt đầu lại. <button class="linkbtn" id="reset">Xóa tiến độ trên máy này</button></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:#22172e;color:#efe7f6;padding-block:clamp(40px,5vw,64px) 28px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.foot h2{color:#fff}
+.foot p{color:#cbbfd8;margin:10px 0 0;max-width:52ch}
+.contacts{display:flex;flex-direction:column;gap:10px}
+.contacts a,.contacts div{display:flex;gap:10px;align-items:center;background:#ffffff12;border-radius:14px;padding:12px 16px;text-decoration:none;color:#fff;font-weight:600;overflow-wrap:anywhere}
+.copy{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:18px;font-size:14px;color:#a998bb;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="foot" id="lien-he">
+  <div class="wrap">
+    <div>
+      <h2>Học cùng Cô Giang Phùng</h2>
+      <p>Có câu hỏi về bài học, muốn đăng ký lớp hay góp ý cho trò chơi? Nhắn cho cô qua các kênh bên cạnh.</p>
+    </div>
+    <div class="contacts" id="contacts"></div>
+    <div class="copy"><span>© <span id="yr"></span> Tiếng Trung Cô Giang Phùng</span><span class="han">加油！ Cố lên nhé!</span></div>
+  </div>
+</footer>
+
+<script src="cau-hinh.js"></script>
+<script src="chung.js"></script>
+<script>
+{
+/* Nội dung website (tên, liên hệ, danh sách bài) nằm trong file cau-hinh.js */
+const SITE=window.TTGP||{ten:'Tiếng Trung Cô Giang Phùng',GAMES:[]};
+const GAMES=SITE.GAMES||[];
+const tk=window.TK||{canDangNhap:()=>false,phien:()=>null,khoaTienDo:()=>'ttgp-tien-do',guiHangCho:()=>Promise.resolve('ok'),dangXuat(){}};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=()=>{try{return JSON.parse(localStorage.getItem(tk.khoaTienDo()))||{}}catch(e){return {}}};
+let P=load(),level='Tất cả';
+
+$('siteName').textContent=SITE.ten;$('yr').textContent=new Date().getFullYear();
+const ready=GAMES.filter(g=>g.san);
+$('facts').innerHTML=`<div><b>${ready.length}</b>bài học</div><div><b>${ready.reduce((a,g)=>a+(g.tu||0),0)}</b>từ vựng</div><div><b>HSK 1–2</b>cấp độ</div>`;
+
+const LEVELS=['Tất cả','HSK 1','HSK 2'];
+function chips(){$('chips').innerHTML=LEVELS.map(l=>`<button class="chip" aria-pressed="${l===level}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;level=b.dataset.l;chips();render()});
+$('q').addEventListener('input',render);
+
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+function render(){
+  const q=norm($('q').value.trim());
+  const list=GAMES.filter(g=>(level==='Tất cả'||g.cap.includes(level))&&(!q||norm([g.bai?'bai '+g.bai:'',g.ten,g.bo,g.han,g.cap.join(' ')].join(' ')).includes(q)));
+  $('games').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Chưa có trò chơi phù hợp. Thử từ khóa khác nhé.</div>';
+}
+function card(g){
+  const p=P[g.id],inner=`<div class="face" style="--c:${esc(g.mau)}">${g.san?'':'<span class="soonlbl">Sắp ra mắt</span>'}<span class="han">${esc(g.han)}</span></div>
+   <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta"><span class="han">${esc(g.bo)}</span>${g.san?` · ${g.tu} từ · ${g.vong} vòng chơi`:''}</div>
+   <div class="tags">${g.cap.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>
+   ${g.san?(p?`<div class="prog">Đã chơi ${p.luot} lượt · Tốt nhất ${p.best}%<div class="bar"><i style="width:${Math.min(100,p.best)}%"></i></div></div>`:'<div class="prog">▶ Bắt đầu chơi</div>'):''}</div>`;
+  return g.san?`<a class="game" href="${esc(g.file)}">${inner}</a>`:`<div class="game soon" aria-disabled="true">${inner}</div>`;
+}
+
+function progress(){
+  P=load();const ids=Object.keys(P).filter(id=>GAMES.some(g=>g.id===id));
+  const luot=ids.reduce((a,id)=>a+(P[id].luot||0),0);
+  const best=ids.length?Math.round(ids.reduce((a,id)=>a+(P[id].best||0),0)/ids.length):0;
+  $('stat').innerHTML=`<div><b>${ids.length}/${ready.length}</b><span>trò chơi đã thử</span></div><div><b>${luot}</b><span>lượt chơi</span></div><div><b>${ids.length?best+'%':'–'}</b><span>điểm tốt nhất TB</span></div>`;
+  const rows=ids.flatMap(id=>(P[id].lichSu||[]).map(h=>({...h,ten:(GAMES.find(g=>g.id===id)||{}).ten}))).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,6);
+  $('hist').innerHTML=rows.length?rows.map(h=>`<div class="row"><div><b>${esc(h.ten)}</b> · ${esc(h.vong)}<br><span class="small">${esc(new Date(h.t).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}))}</span></div><span><b>${esc(h.diem)}</b> điểm</span></div>`).join(''):'<div class="row"><div>Em chưa chơi trò nào. Bắt đầu với <a href="#tro-choi">Giải mã bộ Nhân</a> nhé! 🌱</div></div>';
+}
+$('reset').addEventListener('click',()=>{if($('reset').dataset.ok){try{localStorage.removeItem(tk.khoaTienDo())}catch(e){}$('reset').textContent='Đã xóa.';delete $('reset').dataset.ok;progress();render()}else{$('reset').dataset.ok=1;$('reset').textContent='Bấm lần nữa để xác nhận xóa'}});
+
+function contacts(){
+  const c=[];
+  if(SITE.zalo)c.push(`<a href="https://zalo.me/${esc(SITE.zalo.replace(/\D/g,''))}" target="_blank" rel="noopener">💬 Zalo: ${esc(SITE.zalo)}</a>`);
+  if(SITE.facebook)c.push(`<a href="${esc(SITE.facebook)}" target="_blank" rel="noopener">📘 Facebook</a>`);
+  if(SITE.dienThoai)c.push(`<div>📞 ${esc(SITE.dienThoai)}</div>`);
+  if(SITE.email)c.push(`<div>✉️ ${esc(SITE.email)}</div>`);
+  $('contacts').innerHTML=c.join('')||'<div>💬 Hỏi cô trực tiếp trong nhóm lớp nhé!</div>';
+}
+function gate(){
+  const need=tk.canDangNhap(),s=tk.phien(),locked=need&&!s;
+  $('tools').hidden=locked;$('games').hidden=locked;$('login').hidden=!locked;$('demo').hidden=need;
+  $('cta').textContent=locked?'🔐 Đăng nhập để học':'🎮 Vào học ngay';
+  $('who').innerHTML=s?`<span>👋 ${esc(s.ten)}</span><button id="out">Đăng xuất</button>`:locked?'<button class="in" onclick="document.getElementById(\'tro-choi\').scrollIntoView();document.getElementById(\'lgMa\').focus()">Đăng nhập</button>':'';
+  const o=$('out');if(o)o.onclick=()=>{tk.dangXuat();refresh()};
+}
+function refresh(){gate();P=load();render();progress()}
+$('lform').addEventListener('submit',async e=>{
+  e.preventDefault();const ma=$('lgMa').value.trim(),mk=$('lgMk').value;
+  if(!ma||!mk){$('lmsg').textContent='Em nhập đủ mã học viên và mật khẩu nhé.';return}
+  $('lbtn').disabled=true;$('lbtn').textContent='Đang kiểm tra…';$('lmsg').textContent='';
+  try{const r=await tk.dangNhap(ma,mk);if(r.ok){$('lgMk').value='';refresh();tk.guiHangCho();$('tro-choi').scrollIntoView()}else $('lmsg').textContent=r.loi||'Đăng nhập chưa được, em thử lại nhé.'}
+  catch(err){$('lmsg').textContent='Không kết nối được. Em kiểm tra mạng Internet rồi thử lại nhé.'}
+  $('lbtn').disabled=false;$('lbtn').textContent='Đăng nhập';
+});
+chips();contacts();refresh();tk.guiHangCho().then(r=>{if(r==='phien')refresh()});
+window.addEventListener('pageshow',refresh);
+}
+</script>
+</body>
+</html>
