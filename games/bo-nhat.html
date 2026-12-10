@@ -174,7 +174,7 @@ code{background:#efe7fb;padding:1px 5px;border-radius:5px;font-size:15px}
 
 <script src="../cau-hinh.js?v=20261210d"></script>
 <script src="../chung.js?v=20261210d"></script>
-<script src="../dong-am.js?v=1"></script>
+<script src="../dong-am.js?v=2"></script>
 <script id="vocab" type="application/json">
 {
  "settings": {
@@ -503,9 +503,21 @@ function mark(i,ok){if(seen.has(i))return;seen.add(i);if(ok)points+=10;else wron
 /* ---------- vòng 6: luyện nói (nhận giọng nói) ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 /* chữ đồng âm (cùng phiên âm, cùng thanh điệu): máy hay nghe ra chữ khác cùng âm, vẫn tính là đọc đúng */
-const DONG_AM=(()=>{const m={};String(window.TTGP_DONG_AM||'').split('|').forEach(g=>{for(const c of g)m[c]=(m[c]||'')+g});return m})();
-function khop(h,t){if(h.includes(t))return true;const n=t.length;for(let s=0;s+n<=h.length;s++){let ok=true;for(let k=0;k<n;k++){const x=h[s+k],y=t[k];if(x!==y&&!(DONG_AM[y]||'').includes(x)){ok=false;break}}if(ok)return true}return false}
-function khopTu(alts){const w=W[order[q]];const targets=[w.chu,...String(w.chapNhan||'').split(/[,，;；、\s]+/)].map(clean).filter(Boolean);return alts.map(clean).filter(Boolean).some(h=>targets.some(t=>khop(h,t)))}
+const AM=window.TTGP_AM||{},CHU_AM={};for(const s in AM)for(const c of AM[s])(CHU_AM[c]=CHU_AM[c]||new Set()).add(s);
+/* tách phiên âm của từ thành từng âm tiết, bỏ dấu thanh (vd "jīchǎng" → ["ji","chang"]) */
+const VAN=/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|van|ai|ei|ao|ou|an|en|er|ia|ie|iu|in|ua|uo|ui|un|ve|ue|a|o|e|i|u|v)$/;
+function tachAm(py,n){
+  const s=String(py||'').split('/')[0].normalize('NFD').replace(/u\u0308/g,'v').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ü/g,'v').replace(/[^a-z]/g,'');
+  const tim=(i,k)=>{if(i===s.length)return k===0?[]:null;if(k===0)return null;
+    for(let L=Math.min(6,s.length-i);L>=1;L--){const p=s.slice(i,i+L);if(!VAN.test(p)||(i>0&&/^[aeo]/.test(p)))continue;const r=tim(i+L,k-1);if(r)return [p.replace(/^([jqxy])v/,'$1u').replace(/^([ln])ue$/,'$1ve'),...r]}return null};
+  return tim(0,n);
+}
+/* chữ máy nghe được (x) có cùng âm đọc với chữ đúng (y) không, không tính thanh điệu */
+function cungAm(x,y,am){if(x===y)return true;const a=CHU_AM[x];if(!a)return false;if(am&&a.has(am))return true;const b=CHU_AM[y];if(b)for(const s of b)if(a.has(s))return true;return false}
+function khop(h,t,ams){if(h.includes(t))return true;const n=t.length;for(let s=0;s+n<=h.length;s++){let ok=true;for(let k=0;k<n;k++)if(!cungAm(h[s+k],t[k],ams&&ams[k])){ok=false;break}if(ok)return true}return false}
+function khopTu(alts){const w=W[order[q]],chu=clean(w.chu),ams=tachAm(w.phienAm,chu.length);
+  const khac=String(w.chapNhan||'').split(/[,，;；、\s]+/).map(clean).filter(Boolean);
+  return alts.map(clean).filter(Boolean).some(h=>khop(h,chu,ams)||khac.some(t=>khop(h,t,null)))}
 let rec=null,listening=false,tries=0,micSan=false;
 const clean=s=>String(s||'').replace(/[\s\p{P}\p{S}A-Za-z0-9]/gu,'');
 function stopListening(){listening=false;if(rec){try{rec.onend=rec.onerror=rec.onresult=null;rec.abort()}catch(e){}rec=null}}
