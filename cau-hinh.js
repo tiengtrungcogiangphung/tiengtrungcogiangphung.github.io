@@ -21,7 +21,7 @@ window.TTGP = {
      san: true  = đã có game, học viên vào học được
      san: false = hiện thẻ "Sắp ra mắt"                                  */
   GAMES: [
-    { id: 'bo-nhan', bai: 1, file: 'games/bo-nhan.html', han: '人', ten: 'Giải mã bộ Nhân', bo: '人 / 亻', tu: 21, vong: 6, cap: ['HSK 1', 'HSK 2'], mau: '#7b4bc4', san: true },
+    { id: 'bo-nhan', bai: 1, file: 'games/bo-nhan.html', han: '人', ten: 'Giải mã bộ Nhân', bo: '人 / 亻', tu: 21, vong: 5, cap: ['HSK 1', 'HSK 2'], mau: '#7b4bc4', san: true },
     { id: 'bo-khau', han: '口', ten: 'Giải mã bộ Khẩu', bo: '口', cap: ['HSK 1', 'HSK 2'], mau: '#c8202f', san: false },
     { id: 'bo-thuy', han: '氵', ten: 'Giải mã bộ Thủy', bo: '水 / 氵', cap: ['HSK 1', 'HSK 2'], mau: '#1f6fb2', san: false },
     { id: 'bo-moc', han: '木', ten: 'Giải mã bộ Mộc', bo: '木', cap: ['HSK 1', 'HSK 2'], mau: '#3d7a3a', san: false },
