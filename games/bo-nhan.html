@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Bài 1: trò chơi ôn 21 từ vựng HSK 1–2 có bộ Nhân 人 / 亻, gồm năm vòng: chọn chữ theo nghĩa, ghép thẻ, nghe chọn phiên âm, đọc chữ đoán nghĩa và luyện nói.">
 <style>
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:#f4efff;color:#30204c;font:18px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1000px;margin:auto;padding:24px}
 header{text-align:center}
@@ -52,12 +53,15 @@ sup.star{font-size:14px;color:#b0861b}
 .spk{padding:4px 10px;border-radius:999px;font-size:17px;vertical-align:middle;margin:0 4px}
 .score-big{font-size:56px;font-weight:bold;color:#6239a0}
 .review{max-height:none}
+.scope{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.scope button{padding:9px 16px;border-radius:999px;font-size:16px}
+.scope button.on{background:#6338a1;color:#fff;border-color:#6338a1}
 .mic{font-size:20px;padding:16px 28px;border-radius:999px}
 .mic.on{background:#c0392b;animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 12px #c0392b33}}
 #toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);width:min(680px,calc(100% - 24px));background:#30204c;color:#fff;border-radius:14px;padding:14px 16px;font-size:16px;box-shadow:0 8px 30px #0005;z-index:9;text-align:left}
 #toast .small{color:#ddd0f3}
-.homelink{display:inline-block;margin-bottom:6px;color:#6239a0;font-weight:600;text-decoration:none;font-size:16px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #cbb9e8}
+.homelink{display:table;margin:0 auto 8px;color:#6239a0;font-weight:600;text-decoration:none;font-size:16px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #cbb9e8}
 .ghost{background:transparent;border-style:dashed;font-size:15px;padding:10px 16px}
 /* editor */
 #editor{text-align:left}
@@ -96,6 +100,7 @@ code{background:#efe7fb;padding:1px 5px;border-radius:5px;font-size:15px}
   <p id="subtitle"></p>
 </header>
 
+<div class="scope" id="scope" role="group" aria-label="Phạm vi từ"><button id="scRand" class="on" onclick="setScope(false)"></button><button id="scAll" onclick="setScope(true)"></button></div>
 <nav id="nav">
   <button onclick="start(0)">🔍 1. Giải mã chữ Hán</button>
   <button onclick="start(1)">🃏 2. Lật thẻ ghép nghĩa</button>
@@ -124,7 +129,8 @@ code{background:#efe7fb;padding:1px 5px;border-radius:5px;font-size:15px}
     <label class="f">Dòng thương hiệu<input type="text" id="s_thuongHieu"></label>
     <label class="f">Tiêu đề game<input type="text" id="s_tieuDe"></label>
     <label class="f">Dòng mô tả (<code>{n}</code> sẽ tự thay bằng số từ)<input type="text" id="s_moTa"></label>
-    <label class="f">Bộ thủ ở gốc cây (vòng 5)<input type="text" id="s_boThu"></label>
+    <label class="f">Số từ mỗi lượt chơi (0 = luôn chơi cả bài)<input type="text" id="s_soTuMoiLuot" inputmode="numeric"></label>
+    <input type="hidden" id="s_boThu">
     <label class="f" style="grid-column:1/-1">Ghi chú cuối trang<input type="text" id="s_ghiChu"></label>
   </fieldset>
 
@@ -173,6 +179,7 @@ code{background:#efe7fb;padding:1px 5px;border-radius:5px;font-size:15px}
   "boThu": "人 / 亻",
   "ghiChu": "Mẹo nhớ là liên tưởng giúp học dễ hơn, không phải giải thích nguồn gốc chữ Hán. Chữ có dấu ★ chứa thành phần 人 nhưng không thuộc bộ Nhân.",
   "anNutChinhSua": true,
+  "soTuMoiLuot": "10",
   "maGame": "bo-nhan",
   "trangChu": "../index.html"
 },
@@ -244,14 +251,14 @@ function testSound(){
 const spk=i=>`<button class="spk" onclick="event.stopPropagation();say(W[${i}].chu)" title="Nghe phát âm" aria-label="Nghe phát âm">🔊</button>`;
 
 /* ---------- giao diện chung ---------- */
-function renderHeader(){const s=DATA.settings;$('brand').textContent=s.thuongHieu;$('title').textContent=s.tieuDe;document.title=s.tieuDe||'Game từ vựng';$('subtitle').textContent=(s.moTa||'').replace(/\{n\}/g,W.length);$('note').textContent=s.ghiChu||'';$('editBtn').hidden=!!s.anNutChinhSua&&!/giaovien/i.test(location.hash);const h=$('homeLink');h.hidden=!s.trangChu;if(s.trangChu)h.href=s.trangChu}
+function renderHeader(){const s=DATA.settings;$('brand').textContent=s.thuongHieu;$('title').textContent=s.tieuDe;document.title=s.tieuDe||'Game từ vựng';$('subtitle').textContent=(s.moTa||'').replace(/\{n\}/g,W.length);$('note').textContent=s.ghiChu||'';renderScope();$('editBtn').hidden=!!s.anNutChinhSua&&!/giaovien/i.test(location.hash);const h=$('homeLink');h.hidden=!s.trangChu;if(s.trangChu)h.href=s.trangChu}
 function welcome(msg){clearInterval(timer);clearTimeout(retryTimer);mode=-1;$('status').textContent='Chọn vòng chơi';$('score').textContent='0 điểm';$('clock').textContent='⏱ 0 giây';$('game').innerHTML=`<h2>Sẵn sàng chinh phục ${W.length} từ?</h2><p>Chọn một vòng chơi ở phía trên.</p>`;$('feedback').innerHTML=msg||'';$('actions').innerHTML=''}
 function stats(s){$('status').textContent=s;$('score').textContent=points+' điểm'}
 const fmt=s=>s<60?s+' giây':Math.floor(s/60)+' phút '+(s%60)+' giây';
 function card(i){const w=W[i];return `<div class="card"><span class="han">${esc(w.chu)}</span>${spk(i)}<b>${esc(w.phienAm)}</b> · ${esc(w.nghia)}${w.congThuc?`<div class="formula">🧩 ${esc(w.congThuc)}</div>`:''}${w.meo?`<div class="hint">💡 ${esc(w.meo)}</div>`:''}${w.ngoaiBo?'<div class="small">★ Chữ này chứa thành phần của bộ nhưng không thuộc bộ đó.</div>':''}</div>`}
 
 /* ---------- trạng thái ---------- */
-let onTap=false,mode=-1,order=[],q=0,points=0,maxPoints=0,seconds=0,timer,retryTimer,locked=false,wrong=new Set(),wrongLast=[],OPTS=[];
+let scopeAll=false,onTap=false,mode=-1,order=[],q=0,points=0,maxPoints=0,seconds=0,timer,retryTimer,locked=false,wrong=new Set(),wrongLast=[],OPTS=[];
 let tiles=[],sel=[],matched=[],groups=[],group=0,lastMatch=null;
 let seen=new Set(),picked=null;
 
@@ -259,13 +266,27 @@ function start(m,subset){
   if(!$('editor').hidden)hideEditor();
   clearTimeout(retryTimer);clearInterval(timer);stopListening();
   mode=m;onTap=!!(subset&&subset.length);q=0;points=0;seconds=0;wrong=new Set();seen=new Set();picked=null;
-  const pool=subset&&subset.length?subset.filter(i=>i<W.length):W.map((_,i)=>i);
+  const n=perRound(),pool=subset&&subset.length?subset.filter(i=>i<W.length):(!scopeAll&&n)?pickWords(n):W.map((_,i)=>i);
   order=shuffle(pool);maxPoints=10*order.length;
   $('clock').textContent='⏱ 0 giây';
   timer=setInterval(()=>$('clock').textContent='⏱ '+fmt(++seconds),1000);
   if(m===1)memoryInit();else if(m===4)tree();else if(m===5)speakRound();else quiz();
   $('play').scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+/* ---------- phạm vi từ: 10 từ ngẫu nhiên hoặc cả bài ---------- */
+function perRound(){const n=parseInt(DATA.settings.soTuMoiLuot,10);return n>0&&n<W.length?n:0}
+function pickWords(n){
+  const K='ttgp-tu-'+(DATA.settings.maGame||'game')+(window.TK&&TK.phien()?'-'+String(TK.phien().ma).toLowerCase():'');
+  let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  const all=shuffle(W.map((_,i)=>i)).sort((a,b)=>(st[W[a].chu]||0)-(st[W[b].chu]||0)); // ưu tiên từ ít gặp
+  const pick=all.slice(0,n);pick.forEach(i=>st[W[i].chu]=(st[W[i].chu]||0)+1);
+  try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+  return pick;
+}
+function renderScope(){const n=perRound();$('scope').hidden=!n;$('scRand').textContent='🎲 Mỗi lượt '+n+' từ ngẫu nhiên';$('scAll').textContent='📚 Ôn tập cả bài ('+W.length+' từ)';$('scRand').classList.toggle('on',!scopeAll);$('scAll').classList.toggle('on',scopeAll)}
+function setScope(all){scopeAll=all;renderScope();if(mode>=0)start(mode)}
+const scopeLabel=()=>onTap?' (ôn từ sai)':perRound()&&!scopeAll?' · '+perRound()+' từ ngẫu nhiên':' · cả bài';
 
 /* ---------- vòng 1, 3, 4: trắc nghiệm ---------- */
 const TONES={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù','ü':'ǖǘǚǜ'};
@@ -411,7 +432,7 @@ function tenBai(){const G=(window.TTGP&&TTGP.GAMES||[]).find(g=>g.id===DATA.sett
 function sendScore(wl){
   if(!window.TK||!TK.canDangNhap())return;
   const box=document.createElement('p');box.id='sendStatus';box.className='small';box.textContent='📤 Đang gửi điểm cho cô…';$('game').appendChild(box);
-  TK.guiDiem({bai:tenBai(),vong:MODES[mode]+(onTap?' (ôn từ sai)':''),diem:points,toiDa:maxPoints,giay:seconds,tuSai:wl.map(i=>W[i].chu).join(' ')})
+  TK.guiDiem({bai:tenBai(),vong:MODES[mode]+scopeLabel(),diem:points,toiDa:maxPoints,giay:seconds,tuSai:wl.map(i=>W[i].chu).join(' ')})
    .then(r=>{box.textContent=r==='ok'?'✅ Đã gửi điểm cho cô.':r==='phien'?'⚠️ Phiên đăng nhập đã hết. Em về trang chủ đăng nhập lại, điểm sẽ tự gửi.':r==='khong'?'':'📶 Chưa gửi được vì mất mạng. Điểm đã được lưu và sẽ tự gửi lại khi có mạng.'});
 }
 function loginGate(){
@@ -432,13 +453,13 @@ document.addEventListener('keydown',e=>{
 /* ================= TRÌNH CHỈNH SỬA ================= */
 let draft=null,dirty=false,lastDel=null;
 const COLS=[['chu','Chữ Hán','6em'],['phienAm','Phiên âm','8em'],['nghia','Nghĩa','13em'],['congThuc','Công thức chữ (hiện sau khi trả lời)','15em'],['meo','Mẹo nhớ (hiện trong câu hỏi)','22em'],['emoji','Emoji','5em'],['chapNhan','Luyện nói: chữ đồng âm cũng tính đúng','10em']];
-const SKEYS=['thuongHieu','tieuDe','moTa','boThu','ghiChu'];
+const SKEYS=['thuongHieu','tieuDe','moTa','soTuMoiLuot','boThu','ghiChu'];
 const blank=()=>({chu:'',phienAm:'',nghia:'',congThuc:'',meo:'',emoji:'',chapNhan:'',ngoaiBo:false});
 function openEditor(){
   if(!draft)draft=clone(DATA);
   SKEYS.forEach(k=>{const el=$('s_'+k);el.value=draft.settings[k]||'';el.oninput=()=>{draft.settings[k]=el.value;dirty=true}});
   renderTable();$('emsg').innerHTML='';
-  $('editor').hidden=false;$('play').hidden=true;$('nav').hidden=true;$('editBtn').hidden=true;$('note').hidden=true;
+  $('editor').hidden=false;$('play').hidden=true;$('nav').hidden=true;$('scope').hidden=true;$('editBtn').hidden=true;$('note').hidden=true;
   $('editor').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function hideEditor(){$('editor').hidden=true;$('play').hidden=false;$('nav').hidden=false;$('note').hidden=false;renderHeader()}
