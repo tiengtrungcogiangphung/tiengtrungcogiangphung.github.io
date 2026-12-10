@@ -316,16 +316,18 @@ function pinyinOpts(i){
   shuffle(W.map((_,k)=>k).filter(k=>k!==i)).forEach(k=>add(W[k].phienAm));
   tv.forEach(add);return d;
 }
+const nghiaTok=s=>String(s||'').toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;\/]/).map(x=>x.trim()).filter(Boolean);
+function trungNghia(a,b){const A=nghiaTok(a),B=nghiaTok(b);return A.some(x=>B.some(y=>x===y||x.includes(y)||y.includes(x)))}
 function quiz(){
   if(q>=order.length)return finish();
   locked=false;const i=order[q],w=W[i];
   stats(`Câu ${q+1}/${order.length}`);$('feedback').innerHTML='';$('actions').innerHTML='';
   const others=shuffle(W.map((_,k)=>k).filter(k=>k!==i));let prompt,cls;
   if(mode===0){
-    OPTS=shuffle([{t:w.chu,ok:1},...others.slice(0,3).map(k=>({t:W[k].chu}))]);cls='han opt-han';
+    const ds=[...others.filter(k=>!trungNghia(W[k].nghia,w.nghia)),...others.filter(k=>trungNghia(W[k].nghia,w.nghia))];OPTS=shuffle([{t:w.chu,ok:1},...ds.slice(0,3).map(k=>({t:W[k].chu}))]);cls='han opt-han';
     prompt=(w.emoji?`<div class="emoji">${esc(w.emoji)}</div>`:'')+`<div class="mean">${esc(w.nghia)}</div>`+(w.meo?`<p class="hint">💡 ${esc(w.meo)}</p>`:'')+'<p>Chọn chữ Hán đúng</p>';
   }else if(mode===3){
-    const u=new Set([norm(w.nghia)]),d=[];for(const k of others){if(d.length<3&&!u.has(norm(W[k].nghia))){u.add(norm(W[k].nghia));d.push({t:W[k].nghia})}}
+    const u=new Set([norm(w.nghia)]),d=[];for(const k of others){if(d.length<3&&!u.has(norm(W[k].nghia))&&!trungNghia(W[k].nghia,w.nghia)){u.add(norm(W[k].nghia));d.push({t:W[k].nghia})}}
     OPTS=shuffle([{t:w.nghia,ok:1},...d]);cls='opt-text';
     prompt=`<div class="big han">${esc(w.chu)}</div><p>${spk(i)} Chữ này nghĩa là gì?</p>`;
   }else{
@@ -362,7 +364,7 @@ function flip(k){
   if(sel.length===1&&tiles[sel[0]].face===tiles[k].face){sel=[k];return memory()}
   sel.push(k);lastMatch=null;
   if(sel.length===2){const[a,b]=sel;
-    if(tiles[a].i===tiles[b].i){matched.push(a,b);points+=10;lastMatch=tiles[a].i;sel=[];sound(true)}
+    if(tiles[a].i===tiles[b].i||norm(W[tiles[a].i].nghia)===norm(W[tiles[b].i].nghia)){matched.push(a,b);points+=10;lastMatch=tiles[a].i;sel=[];sound(true)}
     else{sound(false);points=Math.max(0,points-2);wrong.add(tiles[a].i);retryTimer=setTimeout(()=>{sel=[];memory()},1100)}}
   memory();
 }
