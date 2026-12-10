@@ -582,12 +582,12 @@ function saveProgress(pct){try{const K=window.TK?TK.khoaTienDo():'ttgp-tien-do',
 
 /* ---------- tiến độ bài: qua đủ các vòng thì hoàn thành ---------- */
 const VONG_QUA=[0,1,2,3,5];
-const diemQua=()=>(window.TTGP&&TTGP.diemQua)||70;
+const diemQua=m=>{const T=window.TTGP||{};return (T.diemQuaVong&&T.diemQuaVong[m]!=null)?T.diemQuaVong[m]:(T.diemQua||70)};
 function tienDoBai(){const id=DATA.settings.maGame||'game';if(window.TK)return TK.tienDo(id);try{return ((JSON.parse(localStorage.getItem('ttgp-tien-do'))||{})[id]||{}).vong||{}}catch(e){return {}}}
 function markNav(){
-  const t=tienDoBai(),d=diemQua();let n=0;
-  document.querySelectorAll('#nav button').forEach(b=>{const m=+(((b.getAttribute('onclick')||'').match(/start\((\d)\)/)||[])[1]);const ok=(t[m]||0)>=d;b.classList.toggle('passed',ok);if(ok&&VONG_QUA.includes(m))n++});
-  $('passInfo').innerHTML=n===VONG_QUA.length?'✅ Em đã hoàn thành bài này! Chơi lại bất cứ lúc nào để ôn.':`Để hoàn thành bài: đạt từ ${d}% trở lên ở cả ${VONG_QUA.length} vòng · Em đã qua <b>${n}/${VONG_QUA.length}</b> vòng`;
+  const t=tienDoBai(),d=diemQua(0),dn=diemQua(5);let n=0;
+  document.querySelectorAll('#nav button').forEach(b=>{const m=+(((b.getAttribute('onclick')||'').match(/start\((\d)\)/)||[])[1]);const ok=(t[m]||0)>=diemQua(m);b.classList.toggle('passed',ok);if(ok&&VONG_QUA.includes(m))n++});
+  $('passInfo').innerHTML=n===VONG_QUA.length?'✅ Em đã hoàn thành bài này! Chơi lại bất cứ lúc nào để ôn.':`Để hoàn thành bài: đạt từ ${d}% trở lên ở cả ${VONG_QUA.length} vòng${dn!==d?` (riêng Luyện nói chỉ cần ${dn}%)`:''} · Em đã qua <b>${n}/${VONG_QUA.length}</b> vòng`;
   $('passInfo').innerHTML+=' · 👀 Đã gặp <b>'+seenCount()+'/'+W.length+'</b> từ';
   return n;
 }
