@@ -288,6 +288,7 @@ let P=load(),level='Tất cả';
 $('siteName').textContent=SITE.ten;$('yr').textContent=new Date().getFullYear();
 const ready=GAMES.filter(g=>g.san);
 const khoaCuaEm=()=>KHOA.filter(k=>tk.coKhoa(k.ma));
+const daGap=g=>{try{const p=tk.phien(),st=JSON.parse(localStorage.getItem('ttgp-tu-'+g.id+(p?'-'+String(p.ma).toLowerCase():'')))||{};return Object.values(st).filter(v=>v>0).length}catch(e){return 0}};
 function facts(){const ks=khoaCuaEm(),gs=ready.filter(g=>ks.some(k=>k.ma===g.khoa));$('facts').innerHTML=`<div><b>${ks.length}</b>khóa học</div><div><b>${gs.length}</b>bài học</div><div><b>${gs.reduce((a,g)=>a+(g.tu||0),0)}</b>từ vựng</div>`}
 
 function chips(){const ks=khoaCuaEm();$('chips').hidden=ks.length<2;$('chips').innerHTML=['Tất cả',...ks.map(k=>k.ma)].map(l=>`<button class="chip" aria-pressed="${l===level}" data-l="${esc(l)}">${esc(l==='Tất cả'?l:(KHOA.find(k=>k.ma===l)||{}).ten||l)}</button>`).join('')}
@@ -314,8 +315,9 @@ function card(g){
     :done?'<div class="prog">✅ Đã qua đủ các vòng · chơi lại để ôn</div>'
     :n?`<div class="prog">Đã qua ${n}/${V} vòng <span class="small">(mỗi vòng cần ≥${esc(SITE.diemQua||70)}%)</span><div class="bar"><i style="width:${Math.round(n/V*100)}%"></i></div></div>`
     :'<div class="prog">▶ Bắt đầu học</div>';
+  const gap=open&&g.tu?`<div class="small">👀 Đã gặp ${Math.min(daGap(g),g.tu)}/${g.tu} từ</div>`:'';
   const inner=`<div class="face" style="--c:${esc(g.mau)}">${lbl}<span class="han">${esc(g.han)}</span></div>
-   <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta"><span class="han">${esc(g.bo)}</span>${g.san?` · ${g.tu} từ · ${g.vong} vòng chơi`:''}</div>${prog}</div>`;
+   <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta"><span class="han">${esc(g.bo)}</span>${g.san?` · ${g.tu} từ · ${g.vong} vòng chơi`:''}</div>${prog}${gap}</div>`;
   return open?`<a class="game" href="${esc(g.file)}">${inner}</a>`:`<div class="game ${g.san?'locked':'soon'}" aria-disabled="true">${inner}</div>`;
 }
 
