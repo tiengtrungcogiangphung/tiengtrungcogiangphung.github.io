@@ -47,6 +47,7 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
 .who{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
 .who button{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:6px 14px;min-height:38px;font-size:14px}
 .who .in{background:var(--red);color:#fff;border-color:var(--red)}
+.lapp{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff4d6;border:1px solid #f6c343;font-size:14px;line-height:1.5}
 @media(max-width:600px){.who{order:-1;margin-left:auto}.menu{width:100%;justify-content:space-between;padding-bottom:8px;gap:0}.menu a{padding:6px 5px;font-size:13px}}
 </style>
 <header class="top">
@@ -214,6 +215,8 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
           <button class="btn b-red" id="lbtn" type="submit">Đăng nhập</button>
           <div id="lmsg" class="lmsg" aria-live="polite"></div>
         </form>
+        <p class="small" id="lnho">Em chỉ cần đăng nhập 1 lần, máy sẽ tự nhớ cho lần sau.</p>
+        <p class="lapp" id="lapp" hidden>⚠️ Em đang mở trang trong <b>Zalo / Facebook</b> nên máy không nhớ được đăng nhập. Em bấm nút <b>⋯</b> (góc trên) rồi chọn <b>“Mở bằng trình duyệt”</b> (Safari hoặc Chrome) nhé.</p>
       </div>
     </div>
     <p class="demo" id="demo" hidden>🧪 Chế độ thử: chưa bật tài khoản học viên, ai cũng vào học được và điểm chưa gửi về cho cô.</p>
@@ -468,18 +471,27 @@ function phaoGiay(){
 }
 function chucMung(){tiengVui();phaoGiay()}
 function refresh(){gate();P=load();facts();chips();render();progress();huyHieu()}
+/* ghi nhớ Gmail + mật khẩu: điền sẵn Gmail lần trước, nhờ trình duyệt lưu mật khẩu */
+const GM='ttgp-gmail';
+try{const g=localStorage.getItem(GM);if(g&&!$('lgMa').value)$('lgMa').value=g}catch(e){}
+if(/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\//i.test(navigator.userAgent)){$('lapp').hidden=false}
+let tuDong=false;
+function goiYMatKhau(){ // Chrome/Android: tự điền và đăng nhập bằng mật khẩu đã lưu
+  if(tuDong||tk.phien()||!tk.canDangNhap()||!window.PasswordCredential||!navigator.credentials)return;tuDong=true;
+  navigator.credentials.get({password:true,mediation:'optional'}).then(c=>{if(c&&c.password&&!tk.phien()){$('lgMa').value=c.id;$('lgMk').value=c.password;$('lform').requestSubmit?$('lform').requestSubmit():$('lbtn').click()}}).catch(()=>{});
+}
 $('lform').addEventListener('submit',async e=>{
   e.preventDefault();const ma=$('lgMa').value.trim(),mk=$('lgMk').value;
   if(!ma||!mk){$('lmsg').textContent='Em nhập đủ Gmail và mật khẩu nhé.';return}
   $('lbtn').disabled=true;$('lbtn').textContent='Đang kiểm tra…';$('lmsg').textContent='';
-  try{const r=await tk.dangNhap(ma,mk);if(r.ok){$('lgMk').value='';refresh();tk.guiHangCho();$('tro-choi').scrollIntoView()}else $('lmsg').textContent=r.loi||'Đăng nhập chưa được, em thử lại nhé.'}
+  try{const r=await tk.dangNhap(ma,mk);if(r.ok){try{localStorage.setItem(GM,ma)}catch(x){}try{if(window.PasswordCredential&&navigator.credentials)await navigator.credentials.store(new PasswordCredential({id:ma,password:mk,name:r.ten||ma}))}catch(x){}$('lgMk').value='';refresh();tk.guiHangCho();$('tro-choi').scrollIntoView()}else $('lmsg').textContent=r.loi||'Đăng nhập chưa được, em thử lại nhé.'}
   catch(err){$('lmsg').textContent='Không kết nối được. Em kiểm tra mạng Internet rồi thử lại nhé.'}
   $('lbtn').disabled=false;$('lbtn').textContent='Đăng nhập';
 });
 let lanDB=0;
 function dongBo(){const now=Date.now();if(now-lanDB<15000||!tk.dongBo)return;lanDB=now;
   Promise.resolve(tk.guiHangCho()).then(()=>tk.dongBo()).then(kq=>{if(kq!=='bo-qua')refresh()})}
-contacts();refresh();dongBo();
+contacts();refresh();dongBo();goiYMatKhau();
 window.addEventListener('pageshow',()=>{refresh();dongBo()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dongBo()});
 }
