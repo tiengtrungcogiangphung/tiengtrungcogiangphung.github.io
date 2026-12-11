@@ -50,6 +50,8 @@ window.TTGP = {
     { id: 'tuc-dieu', am: 'zú · niǎo', nghia: 'chân · chim', khoa: 'HSK1-2', bai: 13, file: 'games/tuc-dieu.html', han: '足鸟', ten: 'Bộ Túc và Bộ Điểu', bo: '足 / ⻊ / 鸟', tu: 9, vong: 5, mau: '#0f766e', san: true },
     { id: 'bo-nu', am: 'nǚ', nghia: 'nữ, phụ nữ', khoa: 'HSK1-2', bai: 14, file: 'games/bo-nu.html', han: '女', ten: 'Giải mã bộ Nữ', bo: '女', tu: 17, vong: 5, mau: '#c2185b', san: true },
     { id: 'bo-xa', am: 'chē', nghia: 'xe', khoa: 'HSK1-2', bai: 15, file: 'games/bo-xa.html', han: '车', ten: 'Giải mã bộ Xa', bo: '车', tu: 10, vong: 5, mau: '#1d4ed8', san: true },
-    { id: 'chu-hao', am: 'hǎo', nghia: 'tốt, hay', khoa: 'HSK1-2', bai: 16, file: 'games/chu-hao.html', han: '好', ten: 'Chữ Hảo 好', bo: '好', tu: 9, vong: 5, mau: '#be185d', san: true }
+    { id: 'chu-hao', am: 'hǎo', nghia: 'tốt, hay', khoa: 'HSK1-2', bai: 16, file: 'games/chu-hao.html', han: '好', ten: 'Chữ Hảo 好', bo: '好', tu: 9, vong: 5, mau: '#be185d', san: true },
+    { id: 'bo-tu', am: 'zǐ', nghia: 'con', khoa: 'HSK1-2', bai: 17, file: 'games/bo-tu.html', han: '子', ten: 'Giải mã bộ Tử', bo: '子', tu: 15, vong: 5, mau: '#0e7490', san: true },
+    { id: 'bang-mien', am: 'bīng · mián', nghia: 'băng · mái nhà', khoa: 'HSK1-2', bai: 18, file: 'games/bang-mien.html', han: '冫宀', ten: 'Bộ Băng và Bộ Miên', bo: '冫 / 宀', tu: 18, vong: 5, mau: '#92400e', san: true }
   ]
 };
