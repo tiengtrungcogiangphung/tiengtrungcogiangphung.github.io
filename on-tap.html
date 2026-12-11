@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Góc ôn tập thông minh · Tiếng Trung Cô Giang Phùng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16121c);--paper:light-dark(#fff8ef,#221b2a);--ink:light-dark(#22172e,#f3ecf8);--muted:light-dark(#6c5e7a,#b8aac6);
+--red:light-dark(#c8202f,#e0414f);--redd:light-dark(#9e1622,#b52733);--sun:#f6c343;--line:light-dark(#eadfd2,#3a3044);--card:light-dark(#ffffff,#1d1724);
+--good:#1f8a4c;--goodbg:light-dark(#e6f6ec,#173322);--badbg:light-dark(#fde8ea,#3a1a20)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+.han{font-family:"Noto Serif SC","Songti SC","SimSun","Noto Sans SC","PingFang SC","Microsoft YaHei",serif;font-weight:700}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12px 22px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:760px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top a{color:var(--ink);text-decoration:none;font-weight:600}
+.top .t{font-weight:800}
+main{max-width:760px;margin:auto;padding:18px 16px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 14px 34px #4b1a2a12}
+.thanh{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);font-weight:600}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.de{font-size:15px;color:var(--muted);font-weight:600;text-align:center}
+.chu{font-size:clamp(72px,18vw,120px);text-align:center;line-height:1.15;margin:6px 0}
+.am{font-size:clamp(26px,6vw,34px);text-align:center;font-weight:800;margin:10px 0}
+.loa{display:flex;justify-content:center;margin-bottom:14px}
+.loa button{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts button{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:16px;min-height:64px;padding:10px 12px;text-align:center;line-height:1.3}
+.opts button.han{font-size:36px}
+.opts button:hover:not(:disabled){border-color:var(--red)}
+.opts button.dung{background:var(--goodbg);border-color:var(--good)}
+.opts button.sai{background:var(--badbg);border-color:var(--red)}
+.opts button:disabled{cursor:default}
+.kq{margin-top:16px;border-radius:16px;padding:14px 16px;font-size:16px}
+.kq.dung{background:var(--goodbg)}.kq.sai{background:var(--badbg)}
+.kq .han{font-size:30px;margin-right:8px}
+.tiep{margin-top:14px;width:100%;background:var(--red);color:#fff;font-size:18px}.tiep:hover{background:var(--redd)}
+.end{text-align:center}
+.end .big{font-size:56px;font-weight:800;color:var(--red);line-height:1.1;margin:8px 0}
+.end .ds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.end .ds span{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px 12px;font-size:15px}
+.end .ds .han{font-size:22px;color:var(--red);margin-right:4px}
+.nut{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:var(--redd)}
+.b-line{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.msg{text-align:center;color:var(--muted)}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a href="index.html#on-tap">← Trang chủ</a><span class="t">🧠 Góc ôn tập</span><span></span></div></div>
+<main><div class="box" id="box"><p class="msg">Đang tải…</p></div></main>
+
+<script src="cau-hinh.js?v=20261211a"></script>
+<script src="chung.js?v=20261211a"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TK=window.TK,GAMES=(window.TTGP||{}).GAMES||[];
+const tenBai=id=>{const g=GAMES.find(x=>x.id===id);return g?('Bài '+g.bai+' · '+g.ten):''};
+const tron=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* đọc chữ Hán */
+let giong=null;
+function chonGiong(){try{const v=speechSynthesis.getVoices();giong=v.find(x=>/^zh[-_]CN/i.test(x.lang))||v.find(x=>/^(zh|cmn)/i.test(x.lang))||null}catch(e){}}
+if('speechSynthesis' in window){chonGiong();speechSynthesis.onvoiceschanged=chonGiong}
+function doc(chu){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(chu);u.lang='zh-CN';if(giong)u.voice=giong;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+
+/* tiếng đúng / sai / hoàn thành */
+let ac=null;
+function beep(ds){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const t0=ac.currentTime+.02;ds.forEach(([f,d,l,v])=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+d;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.25,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l+.05)})}catch(e){}}
+const tiengDung=()=>beep([[659.25,0,.18],[987.77,.1,.3]]),tiengSai=()=>beep([[220,0,.35,.2]]),
+      tiengXong=()=>beep([[523.25,0,.3],[659.25,.11,.3],[783.99,.22,.3],[1046.5,.33,.8]]);
+
+let ds=[],hang=[],q=0,dung=0,lanDau={},tong=0,cungCo=false;
+function batDau(){
+  const pl=TK.phanLoai();cungCo=!pl.can.length;
+  ds=cungCo?tron(pl.tot).slice(0,10):pl.can.slice(0,10);
+  if(!ds.length){$('box').innerHTML='<p class="msg">Chưa có từ nào để ôn. Em chơi các bài học trước, máy sẽ tự ghi lại những từ em hay sai nhé.</p><div class="nut"><a class="btn b-red" href="index.html#tro-choi">Đến bài học</a></div>';return}
+  hang=ds.map((w,k)=>({w,loai:k%3===2?'nghe':'nghia'}));q=0;dung=0;lanDau={};tong=ds.length;
+  cauHoi();
+}
+function phuongAn(w,loai){
+  const all=Object.entries(TK.onTap().w).map(([chu,e])=>({chu,am:e[0],nghia:e[1]}));
+  const khac=tron(all.filter(x=>x.chu!==w.chu&&(loai==='nghe'?x.am!==w.am:x.nghia!==w.nghia)));
+  const chon=[];for(const x of khac){if(chon.length>=3)break;if(!chon.some(y=>loai==='nghe'?y.chu===x.chu:y.nghia===x.nghia))chon.push(x)}
+  return tron([w,...chon]);
+}
+function cauHoi(){
+  const {w,loai}=hang[q],pa=phuongAn(w,loai);
+  const daXong=Object.keys(lanDau).length;
+  $('box').innerHTML=`<div class="thanh"><span>${cungCo?'Củng cố từ đã học':'Ôn từ hay sai'}</span><span>${daXong}/${tong} từ</span></div><div class="bar"><i style="width:${Math.round(daXong/tong*100)}%"></i></div>`+
+    (loai==='nghia'?`<div class="de">Chữ này nghĩa là gì?</div><div class="chu han">${esc(w.chu)}</div>`
+      :`<div class="de">Nghe và chọn chữ Hán đúng</div><div class="am">${esc(w.am)}</div>`)+
+    `<div class="loa"><button type="button" id="loa">🔊 Nghe đọc</button></div>`+
+    `<div class="opts">${pa.map((x,k)=>`<button type="button" data-k="${k}" class="${loai==='nghe'?'han':''}">${esc(loai==='nghe'?x.chu:x.nghia)}</button>`).join('')}</div><div id="kq"></div>`;
+  $('loa').onclick=()=>doc(w.chu);
+  if(loai==='nghe')doc(w.chu);
+  $('box').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>traLoi(pa[+b.dataset.k],b,pa));
+}
+function traLoi(x,b,pa){
+  const {w,loai}=hang[q],ok=x.chu===w.chu;
+  $('box').querySelectorAll('.opts button').forEach((bt,k)=>{bt.disabled=true;if(pa[k].chu===w.chu)bt.classList.add('dung')});
+  if(!ok)b.classList.add('sai');
+  if(!(w.chu in lanDau)){lanDau[w.chu]=ok;if(ok)dung++;try{TK.ghiOn('on-tap',[{chu:w.chu,ok}])}catch(e){}
+    if(!ok)hang.push({w,loai:loai==='nghia'?'nghe':'nghia'})}   // sai thì hỏi lại ở cuối, kiểu khác
+  ok?tiengDung():tiengSai();
+  if(loai==='nghia')doc(w.chu);
+  const bai=tenBai(w.bai);
+  $('kq').innerHTML=`<div class="kq ${ok?'dung':'sai'}">${ok?'✅ Đúng rồi!':'❌ Chưa đúng. Em nhớ nhé:'}<br><span class="han">${esc(w.chu)}</span><b>${esc(w.am)}</b> · ${esc(w.nghia)}${bai?`<br><span style="font-size:14px;opacity:.8">${esc(bai)}</span>`:''}</div><button class="tiep" type="button" id="tiep">${q+1<hang.length?'Câu tiếp →':'Xem kết quả'}</button>`;
+  $('tiep').onclick=()=>{q++;q<hang.length?cauHoi():ketQua()};$('tiep').focus();
+}
+function ketQua(){
+  const pl=TK.phanLoai(),conCan=new Set(pl.can.map(x=>x.chu));
+  const thuoc=ds.filter(w=>!conCan.has(w.chu)&&!(cungCo)),sai=ds.filter(w=>lanDau[w.chu]===false);
+  if(dung===tong)tiengXong();
+  $('box').innerHTML=`<div class="end"><div style="font-size:48px">${dung===tong?'🏆':dung/tong>=.7?'🌟':'💪'}</div><h2 style="margin:0">Hoàn thành buổi ôn tập!</h2>
+    <div class="big">${dung}/${tong}</div><p class="msg">Số từ trả lời đúng ngay lần đầu</p>
+    ${!cungCo&&thuoc.length?`<p><b>🎉 Đã nhớ tốt thêm ${thuoc.length} từ:</b></p><div class="ds">${thuoc.map(w=>`<span><span class="han">${esc(w.chu)}</span>${esc(w.am)}</span>`).join('')}</div>`:''}
+    ${sai.length?`<p><b>Từ cần ôn tiếp (${sai.length}):</b></p><div class="ds">${sai.map(w=>`<span><span class="han">${esc(w.chu)}</span>${esc(w.am)} · ${esc(w.nghia)}</span>`).join('')}</div>`:''}
+    ${!cungCo?`<p class="msg">Mỗi từ cần đúng <b>2 lần liên tiếp</b> (ở các buổi ôn khác nhau) mới được tính là đã nhớ.</p>`:''}
+    <div class="nut">${pl.can.length?`<button class="b-red" type="button" id="lai">Ôn tiếp (${Math.min(pl.can.length,10)} từ)</button>`:''}<a class="btn b-line" href="index.html#on-tap">Về trang chủ</a></div></div>`;
+  if($('lai'))$('lai').onclick=batDau;
+}
+
+(async function(){
+  if(!TK){$('box').innerHTML='<p class="msg">Không tải được trang. Em thử tải lại nhé.</p>';return}
+  if(TK.canDangNhap()&&!TK.phien()){$('box').innerHTML='<p class="msg">Em đăng nhập ở trang chủ trước nhé.</p><div class="nut"><a class="btn b-red" href="index.html#tro-choi">Đăng nhập</a></div>';return}
+  try{await Promise.race([TK.dongBo(),new Promise(r=>setTimeout(r,6000))])}catch(e){}   // lấy từ cần ôn mới nhất (học trên máy khác)
+  if(TK.canDangNhap()&&!TK.phien()){location.href='index.html#tro-choi';return}
+  batDau();
+})();
+</script>
+</body>
+</html>
