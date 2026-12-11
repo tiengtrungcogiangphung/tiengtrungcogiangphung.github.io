@@ -52,6 +52,7 @@ window.TTGP = {
     { id: 'bo-xa', am: 'chē', nghia: 'xe', khoa: 'HSK1-2', bai: 15, file: 'games/bo-xa.html', han: '车', ten: 'Giải mã bộ Xa', bo: '车', tu: 10, vong: 5, mau: '#1d4ed8', san: true },
     { id: 'chu-hao', am: 'hǎo', nghia: 'tốt, hay', khoa: 'HSK1-2', bai: 16, file: 'games/chu-hao.html', han: '好', ten: 'Chữ Hảo 好', bo: '好', tu: 9, vong: 5, mau: '#be185d', san: true },
     { id: 'bo-tu', am: 'zǐ', nghia: 'con', khoa: 'HSK1-2', bai: 17, file: 'games/bo-tu.html', han: '子', ten: 'Giải mã bộ Tử', bo: '子', tu: 15, vong: 5, mau: '#0e7490', san: true },
-    { id: 'bang-mien', am: 'bīng · mián', nghia: 'băng · mái nhà', khoa: 'HSK1-2', bai: 18, file: 'games/bang-mien.html', han: '冫宀', ten: 'Bộ Băng và Bộ Miên', bo: '冫 / 宀', tu: 18, vong: 5, mau: '#92400e', san: true }
+    { id: 'bang-mien', am: 'bīng · mián', nghia: 'băng · mái nhà', khoa: 'HSK1-2', bai: 18, file: 'games/bang-mien.html', han: '冫宀', ten: 'Bộ Băng và Bộ Miên', bo: '冫 / 宀', tu: 18, vong: 5, mau: '#92400e', san: true },
+    { id: 'thao-nguyet', am: 'cǎo · yuè', nghia: 'cỏ · trăng', khoa: 'HSK1-2', bai: 19, file: 'games/thao-nguyet.html', han: '艹月', ten: 'Bộ Thảo đầu và Bộ Nguyệt', bo: '艹 / 月', tu: 23, vong: 5, mau: '#4338ca', san: true }
   ]
 };
