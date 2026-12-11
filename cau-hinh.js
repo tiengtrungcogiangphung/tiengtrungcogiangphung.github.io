@@ -45,6 +45,9 @@ window.TTGP = {
     { id: 'bo-muc', am: 'mù', nghia: 'mắt', khoa: 'HSK1-2', bai: 8, file: 'games/bo-muc.html', han: '目', ten: 'Giải mã bộ Mục', bo: '目', tu: 7, vong: 5, mau: '#264b7d', san: true },
     { id: 'bo-tam', am: 'xīn', nghia: 'tim, lòng', khoa: 'HSK1-2', bai: 9, file: 'games/bo-tam.html', han: '心', ten: 'Giải mã bộ Tâm', bo: '心 / 忄', tu: 11, vong: 5, mau: '#9e2a3a', san: true },
     { id: 'bo-thuy', am: 'shuǐ', nghia: 'nước', khoa: 'HSK1-2', bai: 10, file: 'games/bo-thuy.html', han: '水', ten: 'Giải mã bộ Thủy', bo: '水 / 氵', tu: 8, vong: 5, mau: '#1f6b8a', san: true },
-    { id: 'bo-nhat', am: 'rì', nghia: 'mặt trời, ngày', khoa: 'HSK1-2', bai: 11, file: 'games/bo-nhat.html', han: '日', ten: 'Giải mã bộ Nhật', bo: '日', tu: 14, vong: 5, mau: '#b5501a', san: true }
+    { id: 'bo-nhat', am: 'rì', nghia: 'mặt trời, ngày', khoa: 'HSK1-2', bai: 11, file: 'games/bo-nhat.html', han: '日', ten: 'Giải mã bộ Nhật', bo: '日', tu: 14, vong: 5, mau: '#b5501a', san: true },
+    { id: 'bach-hoa', am: 'bái · huǒ', nghia: 'trắng · lửa', khoa: 'HSK1-2', bai: 12, file: 'games/bach-hoa.html', han: '白火', ten: 'Bộ Bạch và Bộ Hỏa', bo: '白 / 火 / 灬', tu: 12, vong: 5, mau: '#c0450f', san: true },
+    { id: 'tuc-dieu', am: 'zú · niǎo', nghia: 'chân · chim', khoa: 'HSK1-2', bai: 13, file: 'games/tuc-dieu.html', han: '足鸟', ten: 'Bộ Túc và Bộ Điểu', bo: '足 / ⻊ / 鸟', tu: 9, vong: 5, mau: '#0f766e', san: true },
+    { id: 'bo-nu', am: 'nǚ', nghia: 'nữ, phụ nữ', khoa: 'HSK1-2', bai: 14, file: 'games/bo-nu.html', han: '女', ten: 'Giải mã bộ Nữ', bo: '女', tu: 17, vong: 5, mau: '#c2185b', san: true }
   ]
 };
