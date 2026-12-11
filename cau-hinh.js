@@ -59,6 +59,7 @@ window.TTGP = {
     { id: 'phu-dien-khuyen', am: 'fù · miàn · quǎn', nghia: 'cha · mặt · chó', khoa: 'HSK1-2', bai: 22, file: 'games/phu-dien-khuyen.html', han: '父面犬', ten: 'Bộ Phụ, Bộ Diện và Bộ Khuyển', bo: '父 / 面 / 犭', tu: 16, vong: 5, mau: '#7e22ce', san: true },
     { id: 'me-vuong-lao', am: 'mǐ · wáng · lǎo', nghia: 'gạo · vua · già', khoa: 'HSK1-2', bai: 23, file: 'games/me-vuong-lao.html', han: '米王耂', ten: 'Bộ Mễ, Bộ Vương và Bộ Lão đầu', bo: '米 / 王 / 耂', tu: 22, vong: 5, mau: '#065f46', san: true },
     { id: 'quai-suoc', am: 'chuò', nghia: 'bước đi', khoa: 'HSK1-2', bai: 24, file: 'games/quai-suoc.html', han: '辶', ten: 'Bộ Quai sước', bo: '辶', tu: 30, vong: 5, mau: '#0e7490', san: true },
-    { id: 'kim-tieu-y', am: 'jīn · xiǎo · yī', nghia: 'kim loại · nhỏ · áo', khoa: 'HSK1-2', bai: 25, file: 'games/kim-tieu-y.html', han: '金小衣', ten: 'Bộ Kim, Bộ Tiểu và Bộ Y', bo: '钅 / 小 / 衤', tu: 17, vong: 5, mau: '#a16207', san: true }
+    { id: 'kim-tieu-y', am: 'jīn · xiǎo · yī', nghia: 'kim loại · nhỏ · áo', khoa: 'HSK1-2', bai: 25, file: 'games/kim-tieu-y.html', han: '金小衣', ten: 'Bộ Kim, Bộ Tiểu và Bộ Y', bo: '钅 / 小 / 衤', tu: 17, vong: 5, mau: '#a16207', san: true },
+    { id: 'ho-dien-mich-nach', am: 'hù · tián · mì · nè', nghia: 'cửa · ruộng · tơ · bệnh', khoa: 'HSK1-2', bai: 26, file: 'games/ho-dien-mich-nach.html', han: '户田糸疒', ten: 'Bộ Hộ, Bộ Điền, Bộ Mịch và Bộ Nạch', bo: '户 / 田 / 纟 / 疒', tu: 27, vong: 5, mau: '#b91c1c', san: true }
   ]
 };
