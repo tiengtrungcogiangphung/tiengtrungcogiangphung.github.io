@@ -22,10 +22,11 @@ window.TTGP = {
   diemQuaVong: { 5: 50 },   // riêng vòng 5 Luyện nói chỉ cần 50% (nhớ sửa DIEM_QUA_VONG trong Apps Script cho giống)
 
   /* CÁC KHÓA HỌC
-     "ma" phải giống mã cô ghi ở cột "Khóa học" trong trang tính HocVien.
+     "ma" phải giống mã cô ghi ở cột "Khóa học" trong trang tính HocVien
+     (không phân biệt dấu gạch: HSK1-2 và HSK12 được coi là một).
      Học viên chỉ thấy những khóa có mã trong ô của mình.               */
   KHOA: [
-    { ma: 'HSK12', ten: 'Khóa HSK 1–2 · Nền tảng', moTa: 'Từ vựng HSK 1 và 2, học theo bộ thủ' }
+    { ma: 'HSK1-2', ten: 'Khóa HSK 1–2 · Nền tảng', moTa: 'Từ vựng HSK 1 và 2, học theo bộ thủ' }
     // Mở khóa mới sau này, ví dụ:
     // , { ma: 'HSK3', ten: 'Khóa HSK 3 · Trung cấp', moTa: 'Từ vựng HSK 3' }
   ],
@@ -34,16 +35,16 @@ window.TTGP = {
      khoa: mã khóa · bai: số thứ tự bài trong khóa
      san: true  = đã có game · san: false = hiện thẻ "Sắp ra mắt"        */
   GAMES: [
-    { id: 'bo-nhan', am: 'rén', nghia: 'người', khoa: 'HSK12', bai: 1, file: 'games/bo-nhan.html', han: '人', ten: 'Giải mã bộ Nhân', bo: '人 / 亻', tu: 21, vong: 5, mau: '#7b4bc4', san: true },
-    { id: 'xich-bat', am: 'chì · bā', nghia: 'bước chân · số tám', khoa: 'HSK12', bai: 2, file: 'games/xich-bat.html', han: '彳八', ten: 'Bộ Xích và Bộ Bát', bo: '彳 / 八', tu: 11, vong: 5, mau: '#8a5a14', san: true },
-    { id: 'bo-khau', am: 'kǒu', nghia: 'miệng', khoa: 'HSK12', bai: 3, file: 'games/bo-khau.html', han: '口', ten: 'Giải mã bộ Khẩu', bo: '口', tu: 32, vong: 5, mau: '#a3133a', san: true },
-    { id: 'bo-vi', am: 'wéi', nghia: 'bao quanh', khoa: 'HSK12', bai: 4, file: 'games/bo-vi.html', han: '囗', ten: 'Giải mã bộ Vi', bo: '囗', tu: 13, vong: 5, mau: '#5b2bc0', san: true },
-    { id: 'bo-thu', am: 'shǒu', nghia: 'tay', khoa: 'HSK12', bai: 5, file: 'games/bo-thu.html', han: '手', ten: 'Giải mã bộ Thủ', bo: '手 / 扌', tu: 13, vong: 5, mau: '#b5530f', san: true },
-    { id: 'bo-tho', am: 'tǔ', nghia: 'đất', khoa: 'HSK12', bai: 6, file: 'games/bo-tho.html', han: '土', ten: 'Giải mã bộ Thổ', bo: '土', tu: 17, vong: 5, mau: '#8b4a2b', san: true },
-    { id: 'bo-moc', am: 'mù', nghia: 'cây, gỗ', khoa: 'HSK12', bai: 7, file: 'games/bo-moc.html', han: '木', ten: 'Giải mã bộ Mộc', bo: '木', tu: 16, vong: 5, mau: '#2e6b3a', san: true },
-    { id: 'bo-muc', am: 'mù', nghia: 'mắt', khoa: 'HSK12', bai: 8, file: 'games/bo-muc.html', han: '目', ten: 'Giải mã bộ Mục', bo: '目', tu: 7, vong: 5, mau: '#264b7d', san: true },
-    { id: 'bo-tam', am: 'xīn', nghia: 'tim, lòng', khoa: 'HSK12', bai: 9, file: 'games/bo-tam.html', han: '心', ten: 'Giải mã bộ Tâm', bo: '心 / 忄', tu: 11, vong: 5, mau: '#9e2a3a', san: true },
-    { id: 'bo-thuy', am: 'shuǐ', nghia: 'nước', khoa: 'HSK12', bai: 10, file: 'games/bo-thuy.html', han: '水', ten: 'Giải mã bộ Thủy', bo: '水 / 氵', tu: 8, vong: 5, mau: '#1f6b8a', san: true },
-    { id: 'bo-nhat', am: 'rì', nghia: 'mặt trời, ngày', khoa: 'HSK12', bai: 11, file: 'games/bo-nhat.html', han: '日', ten: 'Giải mã bộ Nhật', bo: '日', tu: 14, vong: 5, mau: '#b5501a', san: true }
+    { id: 'bo-nhan', am: 'rén', nghia: 'người', khoa: 'HSK1-2', bai: 1, file: 'games/bo-nhan.html', han: '人', ten: 'Giải mã bộ Nhân', bo: '人 / 亻', tu: 21, vong: 5, mau: '#7b4bc4', san: true },
+    { id: 'xich-bat', am: 'chì · bā', nghia: 'bước chân · số tám', khoa: 'HSK1-2', bai: 2, file: 'games/xich-bat.html', han: '彳八', ten: 'Bộ Xích và Bộ Bát', bo: '彳 / 八', tu: 11, vong: 5, mau: '#8a5a14', san: true },
+    { id: 'bo-khau', am: 'kǒu', nghia: 'miệng', khoa: 'HSK1-2', bai: 3, file: 'games/bo-khau.html', han: '口', ten: 'Giải mã bộ Khẩu', bo: '口', tu: 32, vong: 5, mau: '#a3133a', san: true },
+    { id: 'bo-vi', am: 'wéi', nghia: 'bao quanh', khoa: 'HSK1-2', bai: 4, file: 'games/bo-vi.html', han: '囗', ten: 'Giải mã bộ Vi', bo: '囗', tu: 13, vong: 5, mau: '#5b2bc0', san: true },
+    { id: 'bo-thu', am: 'shǒu', nghia: 'tay', khoa: 'HSK1-2', bai: 5, file: 'games/bo-thu.html', han: '手', ten: 'Giải mã bộ Thủ', bo: '手 / 扌', tu: 13, vong: 5, mau: '#b5530f', san: true },
+    { id: 'bo-tho', am: 'tǔ', nghia: 'đất', khoa: 'HSK1-2', bai: 6, file: 'games/bo-tho.html', han: '土', ten: 'Giải mã bộ Thổ', bo: '土', tu: 17, vong: 5, mau: '#8b4a2b', san: true },
+    { id: 'bo-moc', am: 'mù', nghia: 'cây, gỗ', khoa: 'HSK1-2', bai: 7, file: 'games/bo-moc.html', han: '木', ten: 'Giải mã bộ Mộc', bo: '木', tu: 16, vong: 5, mau: '#2e6b3a', san: true },
+    { id: 'bo-muc', am: 'mù', nghia: 'mắt', khoa: 'HSK1-2', bai: 8, file: 'games/bo-muc.html', han: '目', ten: 'Giải mã bộ Mục', bo: '目', tu: 7, vong: 5, mau: '#264b7d', san: true },
+    { id: 'bo-tam', am: 'xīn', nghia: 'tim, lòng', khoa: 'HSK1-2', bai: 9, file: 'games/bo-tam.html', han: '心', ten: 'Giải mã bộ Tâm', bo: '心 / 忄', tu: 11, vong: 5, mau: '#9e2a3a', san: true },
+    { id: 'bo-thuy', am: 'shuǐ', nghia: 'nước', khoa: 'HSK1-2', bai: 10, file: 'games/bo-thuy.html', han: '水', ten: 'Giải mã bộ Thủy', bo: '水 / 氵', tu: 8, vong: 5, mau: '#1f6b8a', san: true },
+    { id: 'bo-nhat', am: 'rì', nghia: 'mặt trời, ngày', khoa: 'HSK1-2', bai: 11, file: 'games/bo-nhat.html', han: '日', ten: 'Giải mã bộ Nhật', bo: '日', tu: 14, vong: 5, mau: '#b5501a', san: true }
   ]
 };
