@@ -53,6 +53,8 @@ window.TTGP = {
     { id: 'chu-hao', am: 'hǎo', nghia: 'tốt, hay', khoa: 'HSK1-2', bai: 16, file: 'games/chu-hao.html', han: '好', ten: 'Chữ Hảo 好', bo: '好', tu: 9, vong: 5, mau: '#be185d', san: true },
     { id: 'bo-tu', am: 'zǐ', nghia: 'con', khoa: 'HSK1-2', bai: 17, file: 'games/bo-tu.html', han: '子', ten: 'Giải mã bộ Tử', bo: '子', tu: 15, vong: 5, mau: '#0e7490', san: true },
     { id: 'bang-mien', am: 'bīng · mián', nghia: 'băng · mái nhà', khoa: 'HSK1-2', bai: 18, file: 'games/bang-mien.html', han: '冫宀', ten: 'Bộ Băng và Bộ Miên', bo: '冫 / 宀', tu: 18, vong: 5, mau: '#92400e', san: true },
-    { id: 'thao-nguyet', am: 'cǎo · yuè', nghia: 'cỏ · trăng', khoa: 'HSK1-2', bai: 19, file: 'games/thao-nguyet.html', han: '艹月', ten: 'Bộ Thảo đầu và Bộ Nguyệt', bo: '艹 / 月', tu: 23, vong: 5, mau: '#4338ca', san: true }
+    { id: 'thao-nguyet', am: 'cǎo · yuè', nghia: 'cỏ · trăng', khoa: 'HSK1-2', bai: 19, file: 'games/thao-nguyet.html', han: '艹月', ten: 'Bộ Thảo đầu và Bộ Nguyệt', bo: '艹 / 月', tu: 23, vong: 5, mau: '#4338ca', san: true },
+    { id: 'bo-ngon', am: 'yán', nghia: 'lời nói', khoa: 'HSK1-2', bai: 20, file: 'games/bo-ngon.html', han: '言', ten: 'Giải mã bộ Ngôn', bo: '言 / 讠', tu: 18, vong: 5, mau: '#be123c', san: true },
+    { id: 'dai-dien', am: 'dà · diàn', nghia: 'lớn · điện', khoa: 'HSK1-2', bai: 21, file: 'games/dai-dien.html', han: '大电', ten: 'Bộ Đại và Bộ Điện', bo: '大 / 电', tu: 15, vong: 5, mau: '#a16207', san: true }
   ]
 };
