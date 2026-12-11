@@ -52,17 +52,28 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
 .mtd-k h3{font-size:22px}.mtd-k .btn{width:100%;justify-content:center}
 .mtd-o{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;min-height:auto;padding:4px}
 .lapp{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff4d6;border:1px solid #f6c343;font-size:14px;line-height:1.5}
-@media(max-width:600px){.who{order:-1;margin-left:auto}.menu{width:100%;justify-content:space-between;padding-bottom:8px;gap:0}.menu a{padding:6px 5px;font-size:13px}}
+@media(max-width:600px){.who{order:-1;margin-left:auto}.menu{width:100%;justify-content:space-between;padding-bottom:8px;gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.menu a{padding:6px 4px;font-size:13px;white-space:nowrap}}
 </style>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#"><span class="seal han">学</span><span id="siteName">Tiếng Trung Cô Giang Phùng</span></a>
     <nav class="menu" aria-label="Mục chính">
-      <a href="#tro-choi">Bài học</a><a href="#cach-hoc">Cách học</a><a href="#tien-do">Tiến độ</a><a href="#phan-thuong">Phần thưởng</a><a href="#lien-he">Liên hệ</a>
+      <a href="#tro-choi">Bài học</a><a href="#on-tap">Ôn tập</a><a href="#cach-hoc">Cách học</a><a href="#tien-do">Tiến độ</a><a href="#phan-thuong">Phần thưởng</a><a href="#lien-he">Liên hệ</a>
     </nav>
     <div class="who" id="who"></div>
   </div>
 </header>
+<style>
+.nhac{background:#fff4d6;color:#4a2a00;border-bottom:1px solid #f0d58a}
+.nhac.xong{background:#e6f6ec;color:#124d2b;border-color:#b8e2c6}
+.nhac .wrap{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-block:10px;font-size:16px}
+.nhac .wrap>span{flex:1 1 260px}
+.nhac a.btn{min-height:40px;padding:8px 18px;font-size:15px}
+.nhac .x{background:transparent;color:inherit;min-height:36px;padding:4px 10px;font-size:20px;line-height:1}
+@keyframes lac{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.nhac .chuong{display:inline-block;animation:lac 1.2s ease 2;transform-origin:50% 0}
+</style>
+<div class="nhac" id="nhac" hidden></div>
 
 <style>
 .hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
@@ -151,6 +162,38 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
       <h2><small>Lời chào từ cô</small>Chào mừng các em đến với góc học tập của cô Giang Phùng!</h2>
       <p>Cô mong muốn giúp các em học tiếng Trung bằng phương pháp dễ hiểu, dễ nhớ và đầy hứng thú. Mỗi ngày chỉ cần 10–15 phút, chúng ta sẽ cùng nhau chinh phục tiếng Trung.</p>
       <div class="ky">Cô Giang Phùng</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ontap{padding-block:clamp(28px,4vw,52px)}
+.otk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 14px 34px #4b1a2a12}
+.otk h2{font-size:clamp(24px,3.2vw,32px)}
+.ots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 8px}
+.ots div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;font-size:15px;color:var(--muted)}
+.ots b{display:block;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.ots .g b{color:#1f8a4c}.ots .y b{color:#c27c0e}.ots .r b{color:var(--red)}
+.otk h3{font-size:18px;margin:18px 0 10px}
+.otw{display:flex;flex-wrap:wrap;gap:10px}
+.otw button{flex-direction:column;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 14px;min-height:0;color:var(--ink)}
+.otw .han{font-size:28px;color:var(--red);line-height:1.2}
+.otw small{font-size:13px;color:var(--muted);font-weight:600}
+.otw button[aria-expanded=true] small{color:var(--ink)}
+.otk .b-red{margin-top:20px;width:100%;justify-content:center;font-size:18px}
+.otk .trong{color:var(--muted);font-size:15px}
+@media(max-width:520px){.ots{gap:8px}.ots div{font-size:13px;padding:12px 4px}}
+</style>
+<section class="ontap" id="on-tap" hidden>
+  <div class="wrap">
+    <div class="otk">
+      <h2>🧠 Góc ôn tập thông minh</h2>
+      <p class="lead" id="otChao">Chào em! Hôm nay chúng ta cùng củng cố trí nhớ nhé.</p>
+      <div class="ots"><div class="g"><b id="otTot">0</b>Đã nhớ tốt</div><div class="y"><b id="otCan">0</b>Cần ôn lại</div><div class="r"><b id="otSai">0</b>Hay trả lời sai</div></div>
+      <p class="small">Máy tự gom những từ em trả lời sai ở <b>tất cả các bài</b>. Trả lời đúng <b>2 lần liên tiếp</b> thì từ đó chuyển sang “Đã nhớ tốt”.</p>
+      <h3>Những từ em cần ôn hôm nay</h3>
+      <div class="otw" id="otw"></div>
+      <a class="btn b-red" href="on-tap.html" id="otBtn">Bắt đầu ôn tập</a>
     </div>
   </div>
 </section>
@@ -335,7 +378,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 </footer>
 
 <script src="cau-hinh.js?v=20261211a"></script>
-<script src="chung.js?v=20261210d"></script>
+<script src="chung.js?v=20261211a"></script>
 <script>
 {
 /* Nội dung website (tên, liên hệ, danh sách bài) nằm trong file cau-hinh.js */
@@ -475,7 +518,46 @@ function phaoGiay(){
   document.body.appendChild(box);setTimeout(()=>box.remove(),5000);
 }
 function chucMung(){tiengVui();phaoGiay()}
-function refresh(){gate();P=load();facts();chips();render();progress();huyHieu()}
+/* ---------- Góc ôn tập thông minh ---------- */
+function onTap(){
+  const sec=$('on-tap'),coQuyen=!!tk.phien()||!tk.canDangNhap();
+  sec.hidden=!coQuyen||!tk.phanLoai;if(sec.hidden)return;
+  const pl=tk.phanLoai(),p=tk.phien();
+  $('otChao').textContent='Chào '+(p&&p.ten?p.ten.trim().split(/\s+/).pop():'em')+'! Hôm nay chúng ta cùng củng cố trí nhớ nhé.';
+  $('otTot').textContent=pl.tot.length;$('otCan').textContent=pl.can.length;$('otSai').textContent=pl.haySai.length;
+  const ds=pl.can.slice(0,10);
+  $('otw').innerHTML=ds.length?ds.map(w=>`<button type="button" aria-expanded="false" title="${esc(w.am+' – '+w.nghia)}"><span class="han">${esc(w.chu)}</span><small>${esc(w.am)}</small></button>`).join('')+(pl.can.length>10?`<span class="small" style="align-self:center">và ${pl.can.length-10} từ nữa</span>`:'')
+    :`<span class="trong">${pl.tot.length?'🎉 Em không còn từ nào cần ôn. Hãy học tiếp bài mới, hoặc bấm nút dưới để củng cố các từ đã học.':'Chưa có từ nào. Em chơi các bài học, máy sẽ tự ghi lại những từ em hay sai để ôn ở đây.'}</span>`;
+  $('otw').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.querySelector('small').textContent=o?ds[k].am:ds[k].am+' · '+ds[k].nghia});
+  $('otBtn').hidden=!pl.can.length&&pl.tot.length<4;
+  $('otBtn').textContent=pl.can.length?`Bắt đầu ôn tập (${Math.min(pl.can.length,10)} từ)`:'Củng cố từ đã học';
+}
+/* ---------- Nhắc học mỗi ngày + chuỗi ngày ---------- */
+function tiengNhac(){
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=tiengVui.ac||(tiengVui.ac=new AC());
+    const choi=()=>{const t0=ac.currentTime+.05;[[880,0],[659.25,.32],[880,.9],[659.25,1.22]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+d;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.65)})};
+    if(ac.state==='suspended'){let xong=false;const go=()=>{if(!xong){xong=true;choi()}};ac.resume().then(()=>{if(ac.state==='running')go()});const lan=()=>{ac.resume().then(go);removeEventListener('pointerdown',lan,true);removeEventListener('keydown',lan,true)};addEventListener('pointerdown',lan,true);addEventListener('keydown',lan,true)}else choi();
+  }catch(e){}
+}
+function nhacNho(){
+  const el=$('nhac'),p=tk.phien();
+  if(!tk.chuoiNgay||(!p&&tk.canDangNhap())){el.hidden=true;return}
+  const c=tk.chuoiNgay(),pl=tk.phanLoai(),di=pl.can.length?'on-tap.html':'#tro-choi',hn=new Date().toDateString();
+  let an='';try{an=sessionStorage.getItem('ttgp-nhac-an')||''}catch(e){}
+  if(c.homNay){
+    if(an==='xong'){el.hidden=true;return}
+    el.className='nhac xong';el.innerHTML=`<div class="wrap"><span>🔥 <b>Chuỗi ${c.chuoi} ngày!</b> Hôm nay em đã học rồi, giỏi lắm. Mai nhớ quay lại để giữ chuỗi nhé.</span><button class="x" type="button" aria-label="Đóng">×</button></div>`;
+  }else{
+    const msg=c.chuoi?`Hôm nay em chưa học! Học 10 phút để giữ <b>chuỗi 🔥 ${c.chuoi} ngày</b> nhé.`
+      :c.tong?'Hôm nay em chưa học! Mình bắt đầu lại <b>chuỗi ngày học</b> từ hôm nay nhé.':'Chào em! Học <b>10 phút mỗi ngày</b> để tạo chuỗi ngày học 🔥 nhé.';
+    el.className='nhac';el.innerHTML=`<div class="wrap"><span><span class="chuong">🔔</span> ${msg}${pl.can.length?` Em có <b>${pl.can.length} từ</b> cần ôn.`:''}</span><a class="btn b-red" href="${di}">Học ngay</a><button class="x" type="button" aria-label="Đóng">×</button></div>`;
+    let da='';try{da=localStorage.getItem('ttgp-nhac-ngay')||''}catch(e){}
+    if(da!==hn&&c.tong){try{localStorage.setItem('ttgp-nhac-ngay',hn)}catch(e){}tiengNhac()}
+  }
+  el.hidden=false;el.querySelector('.x').onclick=()=>{el.hidden=true;try{sessionStorage.setItem('ttgp-nhac-an',c.homNay?'xong':'nhac')}catch(e){}};
+  if(an==='nhac'&&!c.homNay)el.hidden=true;
+}
+function refresh(){gate();P=load();facts();chips();render();progress();huyHieu();onTap();nhacNho()}
 /* ghi nhớ Gmail + mật khẩu: điền sẵn Gmail lần trước, nhờ trình duyệt lưu mật khẩu */
 const GM='ttgp-gmail';
 try{const g=localStorage.getItem(GM);if(g&&!$('lgMa').value)$('lgMa').value=g}catch(e){}
