@@ -235,6 +235,15 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 .lcard label.lnho-cb input{width:20px;height:20px;padding:0;margin:0;accent-color:var(--red);flex:none}
 .lmsg{min-height:24px;font-size:15px;color:var(--red);text-align:center}
 .demo{margin-top:16px;font-size:14px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+.hoctiep{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:22px;background:var(--card);border:2px solid var(--c);box-shadow:0 10px 26px #4b1a2a1c;text-decoration:none;color:var(--ink);scroll-margin-top:90px}
+.hoctiep .ht-han{flex:none;width:78px;height:78px;border-radius:18px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:40px;line-height:1}
+.hoctiep .ht-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hoctiep .ht-k{font-size:14px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+.hoctiep .ht-t{font-size:21px;font-weight:800}
+.hoctiep .btn{flex:none}
+.hoctiep:hover{transform:translateY(-2px)}
+@media (max-width:560px){.hoctiep{flex-wrap:wrap;gap:12px}.hoctiep .ht-han{width:60px;height:60px;font-size:32px}.hoctiep .btn{width:100%;justify-content:center}}
+.game.next{outline:3px solid var(--red);outline-offset:2px}
 .khoa-h{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:6px 16px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding:10px 0 10px;margin-top:6px}
 .khoa-h h3{font-size:22px;font-weight:800}.kprog{font-size:15px;color:var(--muted)}.kprog b{color:var(--red)}
 .game.locked .face{filter:grayscale(.9) brightness(.9)}.game.locked{background:var(--paper)}
@@ -399,7 +408,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
   </div>
 </footer>
 
-<script src="cau-hinh.js?v=20261211l"></script>
+<script src="cau-hinh.js?v=20261211m"></script>
 <script src="chung.js?v=20261211b"></script>
 <script>
 {
@@ -433,11 +442,24 @@ function render(){
     const all=GAMES.filter(g=>g.khoa===k.ma),list=all.filter(g=>!q||norm([g.bai?'bai '+g.bai:'',g.ten,g.bo,g.han,k.ten].join(' ')).includes(q));
     if(!list.length)continue;
     const xong=all.filter(g=>g.san&&tk.hoanThanh(g.id)).length,co=all.filter(g=>g.san).length;
-    html+=`<div class="khoa-h"><div><h3>${esc(k.ten)}</h3>${k.moTa?`<span class="small">${esc(k.moTa)}</span>`:''}</div><span class="kprog">Đã hoàn thành <b>${xong}/${co}</b> bài</span></div>`+list.map(card).join('');
+    const tiep=q?null:all.find(g=>g.san&&tk.moKhoa(g)&&!tk.hoanThanh(g.id));
+    html+=`<div class="khoa-h"><div><h3>${esc(k.ten)}</h3>${k.moTa?`<span class="small">${esc(k.moTa)}</span>`:''}</div><span class="kprog">Đã hoàn thành <b>${xong}/${co}</b> bài</span></div>`+(tiep?hocTiep(tiep):'')+list.map(g=>card(g,tiep&&g.id===tiep.id)).join('');
   }
   $('games').innerHTML=html||'<div class="empty">Chưa có bài phù hợp. Thử từ khóa khác nhé.</div>';
 }
-function card(g){
+function hocTiep(g){ // ô "Bài cần học tiếp" ở đầu danh sách
+  const n=tk.soVongQua(g.id),V=tk.VONG.length;
+  return `<a class="hoctiep" id="hocTiep" href="${esc(g.file)}" style="--c:${esc(g.mau)}"><span class="ht-han han">${esc(g.han)}</span>
+    <div class="ht-m"><div class="ht-k">👉 Bài cần học tiếp</div><div class="ht-t">${g.bai?'Bài '+esc(g.bai)+' · ':''}${esc(g.ten)}</div>
+    <div class="small">${n?`Em đã qua ${n}/${V} vòng, cố lên nhé!`:`${esc(g.tu)} từ · ${esc(g.vong)} vòng chơi`}</div></div>
+    <span class="btn b-red">${n?'Học tiếp':'Bắt đầu học'} ➜</span></a>`;
+}
+let daCuon=false;
+function cuonHocTiep(){ // mở trang là đưa em tới bài cần học tiếp, không phải kéo
+  if(daCuon||location.hash||!tk.phien())return;const el=$('hocTiep');if(!el)return;
+  daCuon=true;setTimeout(()=>{const e=$('hocTiep');if(e)e.scrollIntoView({block:'center',behavior:'instant'})},300);
+}
+function card(g,laTiep){
   const open=g.san&&tk.moKhoa(g),truoc=tk.baiTruoc(g),n=tk.soVongQua(g.id),V=tk.VONG.length,done=g.san&&tk.hoanThanh(g.id);
   const lbl=!g.san?'<span class="soonlbl">Sắp ra mắt</span>':!open?'<span class="soonlbl">🔒 Đang khóa</span>':done?'<span class="soonlbl donel">✅ Hoàn thành</span>':'';
   const prog=!g.san?'':!open?`<div class="prog lockp">🔒 Hoàn thành Bài ${esc(truoc&&truoc.bai)} để mở bài này</div>`
@@ -447,7 +469,7 @@ function card(g){
   const gap=open&&g.tu?`<div class="small">👀 Đã gặp ${done?g.tu:Math.min(daGap(g),g.tu)}/${g.tu} từ</div>`:'';
   const inner=`<div class="face" style="--c:${esc(g.mau)}">${lbl}<div class="fw"><span class="han">${esc(g.han)}</span>${g.am?`<span class="am">${esc(g.am)} – ${esc(g.nghia)}</span>`:''}</div></div>
    <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta"><span class="han">${esc(g.bo)}</span>${g.san?` · ${g.tu} từ · ${g.vong} vòng chơi`:''}</div>${prog}${gap}</div>`;
-  return open?`<a class="game" href="${esc(g.file)}">${inner}</a>`:`<div class="game ${g.san?'locked':'soon'}" aria-disabled="true">${inner}</div>`;
+  return open?`<a class="game${laTiep?' next':''}" href="${esc(g.file)}">${inner}</a>`:`<div class="game ${g.san?'locked':'soon'}" aria-disabled="true">${inner}</div>`;
 }
 
 function progress(){
@@ -658,14 +680,14 @@ $('lform').addEventListener('submit',async e=>{
   e.preventDefault();const ma=$('lgMa').value.trim(),mk=$('lgMk').value;
   if(!ma||!mk){$('lmsg').textContent='Em nhập đủ Gmail và mật khẩu nhé.';return}
   $('lbtn').disabled=true;$('lbtn').textContent='Đang kiểm tra…';$('lmsg').textContent='';
-  try{const r=await tk.dangNhap(ma,mk);if(r.ok){try{localStorage.setItem(GM,ma);if($('lgNho').checked)localStorage.setItem(NH,JSON.stringify({ma:ma,mk:mk}));else localStorage.removeItem(NH);sessionStorage.removeItem('ttgp-tu-thoat')}catch(x){}try{if(window.PasswordCredential&&navigator.credentials)await navigator.credentials.store(new PasswordCredential({id:ma,password:mk,name:r.ten||ma}))}catch(x){}$('lgMk').value=$('lgNho').checked?mk:'';const tu=tuNho;tuNho=false;refresh();tk.guiHangCho();if(!tu)$('tro-choi').scrollIntoView()}else{if(tuNho){try{localStorage.removeItem(NH)}catch(x){}$('lgMk').value=''}tuNho=false;$('lmsg').textContent=r.loi||'Đăng nhập chưa được, em thử lại nhé.'}}
+  try{const r=await tk.dangNhap(ma,mk);if(r.ok){try{localStorage.setItem(GM,ma);if($('lgNho').checked)localStorage.setItem(NH,JSON.stringify({ma:ma,mk:mk}));else localStorage.removeItem(NH);sessionStorage.removeItem('ttgp-tu-thoat')}catch(x){}try{if(window.PasswordCredential&&navigator.credentials)await navigator.credentials.store(new PasswordCredential({id:ma,password:mk,name:r.ten||ma}))}catch(x){}$('lgMk').value=$('lgNho').checked?mk:'';const tu=tuNho;tuNho=false;refresh();tk.guiHangCho();if(!tu){daCuon=true;($('hocTiep')||$('tro-choi')).scrollIntoView({block:'center',behavior:'instant'})}else cuonHocTiep()}else{if(tuNho){try{localStorage.removeItem(NH)}catch(x){}$('lgMk').value=''}tuNho=false;$('lmsg').textContent=r.loi||'Đăng nhập chưa được, em thử lại nhé.'}}
   catch(err){tuNho=false;$('lmsg').textContent='Không kết nối được. Em kiểm tra mạng Internet rồi thử lại nhé.'}
   $('lbtn').disabled=false;$('lbtn').textContent='Đăng nhập';
 });
 let lanDB=0;
 function dongBo(){const now=Date.now();if(now-lanDB<15000||!tk.dongBo)return;lanDB=now;
-  Promise.resolve(tk.guiHangCho()).then(()=>tk.dongBo()).then(kq=>{if(kq!=='bo-qua')refresh();if(kq==='phien'){daTuNho=false;tuDongNho()}})}
-contacts();refresh();dongBo();tuDongNho();if(!daTuNho)goiYMatKhau();
+  Promise.resolve(tk.guiHangCho()).then(()=>tk.dongBo()).then(kq=>{if(kq!=='bo-qua'){refresh();cuonHocTiep()}if(kq==='phien'){daTuNho=false;tuDongNho()}})}
+contacts();refresh();cuonHocTiep();dongBo();tuDongNho();if(!daTuNho)goiYMatKhau();
 window.addEventListener('pageshow',()=>{refresh();dongBo()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dongBo()});
 }
