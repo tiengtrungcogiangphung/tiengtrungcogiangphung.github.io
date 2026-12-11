@@ -334,7 +334,25 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 .hh.co{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun) inset,0 10px 24px #f6c34333}
 .hh.co .tt{background:#176638;color:#fff}
 .hh:not(.co) .ic{filter:grayscale(1);opacity:.45}
-.tongHuy{font-weight:700;color:var(--red)}
+.tongHuy{font-weight:700;color:var(--red);font-size:16px}
+.ttb{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:20px}
+.tts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tts div{background:var(--paper);border-radius:16px;padding:14px 10px;text-align:center;font-size:14px;color:var(--muted);font-weight:600}
+.tts b{display:block;font-size:clamp(22px,4vw,30px);color:var(--ink);line-height:1.2}
+.tts .kc{background:#e9f6ff}.tts .kc b{color:#1d5fa8}
+.tuan{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.ng{text-align:center;font-size:13px;color:var(--muted)}
+.ng i{display:grid;place-items:center;height:38px;margin-top:4px;border-radius:50%;aspect-ratio:1;margin-inline:auto;border:2px dashed var(--line);font-style:normal;font-weight:800;font-size:17px}
+.ng.hoc i{background:var(--red);border:0;color:#fff}.ng.bv i{background:#e9f6ff;border:2px solid #1d5fa8}
+.ng.nay b{color:var(--red)}.ng.nay:not(.hoc):not(.bv) i{border:2px solid var(--red)}.ng.sau{opacity:.5}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mt{margin:16px 0 0;font-size:16px}
+.bv-box{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:12px 16px;border-radius:16px;background:#e9f6ff}
+.bv-box span{flex:1;min-width:220px}
+.kcct{margin-top:12px}
+.bst{margin-top:28px;font-size:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.kcTop{background:#e9f6ff;color:#1d5fa8;border-radius:999px;padding:4px 10px;font-weight:800;text-decoration:none;white-space:nowrap}
+@media(max-width:700px){.ng i{height:32px}}
 .chuc{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;z-index:9;background:#22172e;color:#fff;padding:14px 18px;border-radius:16px;box-shadow:0 14px 30px #0005;font-weight:600;max-width:540px;display:flex;gap:12px;align-items:center;font-size:16px}
 .chuc span{flex:1}
 .chuc button{background:var(--sun);color:#3a1e00;padding:6px 16px;min-height:38px;font-size:15px;flex-shrink:0;white-space:nowrap}
@@ -347,10 +365,11 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 .phao i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:roi var(--t) linear forwards}
 @keyframes roi{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
 </style>
-<section class="band thuong" id="phan-thuong">
+<section class="band thuong" id="phan-thuong" hidden>
   <div class="wrap">
-    <h2>Phần thưởng của em</h2>
-    <p class="lead">Học đều mỗi ngày để mở khóa đủ 6 huy hiệu. <span class="tongHuy" id="tongHuy"></span></p>
+    <h2>Thành tích của em</h2>
+    <div class="ttb" id="ttBox"></div>
+    <h3 class="bst">Bộ sưu tập huy hiệu <span class="tongHuy" id="tongHuy"></span></h3>
     <div class="huy" id="huy"></div>
   </div>
 </section>
@@ -377,8 +396,8 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
   </div>
 </footer>
 
-<script src="cau-hinh.js?v=20261211a"></script>
-<script src="chung.js?v=20261211a"></script>
+<script src="cau-hinh.js?v=20261211b"></script>
+<script src="chung.js?v=20261211b"></script>
 <script>
 {
 /* Nội dung website (tên, liên hệ, danh sách bài) nằm trong file cau-hinh.js */
@@ -450,38 +469,69 @@ function gate(){
   const need=tk.canDangNhap(),s=tk.phien(),locked=need&&!s;
   $('tools').hidden=locked;$('games').hidden=locked;$('login').hidden=!locked;$('demo').hidden=need;
   $('cta').textContent=locked?'🔐 Đăng nhập để học':'🎮 Vào học ngay';
-  $('who').innerHTML=s?`<span>👋 ${esc(s.ten)}</span><button id="out">Đăng xuất</button>`:locked?'<button class="in" onclick="document.getElementById(\'tro-choi\').scrollIntoView();document.getElementById(\'lgMa\').focus()">Đăng nhập</button>':'';
+  $('who').innerHTML=s?`${s.tt?`<a class="kcTop" href="#phan-thuong" title="Kim cương của em">💎 ${(+s.tt.kc||0).toLocaleString('vi-VN')}</a>`:''}<span>👋 ${esc(s.ten)}</span><button id="out">Đăng xuất</button>`:locked?'<button class="in" onclick="document.getElementById(\'tro-choi\').scrollIntoView();document.getElementById(\'lgMa\').focus()">Đăng nhập</button>':'';
   const o=$('out');if(o)o.onclick=()=>{tk.dangXuat();refresh()};
   $('han').textContent=s&&s.hetHan?'🗓️ Tài khoản của em dùng được đến hết ngày '+s.hetHan+'.':'';
 }
+/* ---------- Kim cương · chuỗi ngày · bộ sưu tập huy hiệu (máy chủ tính, xem Apps Script) ---------- */
+const MOC=[[3,'Khởi đầu tốt',20],[7,'Ngọn lửa đam mê',50],[15,'Chiến binh chăm chỉ',150],[30,'Bậc thầy kiên trì',350],[60,'Chiến binh vàng',800],[90,'Cao thủ kỷ luật',1500],[180,'Huyền thoại học tập',3500],[365,'Hành trình vinh quang',1e4]];
+const MOC_IC=['✨','🔥','⚔️','🏆','🥇','🎖️','🌟','👑'];
 const HUY=[
-  {id:'cham-chi',ic:'🥉',ten:'Chăm chỉ',dk:'Hoàn thành 1 bài'},
-  {id:'tri-nho',ic:'🥈',ten:'Trí nhớ tốt',dk:'Đạt 80% một vòng'},
-  {id:'cao-thu',ic:'🥇',ten:'Cao thủ chữ Hán',dk:'Đạt 100% một vòng'},
-  {id:'kien-tri',ic:'🔥',ten:'Kiên trì',dk:'Học 7 ngày'},
-  {id:'sieu',ic:'💎',ten:'Siêu trí nhớ',dk:'Không sai từ nào: cả 5 vòng của một bài đều 100%'},
-  {id:'bac-thay',ic:'👑',ten:'Bậc thầy bộ thủ',dk:'Hoàn thành 10 bài'}];
+  {id:'mam-non',ic:'🌱',ten:'Mầm non tiếng Trung',dk:'Hoàn thành bài đầu tiên',f:s=>[s.bai,1,'bài']},
+  ...MOC.map((m,i)=>({id:'chuoi-'+m[0],ic:MOC_IC[i],ten:m[1],dk:'Học '+m[0]+' ngày liên tục · +'+m[2].toLocaleString('vi-VN')+' 💎',f:s=>[s.ngayMax,m[0],'ngày']})),
+  {id:'thien-xa',ic:'🎯',ten:'Thiện xạ chữ Hán',dk:'Đạt 100 điểm một bài',f:s=>[s.du100?1:0,1]},
+  {id:'sieu-tri-nho',ic:'🧠',ten:'Siêu trí nhớ',dk:'Nhớ thành thạo 100 từ',f:s=>[s.tuTot,100,'từ']},
+  {id:'doi-tai',ic:'🎧',ten:'Đôi tai vàng',dk:'Qua 20 vòng Nghe & chọn phiên âm',f:s=>[s.nghe,20,'vòng']},
+  {id:'giong-noi',ic:'🎤',ten:'Giọng nói tự tin',dk:'Qua 20 vòng Luyện nói',f:s=>[s.noi,20,'vòng']},
+  {id:'bo-thu',ic:'📜',ten:'Bậc thầy bộ thủ',dk:'Hoàn thành 10 bài',f:s=>[s.bai,10,'bài']},
+  {id:'vuot-qua',ic:'🚀',ten:'Vượt qua chính mình',dk:'Tăng ít nhất 30 điểm ở một vòng',f:s=>[s.vuotQua?1:0,1]},
+  {id:'cao-thu',ic:'📚',ten:'Cao thủ chữ Hán',dk:'Học xong 300 từ',f:s=>[s.tuDaHoc,300,'từ']},
+  {id:'vo-dich',ic:'🏅',ten:'Nhà vô địch HSK1–2',dk:'Hoàn thành khóa HSK1–2 · +500 💎',f:s=>[(s.khoa||[]).some(k=>String(k).replace(/[^A-Z0-9]/gi,'').toUpperCase()==='HSK12')?1:0,1]}];
+const so0={bai:0,ngayMax:0,tuTot:0,nghe:0,noi:0,tuDaHoc:0,du100:false,vuotQua:false,khoa:[]};
+const kcf=n=>(+n||0).toLocaleString('vi-VN');
 function huyHieu(){
-  const gs=ready.filter(g=>khoaCuaEm().some(k=>k.ma===g.khoa));
-  let xong=0,cao=0,du100=false;
-  for(const g of gs){const t=tk.tienDo(g.id);if(tk.hoanThanh(g.id))xong++;for(const v of tk.VONG)cao=Math.max(cao,+t[v]||0);if(tk.VONG.every(v=>(+t[v]||0)>=100))du100=true}
-  const ngay=tk.soNgay?tk.soNgay():0;
-  const kq={'cham-chi':[xong>=1,Math.min(xong,1)+'/1 bài'],'tri-nho':[cao>=80,'Cao nhất '+cao+'%'],'cao-thu':[cao>=100,'Cao nhất '+cao+'%'],
-    'kien-tri':[ngay>=7,Math.min(ngay,7)+'/7 ngày'],'sieu':[du100,du100?'':'Chưa có bài nào'],'bac-thay':[xong>=10,Math.min(xong,10)+'/10 bài']};
-  const co=HUY.filter(h=>kq[h.id][0]);
-  $('huy').innerHTML=HUY.map(h=>{const [ok,tt]=kq[h.id];return `<div class="hh${ok?' co':''}"><div class="ic" aria-hidden="true">${h.ic}</div><h3>${esc(h.ten)}</h3><div class="dk">${esc(h.dk)}</div><div class="tt">${ok?'✓ Đã nhận':esc(tt||'Chưa nhận')}</div></div>`}).join('');
-  $('tongHuy').textContent=tk.phien()||!tk.canDangNhap()?`Em đã có ${co.length}/${HUY.length} huy hiệu.`:'';
-  // chúc mừng huy hiệu mới
-  const p=tk.phien(),K='ttgp-huy-hieu'+(p?'-'+String(p.ma).toLowerCase():'');
-  let da=[];try{da=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
-  const moi=co.filter(h=>!da.includes(h.id));
-  if(moi.length&&(p||!tk.canDangNhap())){
-    $('chuc').innerHTML=`<span>🎉 Chúc mừng! Em vừa nhận huy hiệu ${moi.map(h=>h.ic+' '+esc(h.ten)).join(', ')}</span><button type="button">Tuyệt!</button>`;
-    $('chuc').hidden=false;$('chuc').querySelector('button').onclick=()=>{$('chuc').hidden=true};
-    moi.forEach(h=>{const el=$('huy').children[HUY.indexOf(h)];if(el)el.classList.add('moi')});
-    chucMung();
-    try{localStorage.setItem(K,JSON.stringify(co.map(h=>h.id)))}catch(e){}
-  }
+  const p=tk.phien(),tt=tk.thanhTich?tk.thanhTich():null,sec=$('phan-thuong');
+  sec.hidden=!p;if(!p){$('chuc').hidden=true;return}
+  const s=Object.assign({},so0,tt&&tt.so),kq=HUY.map(h=>{const [a,b,dv]=h.f(s);return {h,ok:(+a||0)>=b,a:Math.min(+a||0,b),b,dv}}),co=kq.filter(x=>x.ok);
+  $('huy').innerHTML=kq.map(({h,ok,a,b,dv})=>`<div class="hh${ok?' co':''}"><div class="ic" aria-hidden="true">${h.ic}</div><h3>${esc(h.ten)}</h3><div class="dk">${esc(h.dk)}</div><div class="tt">${ok?'✓ Đã nhận':'🔒 '+(dv?a+'/'+b+' '+dv:'Chưa đạt')}</div></div>`).join('');
+  $('tongHuy').textContent=`Em đã có ${co.length}/${HUY.length} huy hiệu.`;
+  thanhTichBox(tt,co.length,kq);
+  if(!tt)return;
+  // chúc mừng huy hiệu mới và kim cương mới
+  const K='ttgp-huy2-'+String(p.ma).toLowerCase(),KK='ttgp-kc-'+String(p.ma).toLowerCase();
+  let da=[],kcCu=null;try{da=JSON.parse(localStorage.getItem(K))||[];kcCu=JSON.parse(localStorage.getItem(KK))}catch(e){}
+  const moi=co.filter(x=>!da.includes(x.h.id)).map(x=>x.h),them=kcCu==null?0:tt.tong-kcCu;
+  try{localStorage.setItem(K,JSON.stringify(co.map(x=>x.h.id)));localStorage.setItem(KK,JSON.stringify(tt.tong))}catch(e){}
+  if(!moi.length&&them<=0)return;
+  const ten=moi.slice(0,3).map(h=>h.ic+' '+esc(h.ten)).join(', ')+(moi.length>3?` và ${moi.length-3} huy hiệu khác`:'');
+  $('chuc').innerHTML=`<span>🎉 Chúc mừng! ${them>0?`Em vừa nhận <b>+${kcf(them)} 💎</b>. `:''}${moi.length?'Huy hiệu mới: '+ten+'.':''}</span><button type="button">Tuyệt!</button>`;
+  $('chuc').hidden=false;$('chuc').querySelector('button').onclick=()=>{$('chuc').hidden=true};
+  moi.forEach(h=>{const el=$('huy').children[HUY.indexOf(h)];if(el)el.classList.add('moi')});
+  chucMung();
+}
+function thanhTichBox(tt,soHuy,kq){
+  const el=$('ttBox');
+  if(!tt){el.innerHTML='<p class="small">Đang lấy thành tích của em từ máy chủ… Nếu chờ lâu, em tải lại trang nhé.</p>';return}
+  const c=tk.chuoiNgay(),hom=tk.homNayVN(),co={},bv={};
+  (tt.ngay||[]).forEach(x=>co[x]=1);(tt.baoVeNgay||[]).forEach(x=>bv[x]=1);
+  const p=hom.split('-'),thu=(new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()+6)%7,TEN=['T2','T3','T4','T5','T6','T7','CN'];
+  const tuan=TEN.map((t,i)=>{const d=tk.luiNgay(hom,thu-i),cl=bv[d]?'bv':co[d]?'hoc':'',nay=i===thu?' nay':'',sau=i>thu?' sau':'';
+    return `<div class="ng ${cl}${nay}${sau}"><b>${t}</b><i aria-hidden="true">${bv[d]?'🛡️':co[d]?'✓':''}</i><span class="vh">${cl==='bv'?'được giữ chuỗi':cl?'đã học':'chưa học'}</span></div>`}).join('');
+  const m=MOC.find(x=>x[0]>(tt.chuoiMax||0)),
+    mt=m?`Còn <b>${m[0]-c.chuoi} ngày</b> học liên tục nữa để đạt mốc <b>${m[0]} ngày · ${esc(m[1])}</b> (+${kcf(m[2])} 💎).`:'Em đã đạt mọi mốc chuỗi ngày. Tuyệt vời!';
+  const gan=kq.filter(x=>!x.ok&&x.dv&&!/^chuoi-/.test(x.h.id)).sort((a,b)=>b.a/b.b-a.a/a.b)[0],
+    mt2=gan?`Huy hiệu gần nhất: ${gan.h.ic} <b>${esc(gan.h.ten)}</b>, em đã được ${gan.a}/${gan.b} ${gan.dv}.`:'';
+  const ct=tt.ct||{},bvo=tt.baoVe||{};
+  el.innerHTML=`<div class="tts"><div class="kc"><b>💎 ${kcf(tt.kc)}</b>kim cương</div><div><b>🔥 ${c.chuoi}</b>ngày liên tục</div><div><b>🏅 ${soHuy}/${HUY.length}</b>huy hiệu</div></div>
+   <div class="tuan" aria-label="Chuỗi học tuần này">${tuan}</div>
+   <p class="mt">🎯 ${mt}${mt2?'<br>'+mt2:''}</p>
+   ${bvo.co?`<div class="bv-box"><span>🛡️ Hôm qua em lỡ học. Dùng <b>${kcf(bvo.gia)} 💎</b> để giữ <b>chuỗi ${bvo.chuoi} ngày</b> nhé (tháng này còn ${bvo.conLai} lần).</span><button class="btn b-red" type="button" id="bvBtn">Giữ chuỗi</button></div>`:''}
+   <p class="small kcct">Kim cương em đã nhận: vòng chơi ${kcf(ct.vong)} · bài học ${kcf(ct.bai)} · điểm cao ${kcf(ct.diemCao)} · chuỗi ngày ${kcf(ct.moc)}${ct.khoa?' · khóa học '+kcf(ct.khoa):''}${ct.daDung?' · đã dùng −'+kcf(ct.daDung):''}. Máy chủ của cô tự tính từ điểm các vòng em đã qua.</p>`;
+  const b=$('bvBtn');
+  if(b)b.onclick=()=>{
+    if(!b.dataset.ok){b.dataset.ok=1;b.textContent=`Bấm lần nữa để dùng ${bvo.gia} 💎`;return}
+    b.disabled=true;b.textContent='Đang giữ chuỗi…';
+    tk.baoVe().then(r=>{if(r.ok){refresh()}else{b.disabled=false;delete b.dataset.ok;b.textContent='Giữ chuỗi';const t=document.createElement('p');t.className='small';t.textContent=r.loi||'Chưa giữ được chuỗi, em thử lại nhé.';b.parentNode.after(t);if(r.loi==='PHIEN')refresh()}})};
 }
 /* Hiệu ứng chúc mừng: tiếng nhạc vui (tự tạo, không cần file) + pháo giấy */
 function tiengVui(){
@@ -548,9 +598,10 @@ function nhacNho(){
     if(an==='xong'){el.hidden=true;return}
     el.className='nhac xong';el.innerHTML=`<div class="wrap"><span>🔥 <b>Chuỗi ${c.chuoi} ngày!</b> Hôm nay em đã học rồi, giỏi lắm. Mai nhớ quay lại để giữ chuỗi nhé.</span><button class="x" type="button" aria-label="Đóng">×</button></div>`;
   }else{
-    const msg=c.chuoi?`Hôm nay em chưa học! Học 10 phút để giữ <b>chuỗi 🔥 ${c.chuoi} ngày</b> nhé.`
+    const bvo=(tk.thanhTich&&tk.thanhTich()||{}).baoVe||{};
+    const msg=bvo.co?`Hôm qua em lỡ học. Dùng <b>${bvo.gia} 💎</b> để giữ <b>chuỗi 🔥 ${bvo.chuoi} ngày</b> nhé.`:c.chuoi?`Hôm nay em chưa học! Học 10 phút để giữ <b>chuỗi 🔥 ${c.chuoi} ngày</b> nhé.`
       :c.tong?'Hôm nay em chưa học! Mình bắt đầu lại <b>chuỗi ngày học</b> từ hôm nay nhé.':'Chào em! Học <b>10 phút mỗi ngày</b> để tạo chuỗi ngày học 🔥 nhé.';
-    el.className='nhac';el.innerHTML=`<div class="wrap"><span><span class="chuong">🔔</span> ${msg}${pl.can.length?` Em có <b>${pl.can.length} từ</b> cần ôn.`:''}</span><a class="btn b-red" href="${di}">Học ngay</a><button class="x" type="button" aria-label="Đóng">×</button></div>`;
+    el.className='nhac';el.innerHTML=`<div class="wrap"><span><span class="chuong">🔔</span> ${msg}${pl.can.length?` Em có <b>${pl.can.length} từ</b> cần ôn.`:''}</span><a class="btn b-red" href="${bvo.co?'#phan-thuong':di}">${bvo.co?'Giữ chuỗi':'Học ngay'}</a><button class="x" type="button" aria-label="Đóng">×</button></div>`;
     let da='';try{da=localStorage.getItem('ttgp-nhac-ngay')||''}catch(e){}
     if(da!==hn&&c.tong){try{localStorage.setItem('ttgp-nhac-ngay',hn)}catch(e){}tiengNhac()}
   }
