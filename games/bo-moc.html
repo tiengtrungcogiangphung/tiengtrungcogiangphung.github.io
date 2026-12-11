@@ -173,7 +173,7 @@ code{background:#efe7fb;padding:1px 5px;border-radius:5px;font-size:15px}
 </main>
 
 <script src="../cau-hinh.js?v=20261210d"></script>
-<script src="../chung.js?v=20261210d"></script>
+<script src="../chung.js?v=20261211a"></script>
 <script src="../dong-am.js?v=2"></script>
 <script id="vocab" type="application/json">
 {
@@ -591,6 +591,7 @@ function finish(){
   clearInterval(timer);clearTimeout(retryTimer);stopListening();stats('Hoàn thành');
   const wl=[...wrong],pct=maxPoints?points/maxPoints:0,medal=pct>=.9?'🏆':pct>=.7?'🥈':'💪';wrongLast=wl;
   saveProgress(Math.round(pct*100));
+  try{if(window.TK&&TK.ghiOn)TK.ghiOn(DATA.settings.maGame||'game',order.map(i=>({chu:W[i].chu,am:W[i].phienAm,nghia:W[i].nghia,ok:!wrong.has(i)})))}catch(e){}
   $('game').innerHTML=`<h2>${medal} Hoàn thành vòng “${MODES[mode]}”!</h2><div class="score-big">${points}/${maxPoints}</div><p>Thời gian: ${fmt(seconds)}</p>`+(wl.length?`<h3>Từ cần ôn lại (${wl.length})</h3><div class="review">${wl.map(i=>card(i)).join('')}</div>`:'<p>🎉 Không sai từ nào. Tuyệt vời!</p>');
   $('feedback').innerHTML='';
   $('actions').innerHTML=(wl.length?`<button class="primary" onclick="start(mode,wrongLast)">🔁 Ôn lại ${wl.length} từ sai</button>`:'')+'<button onclick="start(mode)">Chơi lại cả bài</button><button onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Chọn vòng khác</button>';
