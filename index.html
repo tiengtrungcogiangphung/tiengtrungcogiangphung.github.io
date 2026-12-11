@@ -169,6 +169,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 .game .face{height:150px;display:grid;place-items:center;position:relative;background:var(--c);color:#fff}
 .game .face::after{content:"";position:absolute;inset:16px;border:1.5px dashed #ffffff66;border-radius:14px}
 .game .face .han{font-size:84px;line-height:1}
+.game .face .fw{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:1}.game .face .fw .han{font-size:68px}.game .face .am{font-size:15px;font-weight:600;opacity:.95;text-align:center;padding:0 22px}
 .game .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .game h3{font-size:20px;font-weight:800}
 .game .meta{font-size:14px;color:var(--muted)}
@@ -333,7 +334,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
   </div>
 </footer>
 
-<script src="cau-hinh.js?v=20261210c"></script>
+<script src="cau-hinh.js?v=20261211a"></script>
 <script src="chung.js?v=20261210d"></script>
 <script>
 {
@@ -378,8 +379,8 @@ function card(g){
     :done?'<div class="prog">✅ Đã qua đủ các vòng · chơi lại để ôn</div>'
     :n?`<div class="prog">Đã qua ${n}/${V} vòng <span class="small">(mỗi vòng cần ≥${esc(SITE.diemQua||70)}%, riêng Luyện nói ≥${esc((SITE.diemQuaVong||{})[5]??(SITE.diemQua||70))}%)</span><div class="bar"><i style="width:${Math.round(n/V*100)}%"></i></div></div>`
     :'<div class="prog">▶ Bắt đầu học</div>';
-  const gap=open&&g.tu?`<div class="small">👀 Đã gặp ${Math.min(daGap(g),g.tu)}/${g.tu} từ</div>`:'';
-  const inner=`<div class="face" style="--c:${esc(g.mau)}">${lbl}<span class="han">${esc(g.han)}</span></div>
+  const gap=open&&g.tu?`<div class="small">👀 Đã gặp ${done?g.tu:Math.min(daGap(g),g.tu)}/${g.tu} từ</div>`:'';
+  const inner=`<div class="face" style="--c:${esc(g.mau)}">${lbl}<div class="fw"><span class="han">${esc(g.han)}</span>${g.am?`<span class="am">${esc(g.am)} – ${esc(g.nghia)}</span>`:''}</div></div>
    <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta"><span class="han">${esc(g.bo)}</span>${g.san?` · ${g.tu} từ · ${g.vong} vòng chơi`:''}</div>${prog}${gap}</div>`;
   return open?`<a class="game" href="${esc(g.file)}">${inner}</a>`:`<div class="game ${g.san?'locked':'soon'}" aria-disabled="true">${inner}</div>`;
 }
