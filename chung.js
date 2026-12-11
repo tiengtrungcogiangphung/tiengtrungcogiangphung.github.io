@@ -4,7 +4,9 @@
   var C = window.TTGP || {};
   var PHIEN = 'ttgp-phien', CHO = 'ttgp-cho-gui', dangGui = false;
   var VONG = [0, 1, 2, 3, 5];   // các vòng phải qua để hoàn thành 1 bài
-  function capNhatTienDo(td, sn) { var p = get(PHIEN); if (p && td) { p.tienDo = td; if (sn != null) p.soNgay = +sn || 0; set(PHIEN, p); } }
+  function capNhatTienDo(td, sn, tt) { var p = get(PHIEN); if (p && td) { p.tienDo = td; if (sn != null) p.soNgay = +sn || 0; if (tt) p.tt = tt; set(PHIEN, p); } }
+  function homNayVN() { return new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10); }   // ngày theo giờ Việt Nam
+  function luiNgay(s, n) { var p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] - n)).toISOString().slice(0, 10); }
   function homNay(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -22,7 +24,7 @@
     dangNhap: function (ma, mk) {
       return api({ action: 'login', ma: ma, mk: mk }).then(function (r) {
         if (r.ok) {
-          set(PHIEN, { ma: r.ma, ten: r.ten, lop: r.lop, khoa: r.khoa || [], tienDo: r.tienDo || {}, soNgay: +r.soNgay || 0, ngay: r.ngay || [], token: r.token, hetHan: r.hetHan || '' });
+          set(PHIEN, { ma: r.ma, ten: r.ten, lop: r.lop, khoa: r.khoa || [], tienDo: r.tienDo || {}, soNgay: +r.soNgay || 0, ngay: r.ngay || [], token: r.token, hetHan: r.hetHan || '', tt: r.thanhTich || null });
           if (r.onTap !== undefined) window.TK.tronOn(r.onTap);
           // điểm chưa gửi được của chính em này: gắn phiên mới để gửi lại
           set(CHO, (get(CHO) || []).map(function (it) { if (String(it.ma).toLowerCase() === String(r.ma).toLowerCase()) it.token = r.token; return it; }));
@@ -40,6 +42,7 @@
           var q = get(PHIEN); if (!q) return 'bo-qua';
           q.tienDo = r.tienDo || {}; q.soNgay = +r.soNgay || 0; q.khoa = r.khoa || q.khoa; q.hetHan = r.hetHan || ''; if (r.ten) q.ten = r.ten;
           if (r.ngay) q.ngay = r.ngay;
+          if (r.thanhTich) q.tt = r.thanhTich;
           set(PHIEN, q);
           if (r.onTap !== undefined) self.tronOn(r.onTap);
           return 'ok';
@@ -108,7 +111,28 @@
       for (k in P) ((P[k] && P[k].lichSu) || []).forEach(function (h) { if (h && h.t) ngay[homNay(new Date(h.t))] = 1; });
       return ngay;
     },
+    /* ---------- Kim cương · chuỗi ngày · huy hiệu: do máy chủ tính ---------- */
+    thanhTich: function () { var p = get(PHIEN); return (p && p.tt) || null; },
+    baoVe: function () {           // dùng kim cương để giữ chuỗi cho ngày hôm qua
+      var p = get(PHIEN);
+      if (!C.mayChu || !p || !p.token) return Promise.resolve({ ok: false });
+      return api({ action: 'baove', ma: p.ma, token: p.token }).then(function (r) {
+        if (r.thanhTich) { var q = get(PHIEN); if (q) { q.tt = r.thanhTich; set(PHIEN, q); } }
+        if (r.loi === 'PHIEN') window.TK.dangXuat();
+        return r;
+      }).catch(function () { return { ok: false, loi: 'Chưa kết nối được, em thử lại sau nhé.' }; });
+    },
+    homNayVN: homNayVN,
+    luiNgay: luiNgay,
     chuoiNgay: function () {
+      var tt = this.thanhTich();
+      if (tt && tt.ngay) {          // chuỗi chính thức: các ngày máy chủ đã ghi nhận (giờ Việt Nam)
+        var co = {}, d = homNayVN(), m = 0;
+        tt.ngay.forEach(function (x) { co[x] = 1; });
+        var hn = !!co[d]; if (!hn) d = luiNgay(d, 1);
+        while (co[d]) { m++; d = luiNgay(d, 1); }
+        return { chuoi: m, homNay: hn, tong: tt.ngay.length, cuoi: tt.ngay[tt.ngay.length - 1] || '' };
+      }
       var ngay = this.ngayHoc(), d = new Date(), n = 0, homnay = !!ngay[homNay(d)];
       if (!homnay) d.setDate(d.getDate() - 1);
       while (ngay[homNay(d)]) { n++; d.setDate(d.getDate() - 1); }
@@ -133,7 +157,8 @@
     coKhoa: function (ma) {          // học viên có được học khóa này không
       if (!C.mayChu) return true;
       var p = get(PHIEN); if (!p) return false;
-      return (p.khoa || []).map(function (x) { return String(x).toUpperCase(); }).indexOf(String(ma).toUpperCase()) >= 0;
+      var g = function (x) { return String(x).toUpperCase().replace(/[^A-Z0-9]/g, ''); };   // HSK1-2 = HSK12
+      return (p.khoa || []).map(g).indexOf(g(ma)) >= 0;
     },
     baiTruoc: function (g) {         // bài phải hoàn thành trước bài g (null nếu không có)
       if (!g || !g.bai || g.bai <= 1) return null;
@@ -161,7 +186,7 @@
       return q.reduce(function (p, it) {
         return p.then(function () {
           return api(Object.assign({ action: 'score' }, it)).then(function (r) {
-            if (r.ok && r.tienDo) capNhatTienDo(r.tienDo, r.soNgay);
+            if (r.ok && r.tienDo) capNhatTienDo(r.tienDo, r.soNgay, r.thanhTich);
             if (!r.ok) { con.push(it); kq = r.loi === 'PHIEN' ? 'phien' : (kq === 'phien' ? kq : 'mang'); }
           }).catch(function () { con.push(it); if (kq === 'ok') kq = 'mang'; });
         });
