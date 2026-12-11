@@ -60,6 +60,7 @@ sup.star{font-size:14px;color:#b0861b}
 #nav button.passed{background:#d8f5df;border-color:#8fd19e;color:#176638}
 #nav button.passed::after{content:' ✓';font-weight:bold}
 #passInfo{margin:10px 0 0}
+.nut-sau{margin-top:10px;font-weight:700}
 .mic{font-size:20px;padding:16px 28px;border-radius:999px}
 .mic.on{background:#c0392b;animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 12px #c0392b33}}
@@ -575,7 +576,7 @@ function finish(){
   try{if(window.TK&&TK.ghiOn)TK.ghiOn(DATA.settings.maGame||'game',order.map(i=>({chu:W[i].chu,am:W[i].phienAm,nghia:W[i].nghia,ok:!wrong.has(i)})))}catch(e){}
   $('game').innerHTML=`<h2>${medal} Hoàn thành vòng “${MODES[mode]}”!</h2><div class="score-big">${points}/${maxPoints}</div><p>Thời gian: ${fmt(seconds)}</p>`+(wl.length?`<h3>Từ cần ôn lại (${wl.length})</h3><div class="review">${wl.map(i=>card(i)).join('')}</div>`:'<p>🎉 Không sai từ nào. Tuyệt vời!</p>');
   $('feedback').innerHTML='';
-  $('actions').innerHTML=(wl.length?`<button class="primary" onclick="start(mode,wrongLast)">🔁 Ôn lại ${wl.length} từ sai</button>`:'')+'<button onclick="start(mode)">Chơi lại cả bài</button><button onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Chọn vòng khác</button>';
+  $('actions').innerHTML=(markNav()===VONG_QUA.length?nutBaiSau():'')+(wl.length?`<button class="primary" onclick="start(mode,wrongLast)">🔁 Ôn lại ${wl.length} từ sai</button>`:'')+'<button onclick="start(mode)">Chơi lại cả bài</button><button onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Chọn vòng khác</button>';
   checkDone(before);sendScore(wl,before);
 }
 
@@ -590,11 +591,14 @@ function markNav(){
   const t=tienDoBai(),d=diemQua(0),dn=diemQua(5);let n=0;
   document.querySelectorAll('#nav button').forEach(b=>{const m=+(((b.getAttribute('onclick')||'').match(/start\((\d)\)/)||[])[1]);const ok=(t[m]||0)>=diemQua(m);b.classList.toggle('passed',ok);if(ok&&VONG_QUA.includes(m))n++});
   $('passInfo').innerHTML=n===VONG_QUA.length?'✅ Em đã hoàn thành bài này! Chơi lại bất cứ lúc nào để ôn.':`Để hoàn thành bài: đạt từ ${d}% trở lên ở cả ${VONG_QUA.length} vòng${dn!==d?` (riêng Luyện nói chỉ cần ${dn}%)`:''} · Em đã qua <b>${n}/${VONG_QUA.length}</b> vòng`;
-  $('passInfo').innerHTML+=' · 👀 Đã gặp <b>'+seenCount()+'/'+W.length+'</b> từ';
+  $('passInfo').innerHTML+=' · 👀 Đã gặp <b>'+seenCount()+'/'+W.length+'</b> từ'+(n===VONG_QUA.length?'<br>'+nutBaiSau():'');
   return n;
 }
+/* ---------- nút chuyển sang bài tiếp theo ---------- */
+function baiSau(){const T=window.TTGP||{},G=(T.GAMES||[]).find(g=>g.id===DATA.settings.maGame);return G?(T.GAMES||[]).find(g=>g.khoa===G.khoa&&g.bai===G.bai+1&&g.san)||null:null}
+function nutBaiSau(){const nx=baiSau();return nx?`<button class="primary nut-sau" onclick="location.href='../${esc(nx.file)}'">➡️ Sang Bài ${esc(nx.bai)}: ${esc(nx.ten)}</button>`:`<button class="primary nut-sau" onclick="location.href='${esc(DATA.settings.trangChu||'../index.html')}#tro-choi'">🏆 Em đã học hết các bài · Về trang chủ</button>`}
 let doneShown=false;
-function checkDone(before){const n=markNav();if(!doneShown&&before<VONG_QUA.length&&n===VONG_QUA.length&&$('game')){doneShown=true;const c=document.createElement('div');c.className='card';c.style.textAlign='center';c.innerHTML='🎉 <b>Chúc mừng! Em đã hoàn thành '+esc(tenBai())+'.</b><br>Bài tiếp theo trong khóa đã được mở ở trang chủ.';$('game').prepend(c)}}
+function checkDone(before){const n=markNav();if(!doneShown&&before<VONG_QUA.length&&n===VONG_QUA.length&&$('game')){doneShown=true;const c=document.createElement('div');c.className='card';c.style.textAlign='center';c.innerHTML='🎉 <b>Chúc mừng! Em đã hoàn thành '+esc(tenBai())+'.</b><br>Em có thể học tiếp bài sau ngay bây giờ.<br>'+nutBaiSau();$('game').prepend(c)}}
 
 /* ---------- gửi điểm về cho cô (khi website có tài khoản) ---------- */
 function tenBai(){const G=(window.TTGP&&TTGP.GAMES||[]).find(g=>g.id===DATA.settings.maGame);return G?(G.bai?'Bài '+G.bai+' · ':'')+G.ten:DATA.settings.tieuDe}
