@@ -464,7 +464,7 @@ function card(g,laTiep){
   const lbl=!g.san?'<span class="soonlbl">Sắp ra mắt</span>':!open?'<span class="soonlbl">🔒 Đang khóa</span>':done?'<span class="soonlbl donel">✅ Hoàn thành</span>':'';
   const prog=!g.san?'':!open?`<div class="prog lockp">🔒 Hoàn thành Bài ${esc(truoc&&truoc.bai)} để mở bài này</div>`
     :done?'<div class="prog">✅ Đã qua đủ các vòng · chơi lại để ôn</div>'
-    :n?`<div class="prog">Đã qua ${n}/${V} vòng <span class="small">(mỗi vòng cần ≥${esc(SITE.diemQua||70)}%, riêng Luyện nói ≥${esc((SITE.diemQuaVong||{})[5]??(SITE.diemQua||70))}%)</span><div class="bar"><i style="width:${Math.round(n/V*100)}%"></i></div></div>`
+    :n?`<div class="prog">Đã qua ${n}/${V} vòng <span class="small">(mỗi vòng cần ≥${esc(SITE.diemQua||70)}%, riêng vòng Tự tin cất tiếng ≥${esc((SITE.diemQuaVong||{})[5]??(SITE.diemQua||70))}%)</span><div class="bar"><i style="width:${Math.round(n/V*100)}%"></i></div></div>`
     :'<div class="prog">▶ Bắt đầu học</div>';
   const gap=open&&g.tu?`<div class="small">👀 Đã gặp ${done?g.tu:Math.min(daGap(g),g.tu)}/${g.tu} từ</div>`:'';
   const inner=`<div class="face" style="--c:${esc(g.mau)}">${lbl}<div class="fw"><span class="han">${esc(g.han)}</span>${g.am?`<span class="am">${esc(g.am)} – ${esc(g.nghia)}</span>`:''}</div></div>
@@ -506,8 +506,8 @@ const HUY=[
   ...MOC.map((m,i)=>({id:'chuoi-'+m[0],ic:MOC_IC[i],ten:m[1],dk:'Học '+m[0]+' ngày liên tục · +'+m[2].toLocaleString('vi-VN')+' 💎',f:s=>[s.ngayMax,m[0],'ngày']})),
   {id:'thien-xa',ic:'🎯',ten:'Thiện xạ chữ Hán',dk:'Đạt 100 điểm một bài',f:s=>[s.du100?1:0,1]},
   {id:'sieu-tri-nho',ic:'🧠',ten:'Siêu trí nhớ',dk:'Nhớ thành thạo 100 từ',f:s=>[s.tuTot,100,'từ']},
-  {id:'doi-tai',ic:'🎧',ten:'Đôi tai vàng',dk:'Qua 20 vòng Nghe & chọn phiên âm',f:s=>[s.nghe,20,'vòng']},
-  {id:'giong-noi',ic:'🎤',ten:'Giọng nói tự tin',dk:'Qua 20 vòng Luyện nói',f:s=>[s.noi,20,'vòng']},
+  {id:'doi-tai',ic:'🎧',ten:'Đôi tai vàng',dk:'Qua 20 vòng Thính tai chọn âm',f:s=>[s.nghe,20,'vòng']},
+  {id:'giong-noi',ic:'🎤',ten:'Giọng nói tự tin',dk:'Qua 20 vòng Tự tin cất tiếng',f:s=>[s.noi,20,'vòng']},
   {id:'bo-thu',ic:'📜',ten:'Bậc thầy bộ thủ',dk:'Hoàn thành 10 bài',f:s=>[s.bai,10,'bài']},
   {id:'vuot-qua',ic:'🚀',ten:'Vượt qua chính mình',dk:'Tăng ít nhất 30 điểm ở một vòng',f:s=>[s.vuotQua?1:0,1]},
   {id:'cao-thu',ic:'📚',ten:'Cao thủ chữ Hán',dk:'Học xong 300 từ',f:s=>[s.tuDaHoc,300,'từ']},
