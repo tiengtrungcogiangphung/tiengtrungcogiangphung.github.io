@@ -14,7 +14,13 @@ main{max-width:1000px;margin:auto;padding:24px}
 header{text-align:center}
 h1{margin:8px 0;color:#6239a0}
 .han,.cn,.cn input{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif}
-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+#nav button{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px}
+#nav .vi{flex:none;width:50px;height:50px;border-radius:14px;background:#efe7ff;display:grid;place-items:center;font-size:26px}
+#nav .vt{display:flex;flex-direction:column;gap:3px;flex:1}
+#nav .vt b{font-size:17px;color:#4b2a86}
+#nav .vt small{font-size:14px;color:#6b5a84;font-weight:400}
+#nav button.passed .vi{background:#bfeccb}#nav button.passed .vt b{color:#176638}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 button{font:inherit;cursor:pointer;border:1px solid #cbb9e8;border-radius:14px;padding:15px;background:#fff;color:#482878}
 button:hover{background:#e9ddff}
@@ -107,11 +113,11 @@ code{background:#efe7fb;padding:1px 5px;border-radius:5px;font-size:15px}
 
 <div class="scope" id="scope" role="group" aria-label="Phạm vi từ"><button id="scRand" class="on" onclick="setScope(false)"></button><button id="scAll" onclick="setScope(true)"></button></div>
 <nav id="nav">
-  <button onclick="start(0)">🔍 1. Giải mã chữ Hán</button>
-  <button onclick="start(1)">🃏 2. Lật thẻ ghép nghĩa</button>
-  <button onclick="start(2)">🔊 3. Nghe &amp; chọn phiên âm</button>
-  <button onclick="start(3)">📖 4. Đọc chữ đoán nghĩa</button>
-  <button onclick="start(5)">🎤 5. Luyện nói</button>
+  <button onclick="start(0)"><span class="vi">🔍</span><span class="vt"><b>Vòng 1: Tinh mắt đoán chữ</b><small>Nhìn hình, đọc gợi ý và chọn chữ Hán đúng</small></span></button>
+  <button onclick="start(1)"><span class="vi">🃏</span><span class="vt"><b>Vòng 2: Lật thẻ tìm đôi</b><small>Ghép chữ Hán với nghĩa tiếng Việt</small></span></button>
+  <button onclick="start(2)"><span class="vi">🎧</span><span class="vt"><b>Vòng 3: Thính tai chọn âm</b><small>Nghe tiếng Trung và chọn phiên âm đúng</small></span></button>
+  <button onclick="start(3)"><span class="vi">📖</span><span class="vt"><b>Vòng 4: Nhìn chữ đoán nghĩa</b><small>Nhìn chữ Hán và chọn nghĩa tiếng Việt</small></span></button>
+  <button onclick="start(5)"><span class="vi">🎤</span><span class="vt"><b>Vòng 5: Tự tin cất tiếng</b><small>Nói tiếng Trung để kiểm tra phát âm</small></span></button>
 </nav>
 <p class="small center" id="passInfo"></p>
 
@@ -303,7 +309,7 @@ const ORIGINAL=JSON.parse($('vocab').textContent);
 let DATA=clone(ORIGINAL),W=DATA.words;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MODES=['Giải mã chữ Hán','Lật thẻ ghép nghĩa','Nghe & chọn phiên âm','Đọc chữ đoán nghĩa','Cây trí nhớ','Luyện nói'];
+const MODES=['Tinh mắt đoán chữ','Lật thẻ tìm đôi','Thính tai chọn âm','Nhìn chữ đoán nghĩa','Cây trí nhớ','Tự tin cất tiếng'];
 
 /* ---------- âm thanh & phát âm ---------- */
 let ac;
@@ -550,7 +556,7 @@ function tienDoBai(){const id=DATA.settings.maGame||'game';if(window.TK)return T
 function markNav(){
   const t=tienDoBai(),d=diemQua(0),dn=diemQua(5);let n=0;
   document.querySelectorAll('#nav button').forEach(b=>{const m=+(((b.getAttribute('onclick')||'').match(/start\((\d)\)/)||[])[1]);const ok=(t[m]||0)>=diemQua(m);b.classList.toggle('passed',ok);if(ok&&VONG_QUA.includes(m))n++});
-  $('passInfo').innerHTML=n===VONG_QUA.length?'✅ Em đã hoàn thành bài này! Chơi lại bất cứ lúc nào để ôn.':`Để hoàn thành bài: đạt từ ${d}% trở lên ở cả ${VONG_QUA.length} vòng${dn!==d?` (riêng Luyện nói chỉ cần ${dn}%)`:''} · Em đã qua <b>${n}/${VONG_QUA.length}</b> vòng`;
+  $('passInfo').innerHTML=n===VONG_QUA.length?'✅ Em đã hoàn thành bài này! Chơi lại bất cứ lúc nào để ôn.':`Để hoàn thành bài: đạt từ ${d}% trở lên ở cả ${VONG_QUA.length} vòng${dn!==d?` (riêng vòng 5 Tự tin cất tiếng chỉ cần ${dn}%)`:''} · Em đã qua <b>${n}/${VONG_QUA.length}</b> vòng`;
   $('passInfo').innerHTML+=' · 👀 Đã gặp <b>'+seenCount()+'/'+W.length+'</b> từ'+(n===VONG_QUA.length?'<br>'+nutBaiSau():'');
   return n;
 }
@@ -586,7 +592,7 @@ document.addEventListener('keydown',e=>{
 
 /* ================= TRÌNH CHỈNH SỬA ================= */
 let draft=null,dirty=false,lastDel=null;
-const COLS=[['chu','Chữ Hán','6em'],['phienAm','Phiên âm','8em'],['nghia','Nghĩa','13em'],['congThuc','Công thức chữ (hiện sau khi trả lời)','15em'],['meo','Mẹo nhớ (hiện trong câu hỏi)','22em'],['emoji','Emoji','5em'],['chapNhan','Luyện nói: chữ đồng âm cũng tính đúng','10em']];
+const COLS=[['chu','Chữ Hán','6em'],['phienAm','Phiên âm','8em'],['nghia','Nghĩa','13em'],['congThuc','Công thức chữ (hiện sau khi trả lời)','15em'],['meo','Mẹo nhớ (hiện trong câu hỏi)','22em'],['emoji','Emoji','5em'],['chapNhan','Vòng 5 Tự tin cất tiếng: chữ đồng âm cũng tính đúng','10em']];
 const SKEYS=['thuongHieu','tieuDe','moTa','soTuMoiLuot','boThu','ghiChu'];
 const blank=()=>({chu:'',phienAm:'',nghia:'',congThuc:'',meo:'',emoji:'',chapNhan:'',ngoaiBo:false});
 function openEditor(){
