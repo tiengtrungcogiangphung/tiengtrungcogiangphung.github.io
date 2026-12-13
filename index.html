@@ -60,7 +60,7 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
   <div class="wrap">
     <a class="logo" href="#"><span class="seal han">学</span><span id="siteName">Tiếng Trung Cô Giang Phùng</span></a>
     <nav class="menu" aria-label="Mục chính">
-      <a href="#tro-choi">Bài học</a><a href="#on-tap">Ôn tập</a><a href="#cach-hoc">Cách học</a><a href="#tien-do">Tiến độ</a><a href="#phan-thuong">Phần thưởng</a><a href="#lien-he">Liên hệ</a>
+      <a href="#tro-choi">Khóa học</a><a href="#on-tap">Ôn tập</a><a href="#cach-hoc">Cách học</a><a href="#tien-do">Tiến độ</a><a href="#phan-thuong">Phần thưởng</a><a href="#lien-he">Liên hệ</a>
     </nav>
     <div class="who" id="who"></div>
   </div>
@@ -188,6 +188,10 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px 16px;min-height:42px;font-size:15px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kc-ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:20px 0 4px}
+.kc-the{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:4px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-height:auto;font-weight:400;line-height:1.4}
+.kc-the b{font-size:17px;font-weight:800}.kc-the span{font-size:14px;color:var(--muted)}.kc-the small{font-size:13px;color:var(--red);font-weight:600}
+.kc-the[aria-pressed=true]{border-color:var(--red);background:var(--paper);box-shadow:0 0 0 3px #c8202f22}
 .search{font:inherit;font-size:16px;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(260px,100%)}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .game{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .15s,box-shadow .15s}
@@ -240,14 +244,14 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
   <div class="wrap">
     <div class="head">
       <div>
-        <h2>Bài học &amp; trò chơi</h2>
-        <p class="lead">Mỗi bài là một nhóm từ theo bộ thủ. Chọn một bài, chơi đủ các vòng, rồi ôn lại những từ còn sai.</p>
+        <h2>Khóa học</h2>
+        <p class="lead">Chọn khóa học của em, rồi chọn bài, chơi đủ các vòng và ôn lại những từ còn sai.</p>
       </div>
       <div class="tools" id="tools">
-        <div class="chips" role="group" aria-label="Lọc theo cấp độ" id="chips"></div>
         <input class="search" id="q" type="search" placeholder="Tìm: bài 1, bộ Nhân, 人…" aria-label="Tìm bài học">
       </div>
     </div>
+    <div class="kc-ds" role="group" aria-label="Chọn khóa học" id="chips"></div>
     <div class="games" id="games"></div>
     <div id="login" class="login" hidden>
       <div class="lcard">
@@ -408,7 +412,7 @@ const KHOA=SITE.KHOA||[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=()=>{try{return JSON.parse(localStorage.getItem(tk.khoaTienDo()))||{}}catch(e){return {}}};
-let P=load(),level='Tất cả';
+let P=load(),level='';
 
 $('siteName').textContent=SITE.ten;$('yr').textContent=new Date().getFullYear();
 const ready=GAMES.filter(g=>g.san);
@@ -417,13 +421,19 @@ const daGap=g=>{try{const p=tk.phien(),st=JSON.parse(localStorage.getItem('ttgp-
 function soTuKhoa(gs){const K=(window.TTGP&&TTGP.KHOA)||[],ms=[...new Set(gs.map(g=>g.khoa))];return ms.reduce((a,m)=>{const k=K.find(x=>x.ma===m);return a+(k&&k.soTu?k.soTu:gs.filter(g=>g.khoa===m).reduce((b,g)=>b+(g.tu||0),0))},0)}
 function facts(){const ks=khoaCuaEm(),gs=ks.length?ready.filter(g=>ks.some(k=>k.ma===g.khoa)):ready;$('facts').innerHTML=`<div class="f"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><div><b>${gs.length}</b>bài học</div></div><div class="f"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg></span><div><b>${soTuKhoa(gs)}</b>từ vựng</div></div><div class="f"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg></span><div><b>5</b>vòng chơi mỗi bài</div></div>`}
 
-function chips(){const ks=khoaCuaEm();$('chips').hidden=ks.length<2;$('chips').innerHTML=['Tất cả',...ks.map(k=>k.ma)].map(l=>`<button class="chip" aria-pressed="${l===level}" data-l="${esc(l)}">${esc(l==='Tất cả'?l:(KHOA.find(k=>k.ma===l)||{}).ten||l)}</button>`).join('')}
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;level=b.dataset.l;chips();render()});
+/* chọn khóa học: mỗi khóa một thẻ, chỉ hiện bài của khóa đang chọn (nhớ lựa chọn trên máy) */
+const KC='ttgp-khoa-chon';
+function chips(){const ks=khoaCuaEm();
+  if(!ks.some(k=>k.ma===level)){let s='';try{s=localStorage.getItem(KC)||''}catch(e){}level=(ks.find(k=>k.ma===s)||ks[0]||{}).ma||''}
+  $('chips').hidden=!ks.length;
+  $('chips').innerHTML=ks.map(k=>{const all=GAMES.filter(g=>g.khoa===k.ma&&g.san),xong=all.filter(g=>tk.hoanThanh(g.id)).length,on=k.ma===level;
+    return `<button type="button" class="kc-the" aria-pressed="${on}" data-l="${esc(k.ma)}"><b>${on?'📖 ':''}${esc(k.ten)}</b>${k.moTa?`<span>${esc(k.moTa)}</span>`:''}<small>${all.length} bài · đã hoàn thành ${xong}${on?' · đang xem':' · bấm để vào học'}</small></button>`}).join('')}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;level=b.dataset.l;try{localStorage.setItem(KC,level)}catch(x){}chips();render();$('games').scrollIntoView({behavior:'smooth',block:'start'})});
 $('q').addEventListener('input',render);
 
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 function render(){
-  const q=norm($('q').value.trim()),ks=khoaCuaEm().filter(k=>level==='Tất cả'||k.ma===level);
+  const q=norm($('q').value.trim()),ks=khoaCuaEm().filter(k=>k.ma===level);
   if(!ks.length){$('games').innerHTML='<div class="empty">Tài khoản của em chưa được mở khóa học nào. Em nhắn cô Giang Phùng nhé.</div>';return}
   let html='';
   for(const k of ks){
