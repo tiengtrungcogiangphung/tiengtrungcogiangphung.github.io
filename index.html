@@ -197,6 +197,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 .game .face .han{font-size:84px;line-height:1}
 .game .face .fw .han.h4{font-size:56px}.game .face .fw .han.h5{font-size:44px}.game .face .fw .han.h6{font-size:38px}.game .face .fw .han.h7{font-size:33px}.game .face .fw .han.h8{font-size:29px}
 .hoctiep .ht-han.nhieu{font-size:24px;line-height:1.15;padding:8px 6px;height:auto;min-height:60px;text-align:center;word-break:break-all}
+.hoctiep .ht-han.nhieu.py,.hoctiep .ht-han.py{font-size:16px;word-break:normal;line-height:1.2;text-align:center}
 .game .face .fw{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:1}.game .face .fw .han{font-size:68px}.game .face .am{font-size:15px;font-weight:600;opacity:.95;text-align:center;padding:0 22px}
 .game .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .game h3{font-size:20px;font-weight:800}
@@ -227,7 +228,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 .hoctiep .ht-t{font-size:21px;font-weight:800}
 .hoctiep .btn{flex:none}
 .hoctiep:hover{transform:translateY(-2px)}
-@media (max-width:560px){.hoctiep{flex-wrap:wrap;gap:12px}.hoctiep .ht-han{width:60px;height:60px;font-size:32px}.hoctiep .btn{width:100%;justify-content:center}}
+@media (max-width:560px){.hoctiep{flex-wrap:wrap;gap:12px}.hoctiep .ht-han{width:60px;height:60px;font-size:32px}.hoctiep .ht-han.py{font-size:15px}.hoctiep .btn{width:100%;justify-content:center}}
 .game.next{outline:3px solid var(--red);outline-offset:2px}
 .khoa-h{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:6px 16px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding:10px 0 10px;margin-top:6px}
 .khoa-h h3{font-size:22px;font-weight:800}.kprog{font-size:15px;color:var(--muted)}.kprog b{color:var(--red)}
@@ -394,7 +395,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 </footer>
 
 <script>/* bao loi tren may cu: chi dung cu phap ES5 */(function(){var da=0;function hien(t){if(da)return;da=1;var f=function(){var d=document.createElement('div');d.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fff4f4;color:#7f1d1d;border:2px solid #c8202f;border-radius:12px;padding:10px 12px;font:14px/1.45 -apple-system,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.2)');d.innerHTML='<b>Trang gặp lỗi trên máy này.</b> Em chụp màn hình gửi cô nhé.<br><small style="word-break:break-all">'+String(t).replace(/[<>&]/g,'')+' · '+navigator.userAgent.replace(/[<>&]/g,'')+'</small>';document.body.appendChild(d)};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}window.onerror=function(m,s,l){hien(m+' (dòng '+l+')')};window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;hien('Promise: '+(r&&r.message?r.message:r))})})();</script>
-<script src="cau-hinh.js?v=20261213i"></script>
+<script src="cau-hinh.js?v=20261213j"></script>
 <script src="chung.js?v=20261211b"></script>
 <script>
 (function(){
@@ -436,7 +437,7 @@ function render(){
 }
 function hocTiep(g){ // ô "Bài cần học tiếp" ở đầu danh sách
   const n=tk.soVongQua(g.id),V=tk.VONG.length;
-  return `<a class="hoctiep" id="hocTiep" href="${esc(g.file)}" style="--c:${esc(g.mau)}"><span class="ht-han han${[...(g.han||'')].length>2?' nhieu':''}">${esc(g.han)}</span>
+  return `<a class="hoctiep" id="hocTiep" href="${esc(g.file)}" style="--c:${esc(g.mau)}"><span class="ht-han han${[...(g.han||'')].length>2?' nhieu':''}${/[\u4e00-\u9fff]/.test(g.han||'')?'':' py'}">${esc(g.han)}</span>
     <div class="ht-m"><div class="ht-k">👉 Bài cần học tiếp</div><div class="ht-t">${g.bai?'Bài '+esc(g.bai)+' · ':''}${esc(g.ten)}</div>
     <div class="small">${n?`Em đã qua ${n}/${V} vòng, cố lên nhé!`:`${esc(g.tu)} từ · ${esc(g.vong)} vòng chơi`}</div></div>
     <span class="btn b-red">${n?'Học tiếp':'Bắt đầu học'} ➜</span></a>`;
@@ -455,7 +456,7 @@ function card(g,laTiep){
     :'<div class="prog">▶ Bắt đầu học</div>';
   const gap=open&&g.tu?`<div class="small">👀 Đã gặp ${done?g.tu:Math.min(daGap(g),g.tu)}/${g.tu} từ</div>`:'';
   const inner=`<div class="face" style="--c:${esc(g.mau)}">${lbl}<div class="fw"><span class="han${[...(g.han||'')].length>3?' h'+Math.min([...g.han].length,8):''}">${esc(g.han)}</span>${g.am?`<span class="am">${esc(g.am)} – ${esc(g.nghia)}</span>`:''}</div></div>
-   <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta"><span class="han">${esc(g.bo)}</span>${g.san?` · ${g.tu} từ · ${g.vong} vòng chơi`:''}</div>${prog}${gap}</div>`;
+   <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta">${g.bo?`<span class="han">${esc(g.bo)}</span>`:''}${g.san?`${g.bo?' · ':''}${g.tu} từ · ${g.vong} vòng chơi`:''}</div>${prog}${gap}</div>`;
   return open?`<a class="game${laTiep?' next':''}" href="${esc(g.file)}">${inner}</a>`:`<div class="game ${g.san?'locked':'soon'}" aria-disabled="true">${inner}</div>`;
 }
 

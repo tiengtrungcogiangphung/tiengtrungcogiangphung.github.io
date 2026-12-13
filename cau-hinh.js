@@ -27,6 +27,7 @@ window.TTGP = {
      Học viên chỉ thấy những khóa có mã trong ô của mình.               */
   KHOA: [
     { ma: 'HSK1-2', ten: 'Khóa HSK 1–2 · Nền tảng', moTa: 'Từ vựng HSK 1 và 2, học theo bộ thủ', soTu: 481 }   // soTu = số từ KHÔNG TRÙNG của cả khóa (hiện ở trang chủ)
+    , { ma: 'GIAOTIEP-A', ten: 'Tự tin giao tiếp tiếng Trung A', moTa: 'Theo giáo trình Tự tin giao tiếp tiếng Trung – Sơ cấp của cô Giang Phùng' }
     // Mở khóa mới sau này, ví dụ:
     // , { ma: 'HSK3', ten: 'Khóa HSK 3 · Trung cấp', moTa: 'Từ vựng HSK 3' }
   ],
@@ -69,6 +70,9 @@ window.TTGP = {
     { id: 'phuong-ly-trung-son-si-cung-tu-than', am: 'fāng · lǐ · chóng · shān · shì · gōng · zì · shēn', nghia: 'phương · làng · sâu · núi · kẻ sĩ · cung · mũi · thân', khoa: 'HSK1-2', bai: 32, file: 'games/phuong-ly-trung-son-si-cung-tu-than.html', han: '方里虫山士弓自身', ten: 'Bộ Phương, Lý, Trùng, Sơn, Sĩ, Cung, Tự và Thân', bo: '方 / 里 / 虫 / 山 / 士 / 弓 / 自 / 身', tu: 32, vong: 5, mau: '#9a3412', san: true },
     { id: 'hao-bat-thien-thuong-ha', am: 'hǎo · bù · tiān · shàng · xià', nghia: 'tốt · không · trời · trên · dưới', khoa: 'HSK1-2', bai: 33, file: 'games/hao-bat-thien-thuong-ha.html', han: '好不天上下', ten: 'Chữ Hảo, Bất, Thiên, Thượng và Hạ', bo: '好 / 不 / 天 / 上 / 下', tu: 50, vong: 5, mau: '#0369a1', san: true },
     { id: 'y-nien-diem-thu-mot', am: 'yī · nián · diàn · shū · méi', nghia: 'y · năm · tiệm · sách · không', khoa: 'HSK1-2', bai: 34, file: 'games/y-nien-diem-thu-mot.html', han: '医年店书没', ten: 'Chữ Y, Niên, Điếm, Thư và Một', bo: '医 / 年 / 店 / 书 / 没', tu: 25, vong: 5, mau: '#4d7c0f', san: true },
-    { id: 'nhat-na-trung-qua-hoc', am: 'yī · nà · zhōng · guò · xué', nghia: 'một · kia · giữa · qua · học', khoa: 'HSK1-2', bai: 35, file: 'games/nhat-na-trung-qua-hoc.html', han: '一那中过学', ten: 'Chữ Nhất, Na, Trung, Quá và Học', bo: '一 / 那 / 中 / 过 / 学', tu: 39, vong: 5, mau: '#a21caf', san: true }
+    { id: 'nhat-na-trung-qua-hoc', am: 'yī · nà · zhōng · guò · xué', nghia: 'một · kia · giữa · qua · học', khoa: 'HSK1-2', bai: 35, file: 'games/nhat-na-trung-qua-hoc.html', han: '一那中过学', ten: 'Chữ Nhất, Na, Trung, Quá và Học', bo: '一 / 那 / 中 / 过 / 学', tu: 39, vong: 5, mau: '#a21caf', san: true },
+    // ----- Khóa Tự tin giao tiếp tiếng Trung A (bài 1–9 chỉ học phiên âm) -----
+    { id: 'gt-a-01', am: '', nghia: 'Xưng hô và chào hỏi', khoa: 'GIAOTIEP-A', bai: 1, file: 'games/gt-a-01.html', han: 'nǐ hǎo', ten: 'Xưng hô và chào hỏi', bo: '', tu: 16, vong: 5, mau: '#c2410c', san: true },
+    { id: 'gt-a-02', am: '', nghia: 'Số đếm', khoa: 'GIAOTIEP-A', bai: 2, file: 'games/gt-a-02.html', han: 'yī èr sān', ten: 'Số đếm', bo: '', tu: 28, vong: 5, mau: '#0369a1', san: true }
   ]
 };
