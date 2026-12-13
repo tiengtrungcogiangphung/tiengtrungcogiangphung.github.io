@@ -391,7 +391,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
   </div>
 </footer>
 
-<script src="cau-hinh.js?v=20261213g"></script>
+<script src="cau-hinh.js?v=20261213h"></script>
 <script src="chung.js?v=20261211b"></script>
 <script>
 {
@@ -410,7 +410,8 @@ $('siteName').textContent=SITE.ten;$('yr').textContent=new Date().getFullYear();
 const ready=GAMES.filter(g=>g.san);
 const khoaCuaEm=()=>KHOA.filter(k=>tk.coKhoa(k.ma));
 const daGap=g=>{try{const p=tk.phien(),st=JSON.parse(localStorage.getItem('ttgp-tu-'+g.id+(p?'-'+String(p.ma).toLowerCase():'')))||{};return Object.values(st).filter(v=>v>0).length}catch(e){return 0}};
-function facts(){const ks=khoaCuaEm(),gs=ks.length?ready.filter(g=>ks.some(k=>k.ma===g.khoa)):ready;$('facts').innerHTML=`<div class="f"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><div><b>${gs.length}</b>bài học</div></div><div class="f"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg></span><div><b>${gs.reduce((a,g)=>a+(g.tu||0),0)}</b>từ vựng</div></div><div class="f"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg></span><div><b>5</b>vòng chơi mỗi bài</div></div>`}
+function soTuKhoa(gs){const K=(window.TTGP&&TTGP.KHOA)||[],ms=[...new Set(gs.map(g=>g.khoa))];return ms.reduce((a,m)=>{const k=K.find(x=>x.ma===m);return a+(k&&k.soTu?k.soTu:gs.filter(g=>g.khoa===m).reduce((b,g)=>b+(g.tu||0),0))},0)}
+function facts(){const ks=khoaCuaEm(),gs=ks.length?ready.filter(g=>ks.some(k=>k.ma===g.khoa)):ready;$('facts').innerHTML=`<div class="f"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><div><b>${gs.length}</b>bài học</div></div><div class="f"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg></span><div><b>${soTuKhoa(gs)}</b>từ vựng</div></div><div class="f"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg></span><div><b>5</b>vòng chơi mỗi bài</div></div>`}
 
 function chips(){const ks=khoaCuaEm();$('chips').hidden=ks.length<2;$('chips').innerHTML=['Tất cả',...ks.map(k=>k.ma)].map(l=>`<button class="chip" aria-pressed="${l===level}" data-l="${esc(l)}">${esc(l==='Tất cả'?l:(KHOA.find(k=>k.ma===l)||{}).ten||l)}</button>`).join('')}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;level=b.dataset.l;chips();render()});
