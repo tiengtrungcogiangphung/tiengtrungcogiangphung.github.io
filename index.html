@@ -37,7 +37,7 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;margin-right:auto}
 .seal{width:38px;height:38px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:inset 0 0 0 2px #ffffff55}
@@ -47,7 +47,7 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
 .who{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
 .who button{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:6px 14px;min-height:38px;font-size:14px}
 .who .in{background:var(--red);color:#fff;border-color:var(--red)}
-.mtd{position:fixed;inset:0;z-index:20;background:#22172ecc;display:grid;place-items:center;padding:16px}
+.mtd{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:#22172ecc;display:grid;place-items:center;padding:16px}
 .mtd-k{background:var(--card);border-radius:22px;padding:24px 20px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 .mtd-k h3{font-size:22px}.mtd-k .btn{width:100%;justify-content:center}
 .mtd-o{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;min-height:auto;padding:4px}
@@ -77,7 +77,7 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
 
 <style>
 .hero{position:relative;overflow:hidden;background:#fbf3e6;color:#2b1d1d;isolation:isolate}
-.hero-anh{position:absolute;inset:0;z-index:-1}
+.hero-anh{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1}
 .hero-anh img{display:block;width:100%;height:100%;object-fit:cover;object-position:78% 40%}
 .hero .wrap{position:relative;min-height:clamp(520px,44vw,660px);display:flex;align-items:center;padding-block:clamp(36px,4vw,56px) clamp(80px,8vw,110px)}
 .hero-txt{max-width:min(540px,46%)}
@@ -101,7 +101,7 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
 .facts .fi svg{width:24px;height:24px}
 .facts b{display:block;font-size:clamp(24px,2.6vw,30px);color:#2b1d1d;line-height:1.05;font-weight:800}
 @media(max-width:820px){
- .hero-anh{position:relative;inset:auto;z-index:0;aspect-ratio:16/10}
+ .hero-anh{position:relative;top:auto;right:auto;bottom:auto;left:auto;z-index:0;height:62.5vw}
  .hero-anh img{object-position:88% 50%}
  .hero .wrap{min-height:0;display:block;padding-block:22px 78px}
  .hero-txt{max-width:none}
@@ -191,7 +191,7 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12p
 .game{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .15s,box-shadow .15s}
 a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 .game .face{height:150px;display:grid;place-items:center;position:relative;background:var(--c);color:#fff}
-.game .face::after{content:"";position:absolute;inset:16px;border:1.5px dashed #ffffff66;border-radius:14px}
+.game .face::after{content:"";position:absolute;top:16px;right:16px;bottom:16px;left:16px;border:1.5px dashed #ffffff66;border-radius:14px}
 .game .face .han{font-size:84px;line-height:1}
 .game .face .fw .han.h4{font-size:56px}.game .face .fw .han.h5{font-size:44px}.game .face .fw .han.h6{font-size:38px}.game .face .fw .han.h7{font-size:33px}.game .face .fw .han.h8{font-size:29px}
 .hoctiep .ht-han.nhieu{font-size:24px;line-height:1.15;padding:8px 6px;height:auto;min-height:60px;text-align:center;word-break:break-all}
@@ -356,7 +356,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 @keyframes nay{0%{transform:translateY(120%) scale(.6);opacity:0}100%{transform:none;opacity:1}}
 .hh.moi{animation:sang 1.2s ease 2}
 @keyframes sang{50%{transform:scale(1.08);box-shadow:0 0 0 4px var(--sun),0 0 34px #f6c343aa}}
-.phao{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.phao{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:10;overflow:hidden}
 .phao i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:roi var(--t) linear forwards}
 @keyframes roi{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
 </style>
@@ -391,7 +391,8 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
   </div>
 </footer>
 
-<script src="cau-hinh.js?v=20261213h"></script>
+<script>/* bao loi tren may cu: chi dung cu phap ES5 */(function(){var da=0;function hien(t){if(da)return;da=1;var f=function(){var d=document.createElement('div');d.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fff4f4;color:#7f1d1d;border:2px solid #c8202f;border-radius:12px;padding:10px 12px;font:14px/1.45 -apple-system,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.2)');d.innerHTML='<b>Trang gặp lỗi trên máy này.</b> Em chụp màn hình gửi cô nhé.<br><small style="word-break:break-all">'+String(t).replace(/[<>&]/g,'')+' · '+navigator.userAgent.replace(/[<>&]/g,'')+'</small>';document.body.appendChild(d)};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}window.onerror=function(m,s,l){hien(m+' (dòng '+l+')')};window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;hien('Promise: '+(r&&r.message?r.message:r))})})();</script>
+<script src="cau-hinh.js?v=20261213i"></script>
 <script src="chung.js?v=20261211b"></script>
 <script>
 {
@@ -402,7 +403,7 @@ const tk=window.TK||{canDangNhap:()=>false,phien:()=>null,khoaTienDo:()=>'ttgp-t
 const KHOA=SITE.KHOA||[];
 
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=()=>{try{return JSON.parse(localStorage.getItem(tk.khoaTienDo()))||{}}catch(e){return {}}};
 let P=load(),level='Tất cả';
 
@@ -448,7 +449,7 @@ function card(g,laTiep){
   const lbl=!g.san?'<span class="soonlbl">Sắp ra mắt</span>':!open?'<span class="soonlbl">🔒 Đang khóa</span>':done?'<span class="soonlbl donel">✅ Hoàn thành</span>':'';
   const prog=!g.san?'':!open?`<div class="prog lockp">🔒 Hoàn thành Bài ${esc(truoc&&truoc.bai)} để mở bài này</div>`
     :done?'<div class="prog">✅ Đã qua đủ các vòng · chơi lại để ôn</div>'
-    :n?`<div class="prog">Đã qua ${n}/${V} vòng <span class="small">(mỗi vòng cần ≥${esc(SITE.diemQua||70)}%, riêng vòng Tự tin cất tiếng ≥${esc((SITE.diemQuaVong||{})[5]??(SITE.diemQua||70))}%)</span><div class="bar"><i style="width:${Math.round(n/V*100)}%"></i></div></div>`
+    :n?`<div class="prog">Đã qua ${n}/${V} vòng <span class="small">(mỗi vòng cần ≥${esc(SITE.diemQua||70)}%, riêng vòng Tự tin cất tiếng ≥${esc(((SITE.diemQuaVong||{})[5]!=null?(SITE.diemQuaVong||{})[5]:(SITE.diemQua||70)))}%)</span><div class="bar"><i style="width:${Math.round(n/V*100)}%"></i></div></div>`
     :'<div class="prog">▶ Bắt đầu học</div>';
   const gap=open&&g.tu?`<div class="small">👀 Đã gặp ${done?g.tu:Math.min(daGap(g),g.tu)}/${g.tu} từ</div>`:'';
   const inner=`<div class="face" style="--c:${esc(g.mau)}">${lbl}<div class="fw"><span class="han${[...(g.han||'')].length>3?' h'+Math.min([...g.han].length,8):''}">${esc(g.han)}</span>${g.am?`<span class="am">${esc(g.am)} – ${esc(g.nghia)}</span>`:''}</div></div>
