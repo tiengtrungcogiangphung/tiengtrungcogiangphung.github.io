@@ -160,9 +160,11 @@
       var g = function (x) { return String(x).toUpperCase().replace(/[^A-Z0-9]/g, ''); };   // HSK1-2 = HSK12
       return (p.khoa || []).map(g).indexOf(g(ma)) >= 0;
     },
-    baiTruoc: function (g) {         // bài phải hoàn thành trước bài g (null nếu không có)
+    baiTruoc: function (g) {         // bài phải hoàn thành trước bài g: bài đầu tiên phía trước còn chưa xong (để học lại bài có thêm từ); hết thì là bài liền trước
       if (!g || !g.bai || g.bai <= 1) return null;
-      return (C.GAMES || []).filter(function (x) { return x.khoa === g.khoa && x.bai === g.bai - 1; })[0] || null;
+      var self = this, ds = (C.GAMES || []).filter(function (x) { return x.khoa === g.khoa && x.san && x.bai < g.bai; }).sort(function (a, b) { return a.bai - b.bai; });
+      for (var i = 0; i < ds.length; i++) if (!self.hoanThanh(ds[i].id)) return ds[i];
+      return ds.length ? ds[ds.length - 1] : null;
     },
     moKhoa: function (g) { var t = this.baiTruoc(g); return !t || this.hoanThanh(t.id); },
     khoaTienDo: function () { var p = get(PHIEN); return 'ttgp-tien-do' + (p ? '-' + String(p.ma).toLowerCase() : ''); },
