@@ -817,10 +817,18 @@ function khop(h,t,ams){if(h.includes(t))return true;const n=t.length;for(let s=0
 function khopTu(alts){const w=W[order[q]],chu=clean(w.chu),ams=tachAm(w.phienAm,chu.length);
   const khac=String(w.chapNhan||'').split(/[,，;；、\s]+/).map(clean).filter(Boolean);
   const pyT=(ams||[]).join('');
-  return alts.some(a=>{const h=clean(soSangChu(a));if(h&&(khop(h,chu,ams)||khac.some(t=>khop(h,t,null))))return true;
+  lanGan=false;if(alts.some(a=>{const h=clean(soSangChu(a));if(h&&(khop(h,chu,ams)||khac.some(t=>khop(h,t,null))))return true;
     /* máy viết ra phiên âm (vd "hao") thay vì chữ Hán */
     const lat=String(a||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
-    return !!pyT&&!!lat&&(lat===pyT||lat===pyT+pyT)})}
+    return !!pyT&&!!lat&&(lat===pyT||lat===pyT+pyT)}))return true;
+  return lanGan=ganDung(alts,chu,ams)}
+/* từ 1 âm tiết: máy hay nghe nhầm sang âm gần giống (zh/z, ch/c, sh/s, n/l, r/l, -n/-ng): vẫn tính đúng và nhắc em */
+let lanGan=false;
+const GAN_TB='<p class="small">Máy nghe ra âm hơi khác. Em chú ý phụ âm đầu (zh/z, ch/c, sh/s, n/l) và âm cuối (-n/-ng) nhé.</p>';
+const gon=s=>String(s||'').replace(/^zh/,'z').replace(/^ch/,'c').replace(/^sh/,'s').replace(/^[nr]/,'l').replace(/ng$/,'n').replace(/v/g,'u');
+function ganDung(alts,chu,ams){if(chu.length!==1||!ams||!ams[0])return false;const t=gon(ams[0]);
+  return alts.some(a=>{const h=clean(soSangChu(a));for(const c of h){const s=CHU_AM[c];if(s)for(const x of s)if(gon(x)===t)return true}
+    const lat=String(a||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');return !!lat&&(gon(lat)===t||gon(lat)===t+t)})}
 /* máy viết số (vd "8") thay vì chữ (八) */
 const SO_CHU='零一二三四五六七八九';
 function soSangChu(s){return String(s||'').replace(/10/g,'十').replace(/[0-9]/g,d=>SO_CHU[+d])}
@@ -850,11 +858,12 @@ function listen(){
   /* nghe liên tục tới khoảng 7 giây: từ một chữ rất ngắn, máy hay đoán sai lần đầu, em đọc lại là được */
   r.lang='zh-CN';r.interimResults=true;r.continuous=true;r.maxAlternatives=10;micSan=false;
   r.onaudiostart=()=>{if(rec!==r)return;micSan=true;speakActions();henGio(7000)};
+  r.onstart=()=>{setTimeout(()=>{if(rec===r&&listening&&!micSan){micSan=true;speakActions();henGio(7000)}},900)};   // có máy không báo audiostart
   r.onresult=e=>{if(rec!==r)return;const alts=[];let fin=false;const L=e.results;
     for(let k=0;k<L.length;k++){const R=L[k];if(R.isFinal)fin=true;for(let j=0;j<R.length;j++)alts.push(R[j].transcript)}
     alts.push(Array.prototype.map.call(L,R=>R[0].transcript).join(''));
     alts.forEach(a=>{if(all.indexOf(a)<0)all.push(a)});
-    if(khopTu(alts)){got=true;clearTimeout(hen);stopListening();judge(alts,true);return}   // đúng là chấm ngay
+    if(khopTu(alts)){const gan=lanGan;got=true;clearTimeout(hen);stopListening();judge(alts,true);if(gan){const f=$('feedback');f.innerHTML=f.innerHTML.replace('✅ Tuyệt vời! Máy đã nghe đúng.','👍 Gần đúng, vẫn được tính điểm.').replace('✅ Tuyệt vời!','👍 Gần đúng, vẫn được tính điểm.')+GAN_TB}return}   // đúng là chấm ngay
     const h=clean(alts[alts.length-1]);if(h)$('feedback').innerHTML='👂 Máy đang nghe: <b class="han" style="font-size:22px">'+esc(h)+'</b> <span class="small">· chưa khớp thì đọc lại lần nữa</span>';
     if(fin)henGio(2500)};
   r.onerror=e=>{if(rec!==r)return;clearTimeout(hen);listening=false;rec=null;
