@@ -180,6 +180,7 @@ code{background:#efe7fb;padding:1px 5px;border-radius:5px;font-size:15px}
 </section>
 </main>
 
+<script>/* bao loi tren may cu: chi dung cu phap ES5 */(function(){var da=0;function hien(t){if(da)return;da=1;var f=function(){var d=document.createElement('div');d.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fff4f4;color:#7f1d1d;border:2px solid #c8202f;border-radius:12px;padding:10px 12px;font:14px/1.45 -apple-system,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.2)');d.innerHTML='<b>Trang gặp lỗi trên máy này.</b> Em chụp màn hình gửi cô nhé.<br><small style="word-break:break-all">'+String(t).replace(/[<>&]/g,'')+' · '+navigator.userAgent.replace(/[<>&]/g,'')+'</small>';document.body.appendChild(d)};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}window.onerror=function(m,s,l){hien(m+' (dòng '+l+')')};window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;hien('Promise: '+(r&&r.message?r.message:r))})})();</script>
 <script src="../cau-hinh.js?v=20261211b"></script>
 <script src="../chung.js?v=20261211b"></script>
 <script src="../dong-am.js?v=2"></script>
@@ -708,7 +709,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const ORIGINAL=JSON.parse($('vocab').textContent);
 let DATA=clone(ORIGINAL),W=DATA.words;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MODES=['Tinh mắt đoán chữ','Lật thẻ tìm đôi','Thính tai chọn âm','Nhìn chữ đoán nghĩa','Cây trí nhớ','Tự tin cất tiếng'];
 
 /* ---------- âm thanh & phát âm ---------- */
@@ -915,7 +916,7 @@ function listen(){
     if(khopTu(alts)){got=true;stopListening();judge(alts,true);return}   // đúng là chấm ngay, không chờ máy nghe xong
     if(fin){got=true;listening=false;rec=null;try{r.abort()}catch(x){}judge(alts,false)}
     else{const h=clean(alts[0]);if(h)$('feedback').innerHTML='👂 Máy đang nghe: <b class="han" style="font-size:22px">'+esc(h)+'</b>'}};
-  r.onerror=e=>{if(rec!==r)return;listening=false;const M={'not-allowed':'🎤 Trình duyệt chưa được phép dùng micro. Bấm biểu tượng micro / ổ khóa trên thanh địa chỉ, chọn “Cho phép”, rồi thử lại.','service-not-allowed':'🎤 Trình duyệt chặn chức năng nhận giọng nói. Hãy mở file bằng Google Chrome hoặc Microsoft Edge.','no-speech':'🤫 Chưa nghe thấy gì. Bấm micro rồi nói ngay, to và rõ hơn nhé.','audio-capture':'🎤 Không tìm thấy micro trên máy này.','network':'📶 Cần có mạng Internet để chấm phát âm.','aborted':''};$('feedback').innerHTML=M[e.error]??('Có lỗi khi nhận giọng nói ('+esc(e.error)+'). Thử lại nhé.');speakActions()};
+  r.onerror=e=>{if(rec!==r)return;listening=false;const M={'not-allowed':'🎤 Trình duyệt chưa được phép dùng micro. Bấm biểu tượng micro / ổ khóa trên thanh địa chỉ, chọn “Cho phép”, rồi thử lại.','service-not-allowed':'🎤 Trình duyệt chặn chức năng nhận giọng nói. Hãy mở file bằng Google Chrome hoặc Microsoft Edge.','no-speech':'🤫 Chưa nghe thấy gì. Bấm micro rồi nói ngay, to và rõ hơn nhé.','audio-capture':'🎤 Không tìm thấy micro trên máy này.','network':'📶 Cần có mạng Internet để chấm phát âm.','aborted':''};$('feedback').innerHTML=(M[e.error]!=null?M[e.error]:('Có lỗi khi nhận giọng nói ('+esc(e.error)+'). Thử lại nhé.'));speakActions()};
   r.onend=()=>{if(rec!==r||!listening)return;listening=false;if(!got&&!locked)$('feedback').innerHTML='🤫 Chưa nghe rõ, thử lại nhé.';speakActions()};
   listening=true;$('feedback').innerHTML='';speakActions();
   try{r.start()}catch(e){listening=false;speakActions()}
@@ -923,7 +924,7 @@ function listen(){
 function judge(alts,okSan){
   listening=false;const i=order[q],w=W[i];
   const heard=alts.map(clean).filter(Boolean);
-  const ok=okSan??khopTu(alts);
+  const ok=(okSan!=null?okSan:khopTu(alts));
   const shown=`<b class="han" style="font-size:26px">${esc(heard[0]||alts[0]||'…')}</b>`;
   if(ok){locked=true;points+=10;sound(true);stats(`Câu ${q+1}/${order.length}`);$('feedback').innerHTML='✅ Tuyệt vời! Máy nghe được: '+shown+card(i);$('actions').innerHTML=nextSpeakBtn();return}
   tries++;sound(false);
@@ -1014,8 +1015,8 @@ function move(r,d){const t=r+d;if(t<0||t>=draft.words.length)return;const a=draf
 function delRow(r){lastDel={r,w:draft.words.splice(r,1)[0]};dirty=true;renderTable();msg(`Đã xóa “${esc(lastDel.w.chu||'(dòng trống)')}”. <button class="mini" onclick="undoDel()">↶ Hoàn tác</button>`,true)}
 function undoDel(){if(!lastDel)return;draft.words.splice(lastDel.r,0,lastDel.w);lastDel=null;renderTable();msg('Đã khôi phục.',true)}
 function validate(){
-  draft.words=draft.words.map(w=>{const o=blank();for(const k in o)o[k]=typeof o[k]==='boolean'?!!w[k]:String(w[k]??'').trim();return o}).filter(w=>Object.entries(w).some(([k,v])=>k!=='ngoaiBo'&&v));
-  SKEYS.forEach(k=>draft.settings[k]=String(draft.settings[k]??'').trim());
+  draft.words=draft.words.map(w=>{const o=blank();for(const k in o)o[k]=typeof o[k]==='boolean'?!!w[k]:String(w[k]==null?'':w[k]).trim();return o}).filter(w=>Object.entries(w).some(([k,v])=>k!=='ngoaiBo'&&v));
+  SKEYS.forEach(k=>draft.settings[k]=String(draft.settings[k]==null?'':draft.settings[k]).trim());
   const bad=new Set(),errs=[],count={};
   draft.words.forEach((w,r)=>{const miss=[];if(!w.chu)miss.push('chữ Hán');if(!w.phienAm)miss.push('phiên âm');if(!w.nghia)miss.push('nghĩa');if(miss.length){bad.add(r);errs.push(`Dòng ${r+1}: thiếu ${miss.join(', ')}`)}if(w.chu)(count[w.chu]=count[w.chu]||[]).push(r)});
   for(const c in count)if(count[c].length>1){count[c].forEach(r=>bad.add(r));errs.push(`Chữ “${esc(c)}” bị trùng ở dòng ${count[c].map(r=>r+1).join(', ')}`)}
