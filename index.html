@@ -397,7 +397,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 <script src="cau-hinh.js?v=20261213i"></script>
 <script src="chung.js?v=20261211b"></script>
 <script>
-{
+(function(){
 /* Nội dung website (tên, liên hệ, danh sách bài) nằm trong file cau-hinh.js */
 const SITE=window.TTGP||{ten:'Tiếng Trung Cô Giang Phùng',GAMES:[]};
 const GAMES=SITE.GAMES||[];
@@ -677,7 +677,7 @@ function dongBo(){const now=Date.now();if(now-lanDB<15000||!tk.dongBo)return;lan
 contacts();refresh();cuonHocTiep();dongBo();tuDongNho();if(!daTuNho)goiYMatKhau();
 window.addEventListener('pageshow',()=>{refresh();dongBo()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dongBo()});
-}
+})();
 </script>
 </body>
 </html>
