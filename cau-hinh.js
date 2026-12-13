@@ -26,7 +26,7 @@ window.TTGP = {
      (không phân biệt dấu gạch: HSK1-2 và HSK12 được coi là một).
      Học viên chỉ thấy những khóa có mã trong ô của mình.               */
   KHOA: [
-    { ma: 'HSK1-2', ten: 'Khóa HSK 1–2 · Nền tảng', moTa: 'Từ vựng HSK 1 và 2, học theo bộ thủ', soTu: 481 }   // soTu = số từ KHÔNG TRÙNG của cả khóa (hiện ở trang chủ)
+    { ma: 'HSK1-2', ten: 'Khóa HSK 1–2 · Nền tảng', moTa: 'Từ vựng HSK 1 và 2, học theo bộ thủ', soTu: 483 }   // soTu = số từ KHÔNG TRÙNG của cả khóa (hiện ở trang chủ)
     , { ma: 'GIAOTIEP-A', ten: 'Tự tin giao tiếp tiếng Trung A', moTa: 'Theo giáo trình Tự tin giao tiếp tiếng Trung – Sơ cấp của cô Giang Phùng' }
     // Mở khóa mới sau này, ví dụ:
     // , { ma: 'HSK3', ten: 'Khóa HSK 3 · Trung cấp', moTa: 'Từ vựng HSK 3' }
@@ -66,7 +66,7 @@ window.TTGP = {
     { id: 'can-boi-kien', am: 'jīn · bèi · jiàn', nghia: 'rìu, khăn · vỏ sò · thấy', khoa: 'HSK1-2', bai: 28, file: 'games/can-boi-kien.html', han: '斤巾贝见', ten: 'Bộ Cân, Bộ Bối và Bộ Kiến', bo: '斤 / 巾 / 贝 / 见', tu: 28, vong: 5, mau: '#334155', san: true },
     { id: 'mon-quynh-dao-luc-nghiem', am: 'mén · jiōng · dāo', nghia: 'cửa · khung · dao', khoa: 'HSK1-2', bai: 29, file: 'games/mon-quynh-dao-luc-nghiem.html', han: '门冂刀', ten: 'Bộ Môn, Quynh và Đao', bo: '门 / 冂 / 刂', tu: 26, vong: 5, mau: '#1d4ed8', san: true },
     { id: 'sinh-truc-lap-van', am: 'shēng · zhú', nghia: 'sinh ra · tre', khoa: 'HSK1-2', bai: 30, file: 'games/sinh-truc-lap-van.html', han: '生竹', ten: 'Bộ Sinh và Trúc', bo: '生 / ⺮', tu: 24, vong: 5, mau: '#15803d', san: true },
-    { id: 'phi-khi-huu-nhi', am: 'fēi · qì · yòu', nghia: 'bay · hơi · bàn tay', khoa: 'HSK1-2', bai: 31, file: 'games/phi-khi-huu-nhi.html', han: '飞气又', ten: 'Bộ Phi, Khí và Hựu', bo: '飞 / 非 / 气 / 又', tu: 18, vong: 5, mau: '#6d28d9', san: true },
+    { id: 'phi-khi-huu-nhi-v2', am: 'fēi · qì · yòu · sè', nghia: 'bay · hơi · bàn tay · màu', khoa: 'HSK1-2', bai: 31, file: 'games/phi-khi-huu-nhi.html', han: '飞气又色', ten: 'Bộ Phi, Khí, Hựu và Sắc', bo: '飞 / 非 / 气 / 又 / 色', tu: 24, vong: 5, mau: '#6d28d9', san: true },
     { id: 'phuong-ly-trung-son-si-cung-tu-than', am: 'fāng · lǐ · chóng · shān', nghia: 'phương · làng · sâu · núi', khoa: 'HSK1-2', bai: 32, file: 'games/phuong-ly-trung-son-si-cung-tu-than.html', han: '方里虫山', ten: 'Bộ Phương, Lý, Trùng và Sơn', bo: '方 / 里 / 虫 / 山', tu: 21, vong: 5, mau: '#9a3412', san: true },
     { id: 'hao-bat-thien-thuong-ha', am: 'shàng · xià', nghia: 'trên · dưới', khoa: 'HSK1-2', bai: 33, file: 'games/hao-bat-thien-thuong-ha.html', han: '上下', ten: 'Chữ Thượng và Hạ', bo: '上 / 下', tu: 22, vong: 5, mau: '#0369a1', san: true },
     { id: 'y-nien-diem-thu-mot', am: 'yī · nián · diàn · shū · méi', nghia: 'y · năm · tiệm · sách · không', khoa: 'HSK1-2', bai: 34, file: 'games/y-nien-diem-thu-mot.html', han: '医年店书没', ten: 'Chữ Y, Niên, Điếm, Thư và Một', bo: '医 / 年 / 店 / 书 / 没', tu: 25, vong: 5, mau: '#4d7c0f', san: true },
