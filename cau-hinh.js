@@ -61,6 +61,7 @@ window.TTGP = {
     { id: 'quai-suoc', am: 'chuò', nghia: 'bước đi', khoa: 'HSK1-2', bai: 24, file: 'games/quai-suoc.html', han: '辶', ten: 'Bộ Quai sước', bo: '辶', tu: 30, vong: 5, mau: '#0e7490', san: true },
     { id: 'kim-tieu-y', am: 'jīn · xiǎo · yī', nghia: 'kim loại · nhỏ · áo', khoa: 'HSK1-2', bai: 25, file: 'games/kim-tieu-y.html', han: '金小衣', ten: 'Bộ Kim, Bộ Tiểu và Bộ Y', bo: '钅 / 小 / 衤', tu: 17, vong: 5, mau: '#a16207', san: true },
     { id: 'ho-dien-mich-nach', am: 'hù · tián · mì · nè', nghia: 'cửa · ruộng · tơ · bệnh', khoa: 'HSK1-2', bai: 26, file: 'games/ho-dien-mich-nach.html', han: '户田糸疒', ten: 'Bộ Hộ, Bộ Điền, Bộ Mịch và Bộ Nạch', bo: '户 / 田 / 纟 / 疒', tu: 27, vong: 5, mau: '#b91c1c', san: true },
-    { id: 'thuc-vu-nguu', am: 'shí · yǔ · niú', nghia: 'ăn · mưa · trâu bò', khoa: 'HSK1-2', bai: 27, file: 'games/thuc-vu-nguu.html', han: '食雨牛', ten: 'Bộ Thực, Bộ Vũ và Bộ Ngưu', bo: '饣 / 雨 / 牛', tu: 19, vong: 5, mau: '#c2410c', san: true }
+    { id: 'thuc-vu-nguu', am: 'shí · yǔ · niú', nghia: 'ăn · mưa · trâu bò', khoa: 'HSK1-2', bai: 27, file: 'games/thuc-vu-nguu.html', han: '食雨牛', ten: 'Bộ Thực, Bộ Vũ và Bộ Ngưu', bo: '饣 / 雨 / 牛', tu: 19, vong: 5, mau: '#c2410c', san: true },
+    { id: 'can-boi-kien', am: 'jīn · bèi · jiàn', nghia: 'rìu, khăn · vỏ sò · thấy', khoa: 'HSK1-2', bai: 28, file: 'games/can-boi-kien.html', han: '斤巾贝见', ten: 'Bộ Cân, Bộ Bối và Bộ Kiến', bo: '斤 / 巾 / 贝 / 见', tu: 28, vong: 5, mau: '#334155', san: true }
   ]
 };
