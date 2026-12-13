@@ -26,7 +26,7 @@ window.TTGP = {
      (không phân biệt dấu gạch: HSK1-2 và HSK12 được coi là một).
      Học viên chỉ thấy những khóa có mã trong ô của mình.               */
   KHOA: [
-    { ma: 'HSK1-2', ten: 'Khóa HSK 1–2 · Nền tảng', moTa: 'Từ vựng HSK 1 và 2, học theo bộ thủ' }
+    { ma: 'HSK1-2', ten: 'Khóa HSK 1–2 · Nền tảng', moTa: 'Từ vựng HSK 1 và 2, học theo bộ thủ', soTu: 481 }   // soTu = số từ KHÔNG TRÙNG của cả khóa (hiện ở trang chủ)
     // Mở khóa mới sau này, ví dụ:
     // , { ma: 'HSK3', ten: 'Khóa HSK 3 · Trung cấp', moTa: 'Từ vựng HSK 3' }
   ],
