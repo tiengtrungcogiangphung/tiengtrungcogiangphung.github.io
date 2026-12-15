@@ -73,8 +73,7 @@ window.TTGP = {
     { id: 'tu-bo-sung-2', am: 'lái · mǎi · yào', nghia: 'đến · mua · muốn', khoa: 'HSK1-2', bai: 35, file: 'games/tu-bo-sung-2.html', han: '来买要', ten: 'Động từ và từ nối', bo: '', tu: 24, vong: 5, mau: '#b45309', san: true },
     { id: 'tu-bo-sung-3', am: 'dōngxi · gāo', nghia: 'đồ vật · cao', khoa: 'HSK1-2', bai: 36, file: 'games/tu-bo-sung-3.html', han: '东西高', ten: 'Danh từ và tính từ', bo: '', tu: 23, vong: 5, mau: '#7c3aed', san: true },
     // ----- Khóa Tự tin giao tiếp tiếng Trung A (bài 1–9 chỉ học phiên âm) -----
-    { id: 'gt-a-pa-01', am: 'b p m f', nghia: 'a o e i u ü ai ei ao ou', khoa: 'GIAOTIEP-A', bai: 1, nhan: '1A', phatAm: true, file: 'games/gt-a-pa-01.html', han: 'bā bá bǎ bà', ten: 'Phát âm: b p m f · 10 vận mẫu · 4 thanh điệu', bo: '', tu: 14, vong: 5, mau: '#b45309', san: true },
-    { id: 'gt-a-01', am: '', nghia: 'Xưng hô và chào hỏi', khoa: 'GIAOTIEP-A', bai: 2, nhan: '1B', file: 'games/gt-a-01.html', han: 'nǐ hǎo', ten: 'Xưng hô và chào hỏi', bo: '', tu: 16, vong: 5, mau: '#c2410c', san: true },
-    { id: 'gt-a-02', am: '', nghia: 'Số đếm', khoa: 'GIAOTIEP-A', bai: 3, nhan: '2', file: 'games/gt-a-02.html', han: 'yī èr sān', ten: 'Số đếm', bo: '', tu: 28, vong: 5, mau: '#0369a1', san: true }
+    { id: 'gt-a-01', am: '', nghia: 'Xưng hô và chào hỏi', khoa: 'GIAOTIEP-A', bai: 1, file: 'games/gt-a-01.html', han: 'nǐ hǎo', ten: 'Xưng hô và chào hỏi', bo: '', tu: 16, vong: 5, mau: '#c2410c', san: true },
+    { id: 'gt-a-02', am: '', nghia: 'Số đếm', khoa: 'GIAOTIEP-A', bai: 2, file: 'games/gt-a-02.html', han: 'yī èr sān', ten: 'Số đếm', bo: '', tu: 28, vong: 5, mau: '#0369a1', san: true }
   ]
 };
