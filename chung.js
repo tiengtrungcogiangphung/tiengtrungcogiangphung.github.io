@@ -215,33 +215,38 @@
     }
   };
 
-  /* Chia từ của bài cho 5 vòng: mỗi từ chỉ hỏi ở MỘT vòng, vòng sau không hỏi lại từ của vòng trước.
+  /* Mỗi vòng hỏi SO_CAU câu (mặc định 15). Ưu tiên từ chưa hỏi ở các vòng khác, hết từ mới mới lặp lại.
+     Nhóm từ của mỗi vòng được giữ cố định: chơi lại vòng nào thì gặp đúng nhóm từ của vòng đó.
      Áp dụng cho mọi game có chế độ "mỗi lượt N từ" (thay hàm pickWords của game). */
   document.addEventListener('DOMContentLoaded', function () {
     try {
       if (typeof window.pickWords !== 'function' || typeof W === 'undefined' || typeof DATA === 'undefined') return;
-      var goc = window.pickWords;
+      var goc = window.pickWords, SO_CAU = +C.soCauMoiVong || 15;
       window.pickWords = function (n) {
         try {
           var m = (typeof mode !== 'undefined') ? mode : -1, k = VONG.indexOf(m);
-          if (k < 0 || W.length < VONG.length) return goc(n);
+          if (k < 0) return goc(n);
           var p = get(PHIEN), ma = (DATA.settings && DATA.settings.maGame) || 'game';
-          var K = 'ttgp-chia-' + ma + (p ? '-' + String(p.ma).toLowerCase() : '');
+          var K = 'ttgp-vong-' + ma + (p ? '-' + String(p.ma).toLowerCase() : '');
           var dau = W.map(function (w) { return w.chu; }).join('|'), c = get(K);
-          if (!c || c.h !== dau || !c.o || c.o.length !== W.length) {       // bài đổi từ thì chia lại
+          if (!c || c.h !== dau || !c.g) c = { h: dau, g: {} };             // bài đổi từ thì chia lại
+          var ds = c.g[m];
+          if (!ds || !ds.length || ds.some(function (i) { return i >= W.length; })) {
+            var dem = W.map(function () { return 0; });
+            Object.keys(c.g).forEach(function (v) { if (+v !== m) (c.g[v] || []).forEach(function (i) { if (i < dem.length) dem[i]++; }); });
             var o = W.map(function (_, i) { return i; });
             for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; }
-            c = { h: dau, o: o }; set(K, c);
+            o.sort(function (x, y) { return dem[x] - dem[y]; });               // từ chưa hỏi ở vòng khác lên trước
+            ds = o.slice(0, Math.min(SO_CAU, W.length));
+            c.g[m] = ds; set(K, c);
           }
-          var g = VONG.length, sz = Math.floor(W.length / g), du = W.length % g;
-          var a = k * sz + Math.min(k, du), b = a + sz + (k < du ? 1 : 0), ds = c.o.slice(a, b);
           try { var SK = seenKey(), st = JSON.parse(localStorage.getItem(SK)) || {}; ds.forEach(function (i) { st[W[i].chu] = (st[W[i].chu] || 0) + 1; }); localStorage.setItem(SK, JSON.stringify(st)); } catch (e) {}
-          return ds;
+          return ds.slice();
         } catch (e) { return goc(n); }
       };
       if (typeof window.renderScope === 'function') {
         var gocR = window.renderScope;
-        window.renderScope = function () { gocR.apply(this, arguments); var b = document.getElementById('scRand'); if (b && W.length >= VONG.length) b.textContent = '🎯 Mỗi vòng một nhóm từ riêng'; };
+        window.renderScope = function () { gocR.apply(this, arguments); var b = document.getElementById('scRand'); if (b) b.textContent = '🎯 Mỗi vòng ' + Math.min(SO_CAU, W.length) + ' câu'; };
         try { window.renderScope(); } catch (e) {}
       }
     } catch (e) {}
