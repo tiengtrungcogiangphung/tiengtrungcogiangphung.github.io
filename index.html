@@ -399,8 +399,8 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 </footer>
 
 <script>/* bao loi tren may cu: chi dung cu phap ES5 */(function(){var da=0;function hien(t){if(da)return;da=1;var f=function(){var d=document.createElement('div');d.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fff4f4;color:#7f1d1d;border:2px solid #c8202f;border-radius:12px;padding:10px 12px;font:14px/1.45 -apple-system,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.2)');d.innerHTML='<b>Trang gặp lỗi trên máy này.</b> Em chụp màn hình gửi cô nhé.<br><small style="word-break:break-all">'+String(t).replace(/[<>&]/g,'')+' · '+navigator.userAgent.replace(/[<>&]/g,'')+'</small>';document.body.appendChild(d)};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}window.onerror=function(m,s,l){hien(m+' (dòng '+l+')')};window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;hien('Promise: '+(r&&r.message?r.message:r))})})();</script>
-<script src="cau-hinh.js?v=20261213p"></script>
-<script src="chung.js?v=20261213o"></script>
+<script src="cau-hinh.js?v=20261215a"></script>
+<script src="chung.js?v=20261215a"></script>
 <script>
 (function(){
 /* Nội dung website (tên, liên hệ, danh sách bài) nằm trong file cau-hinh.js */
@@ -448,8 +448,8 @@ function render(){
 function hocTiep(g){ // ô "Bài cần học tiếp" ở đầu danh sách
   const n=tk.soVongQua(g.id),V=tk.VONG.length;
   return `<a class="hoctiep" id="hocTiep" href="${esc(g.file)}" style="--c:${esc(g.mau)}"><span class="ht-han han${[...(g.han||'')].length>2?' nhieu':''}${/[\u4e00-\u9fff]/.test(g.han||'')?'':' py'}">${esc(g.han)}</span>
-    <div class="ht-m"><div class="ht-k">👉 Bài cần học tiếp</div><div class="ht-t">${g.bai?'Bài '+esc(g.bai)+' · ':''}${esc(g.ten)}</div>
-    <div class="small">${n?`Em đã qua ${n}/${V} vòng, cố lên nhé!`:`${esc(g.tu)} từ · ${esc(g.vong)} vòng chơi`}</div></div>
+    <div class="ht-m"><div class="ht-k">👉 Bài cần học tiếp</div><div class="ht-t">${g.bai?'Bài '+esc(g.nhan||g.bai)+' · ':''}${esc(g.ten)}</div>
+    <div class="small">${n?`Em đã qua ${n}/${V} vòng, cố lên nhé!`:`${esc(g.tu)} ${g.phatAm?'âm':'từ'} · ${esc(g.vong)} vòng chơi`}</div></div>
     <span class="btn b-red">${n?'Học tiếp':'Bắt đầu học'} ➜</span></a>`;
 }
 let daCuon=false;
@@ -460,13 +460,13 @@ function cuonHocTiep(){ // mở trang là đưa em tới bài cần học tiếp
 function card(g,laTiep){
   const open=g.san&&tk.moKhoa(g),truoc=tk.baiTruoc(g),n=tk.soVongQua(g.id),V=tk.VONG.length,done=g.san&&tk.hoanThanh(g.id);
   const lbl=!g.san?'<span class="soonlbl">Sắp ra mắt</span>':!open?'<span class="soonlbl">🔒 Đang khóa</span>':done?'<span class="soonlbl donel">✅ Hoàn thành</span>':'';
-  const prog=!g.san?'':!open?`<div class="prog lockp">🔒 Hoàn thành Bài ${esc(truoc&&truoc.bai)} để mở bài này</div>`
+  const prog=!g.san?'':!open?`<div class="prog lockp">🔒 Hoàn thành Bài ${esc(truoc&&(truoc.nhan||truoc.bai))} để mở bài này</div>`
     :done?'<div class="prog">✅ Đã qua đủ các vòng · chơi lại để ôn</div>'
     :n?`<div class="prog">Đã qua ${n}/${V} vòng <span class="small">(mỗi vòng cần ≥${esc(SITE.diemQua||70)}%, riêng vòng Tự tin cất tiếng ≥${esc(((SITE.diemQuaVong||{})[5]!=null?(SITE.diemQuaVong||{})[5]:(SITE.diemQua||70)))}%)</span><div class="bar"><i style="width:${Math.round(n/V*100)}%"></i></div></div>`
     :'<div class="prog">▶ Bắt đầu học</div>';
-  const gap=open&&g.tu?`<div class="small">👀 Đã gặp ${done?g.tu:Math.min(daGap(g),g.tu)}/${g.tu} từ</div>`:'';
+  const gap=open&&g.tu&&!g.phatAm?`<div class="small">👀 Đã gặp ${done?g.tu:Math.min(daGap(g),g.tu)}/${g.tu} từ</div>`:'';
   const inner=`<div class="face" style="--c:${esc(g.mau)}">${lbl}<div class="fw"><span class="han${[...(g.han||'')].length>3?' h'+Math.min([...g.han].length,8):''}">${esc(g.han)}</span>${g.am?`<span class="am">${esc(g.am)} – ${esc(g.nghia)}</span>`:''}</div></div>
-   <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta">${g.bo?`<span class="han">${esc(g.bo)}</span>`:''}${g.san?`${g.bo?' · ':''}${g.tu} từ · ${g.vong} vòng chơi`:''}</div>${prog}${gap}</div>`;
+   <div class="body">${g.bai?`<div class="baino">Bài ${esc(g.nhan||g.bai)}</div>`:''}<h3>${esc(g.ten)}</h3><div class="meta">${g.bo?`<span class="han">${esc(g.bo)}</span>`:''}${g.san?`${g.bo?' · ':''}${g.tu} ${g.phatAm?'âm':'từ'} · ${g.vong} vòng chơi`:''}</div>${prog}${gap}</div>`;
   return open?`<a class="game${laTiep?' next':''}" href="${esc(g.file)}">${inner}</a>`:`<div class="game ${g.san?'locked':'soon'}" aria-disabled="true">${inner}</div>`;
 }
 
