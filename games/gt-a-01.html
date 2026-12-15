@@ -181,8 +181,8 @@ code{background:#efe7fb;padding:1px 5px;border-radius:5px;font-size:15px}
 </main>
 
 <script>/* bao loi tren may cu: chi dung cu phap ES5 */(function(){var da=0;function hien(t){if(da)return;da=1;var f=function(){var d=document.createElement('div');d.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fff4f4;color:#7f1d1d;border:2px solid #c8202f;border-radius:12px;padding:10px 12px;font:14px/1.45 -apple-system,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.2)');d.innerHTML='<b>Trang gặp lỗi trên máy này.</b> Em chụp màn hình gửi cô nhé.<br><small style="word-break:break-all">'+String(t).replace(/[<>&]/g,'')+' · '+navigator.userAgent.replace(/[<>&]/g,'')+'</small>';document.body.appendChild(d)};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}window.onerror=function(m,s,l){hien(m+' (dòng '+l+')')};window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;hien('Promise: '+(r&&r.message?r.message:r))})})();</script>
-<script src="../cau-hinh.js?v=20261213j"></script>
-<script src="../chung.js?v=20261213o"></script>
+<script src="../cau-hinh.js?v=20261215a"></script>
+<script src="../chung.js?v=20261215a"></script>
 <script src="../dong-am.js?v=3"></script>
 <script id="vocab" type="application/json">
 {
@@ -659,12 +659,12 @@ function markNav(){
 }
 /* ---------- nút chuyển sang bài tiếp theo ---------- */
 function baiSau(){const T=window.TTGP||{},G=(T.GAMES||[]).find(g=>g.id===DATA.settings.maGame);return G?(T.GAMES||[]).find(g=>g.khoa===G.khoa&&g.bai===G.bai+1&&g.san)||null:null}
-function nutBaiSau(){const nx=baiSau();return nx?`<button class="primary nut-sau" onclick="location.href='../${esc(nx.file)}'">➡️ Sang Bài ${esc(nx.bai)}: ${esc(nx.ten)}</button>`:`<button class="primary nut-sau" onclick="location.href='${esc(DATA.settings.trangChu||'../index.html')}#tro-choi'">🏆 Em đã học hết các bài · Về trang chủ</button>`}
+function nutBaiSau(){const nx=baiSau();return nx?`<button class="primary nut-sau" onclick="location.href='../${esc(nx.file)}'">➡️ Sang Bài ${esc(nx.nhan||nx.bai)}: ${esc(nx.ten)}</button>`:`<button class="primary nut-sau" onclick="location.href='${esc(DATA.settings.trangChu||'../index.html')}#tro-choi'">🏆 Em đã học hết các bài · Về trang chủ</button>`}
 let doneShown=false;
 function checkDone(before){const n=markNav();if(!doneShown&&before<VONG_QUA.length&&n===VONG_QUA.length&&$('game')){doneShown=true;const c=document.createElement('div');c.className='card';c.style.textAlign='center';c.innerHTML='🎉 <b>Chúc mừng! Em đã hoàn thành '+esc(tenBai())+'.</b><br>Em có thể học tiếp bài sau ngay bây giờ.<br>'+nutBaiSau();$('game').prepend(c)}}
 
 /* ---------- gửi điểm về cho cô (khi website có tài khoản) ---------- */
-function tenBai(){const G=(window.TTGP&&TTGP.GAMES||[]).find(g=>g.id===DATA.settings.maGame);return G?(G.bai?'Bài '+G.bai+' · ':'')+G.ten:DATA.settings.tieuDe}
+function tenBai(){const G=(window.TTGP&&TTGP.GAMES||[]).find(g=>g.id===DATA.settings.maGame);return G?(G.bai?'Bài '+(G.nhan||G.bai)+' · ':'')+G.ten:DATA.settings.tieuDe}
 function sendScore(wl,before){
   if(!window.TK||!TK.canDangNhap())return;
   const box=document.createElement('p');box.id='sendStatus';box.className='small';box.textContent='📤 Đang gửi điểm cho cô…';$('game').appendChild(box);
