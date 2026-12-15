@@ -32,6 +32,21 @@
         return r;
       });
     },
+    /* đăng nhập bằng link riêng (…/#dn=gmail~mã): không cần gõ mật khẩu, mở trong Zalo cũng vào được */
+    dangNhapLink: function (ma, token) {
+      return api({ action: 'sync', ma: ma, token: token }).then(function (r) {
+        if (r.ok) {
+          set(PHIEN, { ma: String(ma).trim().toLowerCase(), ten: r.ten, lop: '', khoa: r.khoa || [], tienDo: r.tienDo || {}, soNgay: +r.soNgay || 0, ngay: r.ngay || [], token: token, hetHan: r.hetHan || '', tt: r.thanhTich || null });
+          if (r.onTap !== undefined) window.TK.tronOn(r.onTap);
+          set(CHO, (get(CHO) || []).map(function (it) { if (String(it.ma).toLowerCase() === String(ma).toLowerCase()) it.token = token; return it; }));
+        }
+        return r;
+      });
+    },
+    linkRieng: function () {
+      var p = get(PHIEN); if (!p || !p.token) return '';
+      return location.origin + location.pathname.replace(/[^\/]*$/, '').replace(/\/games\/$/, '/') + '#dn=' + encodeURIComponent(String(p.ma).toLowerCase()) + '~' + p.token;
+    },
     dangXuat: function () { set(PHIEN, null); },
     /* lấy tiến độ mới nhất từ trang tính của cô (học trên máy khác cũng được cập nhật) */
     dongBo: function () {
