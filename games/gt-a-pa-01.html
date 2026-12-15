@@ -87,20 +87,8 @@ main{max-width:900px;margin:auto;padding:16px 16px 70px}
   <div class="hero">
     <div class="k">Tự tin giao tiếp tiếng Trung A · Bài 1A</div>
     <h1>Phát âm: thanh mẫu b p m f, 10 vận mẫu và 4 thanh điệu</h1>
-    <p>Bước 1: xem phần <b>Học âm</b>, bấm vào từng âm để nghe. Bước 2: chơi đủ 5 vòng luyện tập bên dưới.</p>
+    <p>Em chơi đủ 5 vòng luyện tập bên dưới để hoàn thành bài.</p>
   </div>
-
-  <section class="box" id="hoc">
-    <h2>📖 Học âm</h2>
-    <div class="tabs" role="group" aria-label="Chọn phần học">
-      <button type="button" data-tab="thanh" aria-pressed="true">4 thanh điệu</button>
-      <button type="button" data-tab="tm" aria-pressed="false">Thanh mẫu b p m f</button>
-      <button type="button" data-tab="vm" aria-pressed="false">10 vận mẫu</button>
-      <button type="button" data-tab="ghep" aria-pressed="false">Bảng ghép âm</button>
-    </div>
-    <div id="hocNd"></div>
-    <p class="small" style="margin-top:12px">🔊 Âm mẫu do máy đọc. Nên dùng Chrome hoặc Safari và bật loa.</p>
-  </section>
 
   <section class="box">
     <h2>🎮 Luyện tập 5 vòng</h2>
@@ -350,7 +338,7 @@ function loginGate(){
 document.addEventListener('keydown',e=>{
   if([0,1,2,3].includes(mode)&&!locked&&/^[1-4]$/.test(e.key)){const b=document.querySelector(`.opts [data-k="${+e.key-1}"]`);if(b)b.click()}
 });
-if(loginGate()){hocTab('thanh');markNav();if(window.TK&&TK.dongBo)TK.dongBo().then(()=>markNav())}
+if(loginGate()){markNav();if(window.TK&&TK.dongBo)TK.dongBo().then(()=>markNav())}
 </script>
 </body>
 </html>
