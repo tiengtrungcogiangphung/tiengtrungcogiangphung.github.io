@@ -74,6 +74,6 @@ window.TTGP = {
     { id: 'tu-bo-sung-3', am: 'dōngxi · gāo', nghia: 'đồ vật · cao', khoa: 'HSK1-2', bai: 36, file: 'games/tu-bo-sung-3.html', han: '东西高', ten: 'Danh từ và tính từ', bo: '', tu: 23, vong: 5, mau: '#7c3aed', san: true },
     // ----- Khóa Tự tin giao tiếp tiếng Trung A (bài 1–9 chỉ học phiên âm) -----
     { id: 'gt-a-01', am: '', nghia: 'Xưng hô và chào hỏi', khoa: 'GIAOTIEP-A', bai: 1, file: 'games/gt-a-01.html', han: 'nǐ hǎo', ten: 'Xưng hô và chào hỏi', bo: '', tu: 16, vong: 5, mau: '#c2410c', san: true },
-    { id: 'gt-a-02', am: '', nghia: 'Số đếm', khoa: 'GIAOTIEP-A', bai: 2, file: 'games/gt-a-02.html', han: 'yī èr sān', ten: 'Số đếm', bo: '', tu: 28, vong: 5, mau: '#0369a1', san: true }
+    { id: 'gt-a-02', am: '', nghia: 'Số đếm', khoa: 'GIAOTIEP-A', bai: 2, file: 'games/gt-a-02.html', han: 'yī èr sān', ten: 'Số đếm', bo: '', tu: 27, vong: 5, mau: '#0369a1', san: true }
   ]
 };
