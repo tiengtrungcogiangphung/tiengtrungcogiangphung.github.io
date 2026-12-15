@@ -161,8 +161,8 @@
       return (p.khoa || []).map(g).indexOf(g(ma)) >= 0;
     },
     baiTruoc: function (g) {         // bài phải hoàn thành trước bài g: bài đầu tiên phía trước còn chưa xong (để học lại bài có thêm từ); hết thì là bài liền trước
-      if (!g || !g.bai || g.bai <= 1) return null;
-      var self = this, ds = (C.GAMES || []).filter(function (x) { return x.khoa === g.khoa && x.san && x.bai < g.bai; }).sort(function (a, b) { return a.bai - b.bai; });
+      if (!g || !g.bai || g.bai <= 1 || g.phatAm) return null;   // bài phát âm luôn mở
+      var self = this, ds = (C.GAMES || []).filter(function (x) { return x.khoa === g.khoa && x.san && !x.phatAm && x.bai < g.bai; }).sort(function (a, b) { return a.bai - b.bai; });
       for (var i = 0; i < ds.length; i++) if (!self.hoanThanh(ds[i].id)) return ds[i];
       return ds.length ? ds[ds.length - 1] : null;
     },
