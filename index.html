@@ -307,6 +307,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 .hist .row:last-child{border:0}
 .hist .row span{color:var(--muted);white-space:nowrap}
 .small{font-size:14px;color:var(--muted)}
+.lnhanh{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:15px}.lnhanh .nut{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.lnhanh .btn{min-height:40px;padding:8px 16px;font-size:15px}
 .linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--muted);text-decoration:underline;font-size:14px;font-weight:400}
 @media(max-width:820px){.me{grid-template-columns:1fr}}
 </style>
@@ -316,6 +317,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
       <h2>Tiến độ của em</h2>
       <p class="lead">Kết quả được lưu ngay trên điện thoại hoặc máy tính em đang dùng.</p>
       <p class="small" id="han"></p>
+      <div class="lnhanh" id="lnhanh" hidden></div>
       <div class="stat" id="stat"></div>
     </div>
     <div>
@@ -400,7 +402,7 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
 
 <script>/* bao loi tren may cu: chi dung cu phap ES5 */(function(){var da=0;function hien(t){if(da)return;da=1;var f=function(){var d=document.createElement('div');d.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fff4f4;color:#7f1d1d;border:2px solid #c8202f;border-radius:12px;padding:10px 12px;font:14px/1.45 -apple-system,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.2)');d.innerHTML='<b>Trang gặp lỗi trên máy này.</b> Em chụp màn hình gửi cô nhé.<br><small style="word-break:break-all">'+String(t).replace(/[<>&]/g,'')+' · '+navigator.userAgent.replace(/[<>&]/g,'')+'</small>';document.body.appendChild(d)};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}window.onerror=function(m,s,l){hien(m+' (dòng '+l+')')};window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;hien('Promise: '+(r&&r.message?r.message:r))})})();</script>
 <script src="cau-hinh.js?v=20261215a"></script>
-<script src="chung.js?v=20261215a"></script>
+<script src="chung.js?v=20261215b"></script>
 <script>
 (function(){
 /* Nội dung website (tên, liên hệ, danh sách bài) nằm trong file cau-hinh.js */
@@ -495,6 +497,11 @@ function gate(){
   $('who').innerHTML=s?`${s.tt?`<a class="kcTop" href="#phan-thuong" title="Kim cương của em">💎 ${(+s.tt.kc||0).toLocaleString('vi-VN')}</a>`:''}<span>👋 ${esc(s.ten)}</span><button id="out">Đăng xuất</button>`:locked?'<button class="in" onclick="document.getElementById(\'tro-choi\').scrollIntoView();document.getElementById(\'lgMa\').focus()">Đăng nhập</button>':'';
   const o=$('out');if(o)o.onclick=()=>{try{sessionStorage.setItem('ttgp-tu-thoat','1')}catch(e){}tk.dangXuat();refresh()};
   $('han').textContent=s&&s.hetHan?'🗓️ Tài khoản của em dùng được đến hết ngày '+s.hetHan+'.':'';
+  const ln=$('lnhanh'),lk=s&&tk.linkRieng?tk.linkRieng():'';ln.hidden=!lk;
+  if(lk&&!ln.dataset.k){ln.dataset.k=1;ln.innerHTML='🔗 <b>Link vào học nhanh của em</b>: lưu link này (ví dụ gửi vào <b>Cloud của tôi</b> trên Zalo hoặc lưu dấu trang). Lần sau chỉ cần bấm link là vào học ngay, không phải gõ Gmail và mật khẩu. <b>Link này là của riêng em, đừng gửi cho người khác.</b><div class="nut"><button class="btn b-red" type="button" id="lnChep">📋 Sao chép link</button>'+(navigator.share?'<button class="btn" type="button" id="lnGui">📤 Gửi link (Zalo…)</button>':'')+'</div><p class="small" id="lnTb"></p>';
+    $('lnChep').onclick=async()=>{const l=tk.linkRieng();try{await navigator.clipboard.writeText(l);$('lnTb').textContent='✅ Đã sao chép. Em dán vào Cloud của tôi trên Zalo hoặc ghi chú để lưu lại.'}catch(e){$('lnTb').textContent=l}};
+    if($('lnGui'))$('lnGui').onclick=()=>{navigator.share({title:'Link vào học Tiếng Trung Cô Giang Phùng',url:tk.linkRieng()}).catch(()=>{})};}
+  if(!lk){ln.innerHTML='';delete ln.dataset.k}
 }
 /* ---------- Kim cương · chuỗi ngày · bộ sưu tập huy hiệu (máy chủ tính, xem Apps Script) ---------- */
 const MOC=[[3,'Khởi đầu tốt',20],[7,'Ngọn lửa đam mê',50],[15,'Chiến binh chăm chỉ',150],[30,'Bậc thầy kiên trì',350],[60,'Chiến binh vàng',800],[90,'Cao thủ kỷ luật',1500],[180,'Huyền thoại học tập',3500],[365,'Hành trình vinh quang',1e4]];
@@ -685,7 +692,22 @@ $('lform').addEventListener('submit',async e=>{
 let lanDB=0;
 function dongBo(){const now=Date.now();if(now-lanDB<15000||!tk.dongBo)return;lanDB=now;
   Promise.resolve(tk.guiHangCho()).then(()=>tk.dongBo()).then(kq=>{if(kq!=='bo-qua'){refresh();cuonHocTiep()}if(kq==='phien'){daTuNho=false;tuDongNho()}})}
-contacts();refresh();cuonHocTiep();dongBo();tuDongNho();if(!daTuNho)goiYMatKhau();
+/* link đăng nhập nhanh: …/#dn=gmail~mã (cô gửi riêng cho từng em, hoặc em tự lưu) */
+async function dangNhapLink(){
+  const m=location.hash.match(/^#dn=([^~&]+)~([\w-]+)/);if(!m||!tk.dangNhapLink)return false;
+  const ma=decodeURIComponent(m[1]).trim().toLowerCase(),tok=m[2],s=tk.phien();
+  try{history.replaceState(null,'',location.pathname+location.search+'#tro-choi')}catch(e){}
+  if(s&&String(s.ma).toLowerCase()===ma&&s.token===tok)return true;
+  $('lmsg').textContent='Đang vào học bằng link riêng của em…';
+  try{const r=await tk.dangNhapLink(ma,tok);
+    if(r.ok){$('lmsg').textContent='';try{localStorage.setItem(GM,ma);sessionStorage.removeItem('ttgp-tu-thoat')}catch(e){}refresh();tk.guiHangCho();daCuon=false;cuonHocTiep();return true}
+    $('lmsg').textContent=r.loi==='PHIEN'?'Link này không còn dùng được (có thể mật khẩu đã đổi hoặc tài khoản hết hạn). Em đăng nhập bằng Gmail và mật khẩu, hoặc xin cô link mới nhé.':(r.loi||'Chưa vào được, em thử lại nhé.');
+  }catch(e){$('lmsg').textContent='Không kết nối được. Em kiểm tra mạng rồi bấm lại link nhé.'}
+  return false;
+}
+contacts();refresh();cuonHocTiep();
+dangNhapLink().then(ok=>{dongBo();if(!ok&&!tk.phien()){tuDongNho();if(!daTuNho)goiYMatKhau()}});
+window.addEventListener('hashchange',()=>{if(/^#dn=/.test(location.hash))dangNhapLink()});
 window.addEventListener('pageshow',()=>{refresh();dongBo()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dongBo()});
 })();
