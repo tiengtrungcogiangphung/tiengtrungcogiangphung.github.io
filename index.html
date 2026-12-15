@@ -659,8 +659,9 @@ function tuDongNho(){
   const UA=navigator.userAgent;if(!/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\//i.test(UA))return;
   $('lapp').hidden=false;
   const and=/Android/i.test(UA),ios=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&'ontouchend' in document);
-  const url=location.href.split('#')[0];
-  const link=and?'intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end'
+  const dn=(location.hash.match(/^#dn=([^&]+)/)||[])[1],qs=dn?'?dn='+dn:location.search;   // giữ link đăng nhập nhanh khi chuyển sang Chrome/Safari
+  const url=location.origin+location.pathname+qs;
+  const link=and?'intent://'+location.host+location.pathname+qs+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end'
     :ios?'x-safari-'+url:url;
   const tb=and?'Chrome':'Safari';
   const o=document.createElement('div');o.className='mtd';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
@@ -694,9 +695,9 @@ function dongBo(){const now=Date.now();if(now-lanDB<15000||!tk.dongBo)return;lan
   Promise.resolve(tk.guiHangCho()).then(()=>tk.dongBo()).then(kq=>{if(kq!=='bo-qua'){refresh();cuonHocTiep()}if(kq==='phien'){daTuNho=false;tuDongNho()}})}
 /* link đăng nhập nhanh: …/#dn=gmail~mã (cô gửi riêng cho từng em, hoặc em tự lưu) */
 async function dangNhapLink(){
-  const m=location.hash.match(/^#dn=([^~&]+)~([\w-]+)/);if(!m||!tk.dangNhapLink)return false;
+  const m=location.hash.match(/^#dn=([^~&]+)~([\w-]+)/)||('?'+(new URLSearchParams(location.search).get('dn')||'')).match(/^\?([^~&]+)~([\w-]+)/);if(!m||!tk.dangNhapLink)return false;
   const ma=decodeURIComponent(m[1]).trim().toLowerCase(),tok=m[2],s=tk.phien();
-  try{history.replaceState(null,'',location.pathname+location.search+'#tro-choi')}catch(e){}
+  try{history.replaceState(null,'',location.pathname+'#tro-choi')}catch(e){}
   if(s&&String(s.ma).toLowerCase()===ma&&s.token===tok)return true;
   $('lmsg').textContent='Đang vào học bằng link riêng của em…';
   try{const r=await tk.dangNhapLink(ma,tok);
