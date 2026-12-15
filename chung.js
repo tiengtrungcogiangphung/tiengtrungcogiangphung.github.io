@@ -214,4 +214,36 @@
       });
     }
   };
+
+  /* Chia từ của bài cho 5 vòng: mỗi từ chỉ hỏi ở MỘT vòng, vòng sau không hỏi lại từ của vòng trước.
+     Áp dụng cho mọi game có chế độ "mỗi lượt N từ" (thay hàm pickWords của game). */
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      if (typeof window.pickWords !== 'function' || typeof W === 'undefined' || typeof DATA === 'undefined') return;
+      var goc = window.pickWords;
+      window.pickWords = function (n) {
+        try {
+          var m = (typeof mode !== 'undefined') ? mode : -1, k = VONG.indexOf(m);
+          if (k < 0 || W.length < VONG.length) return goc(n);
+          var p = get(PHIEN), ma = (DATA.settings && DATA.settings.maGame) || 'game';
+          var K = 'ttgp-chia-' + ma + (p ? '-' + String(p.ma).toLowerCase() : '');
+          var dau = W.map(function (w) { return w.chu; }).join('|'), c = get(K);
+          if (!c || c.h !== dau || !c.o || c.o.length !== W.length) {       // bài đổi từ thì chia lại
+            var o = W.map(function (_, i) { return i; });
+            for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; }
+            c = { h: dau, o: o }; set(K, c);
+          }
+          var g = VONG.length, sz = Math.floor(W.length / g), du = W.length % g;
+          var a = k * sz + Math.min(k, du), b = a + sz + (k < du ? 1 : 0), ds = c.o.slice(a, b);
+          try { var SK = seenKey(), st = JSON.parse(localStorage.getItem(SK)) || {}; ds.forEach(function (i) { st[W[i].chu] = (st[W[i].chu] || 0) + 1; }); localStorage.setItem(SK, JSON.stringify(st)); } catch (e) {}
+          return ds;
+        } catch (e) { return goc(n); }
+      };
+      if (typeof window.renderScope === 'function') {
+        var gocR = window.renderScope;
+        window.renderScope = function () { gocR.apply(this, arguments); var b = document.getElementById('scRand'); if (b && W.length >= VONG.length) b.textContent = '🎯 Mỗi vòng một nhóm từ riêng'; };
+        try { window.renderScope(); } catch (e) {}
+      }
+    } catch (e) {}
+  });
 })();
