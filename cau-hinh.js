@@ -74,6 +74,14 @@ window.TTGP = {
     { id: 'tu-bo-sung-3', am: 'dōngxi · gāo', nghia: 'đồ vật · cao', khoa: 'HSK1-2', bai: 36, file: 'games/tu-bo-sung-3.html', han: '东西高', ten: 'Danh từ và tính từ', bo: '', tu: 23, vong: 5, mau: '#7c3aed', san: true },
     // ----- Khóa Tự tin giao tiếp tiếng Trung A (bài 1–9 chỉ học phiên âm) -----
     { id: 'gt-a-01', soCau: 10, am: '', nghia: 'Xưng hô và chào hỏi', khoa: 'GIAOTIEP-A', bai: 1, file: 'games/gt-a-01.html', han: 'nǐ hǎo', ten: 'Xưng hô và chào hỏi', bo: '', tu: 16, vong: 5, mau: '#c2410c', san: true },
-    { id: 'gt-a-02', soCau: 10, am: '', nghia: 'Số đếm', khoa: 'GIAOTIEP-A', bai: 2, file: 'games/gt-a-02.html', han: 'yī èr sān', ten: 'Số đếm', bo: '', tu: 24, vong: 5, mau: '#0369a1', san: true }
+    { id: 'gt-a-02', soCau: 10, am: '', nghia: 'Số đếm', khoa: 'GIAOTIEP-A', bai: 2, file: 'games/gt-a-02.html', han: 'yī èr sān', ten: 'Số đếm', bo: '', tu: 24, vong: 5, mau: '#0369a1', san: true },
+    { id: 'gt-a-03', soCau: 10, am: '', nghia: 'Động từ thường ngày (phần 1)', khoa: 'GIAOTIEP-A', bai: 3, file: 'games/gt-a-03.html', han: 'qù chī hē', ten: 'Động từ thường ngày (phần 1)', bo: '', tu: 40, vong: 5, mau: '#7c3aed', san: true },
+    { id: 'gt-a-04', soCau: 10, am: '', nghia: 'Động từ thường ngày (phần 2)', khoa: 'GIAOTIEP-A', bai: 4, file: 'games/gt-a-04.html', han: 'xuéxí', ten: 'Động từ thường ngày (phần 2)', bo: '', tu: 37, vong: 5, mau: '#0f766e', san: true },
+    { id: 'gt-a-05', soCau: 10, am: '', nghia: 'Hình dung từ (phần 1)', khoa: 'GIAOTIEP-A', bai: 5, file: 'games/gt-a-05.html', han: 'hěn máng', ten: 'Hình dung từ (phần 1)', bo: '', tu: 40, vong: 5, mau: '#b45309', san: true },
+    { id: 'gt-a-06', soCau: 10, am: '', nghia: 'Hình dung từ (phần 2)', khoa: 'GIAOTIEP-A', bai: 6, file: 'games/gt-a-06.html', han: 'bú tài', ten: 'Hình dung từ (phần 2)', bo: '', tu: 38, vong: 5, mau: '#be185d', san: true },
+    { id: 'gt-a-07', soCau: 10, am: '', nghia: 'Lượng từ', khoa: 'GIAOTIEP-A', bai: 7, file: 'games/gt-a-07.html', han: 'liàngcí', ten: 'Lượng từ', bo: '', tu: 36, vong: 5, mau: '#1d4ed8', san: true },
+    { id: 'gt-a-08', soCau: 10, am: '', nghia: 'Đại từ nghi vấn', khoa: 'GIAOTIEP-A', bai: 8, file: 'games/gt-a-08.html', han: 'shéi nǎr', ten: 'Đại từ nghi vấn', bo: '', tu: 35, vong: 5, mau: '#0e7490', san: true },
+    { id: 'gt-a-09', soCau: 10, am: '', nghia: 'Ôn tập', khoa: 'GIAOTIEP-A', bai: 9, file: 'games/gt-a-09.html', han: 'fùxí', ten: 'Ôn tập', bo: '', tu: 28, vong: 5, mau: '#4d7c0f', san: true },
+    { id: 'gt-a-10', soCau: 10, am: '', nghia: 'Gia đình (phần 1)', khoa: 'GIAOTIEP-A', bai: 10, file: 'games/gt-a-10.html', han: 'jiārén', ten: 'Gia đình (phần 1)', bo: '', tu: 42, vong: 5, mau: '#c2410c', san: true }
   ]
 };
