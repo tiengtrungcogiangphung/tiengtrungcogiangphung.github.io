@@ -9,7 +9,28 @@
   function luiNgay(s, n) { var p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] - n)).toISOString().slice(0, 10); }
   function homNay(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-  function set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (k === PHIEN) duPhong(v); }
+  /* bản dự phòng của phiên đăng nhập (cookie + IndexedDB): điện thoại xóa bộ nhớ trang thì vẫn khôi phục được */
+  var CK = 'ttgp_p';
+  function duPhong(v) {
+    var m = v && v.ma && v.token ? { ma: String(v.ma).toLowerCase(), token: v.token } : null;
+    try { document.cookie = CK + '=' + (m ? encodeURIComponent(JSON.stringify(m)) + '; Max-Age=34560000' : '; Max-Age=0') + '; Path=/; SameSite=Lax; Secure'; } catch (e) {}
+    idb(function (st) { m ? st.put(m, 'phien') : st.delete('phien'); });
+  }
+  function idb(fn, doc) {
+    try {
+      var rq = indexedDB.open('ttgp', 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore('kv'); };
+      rq.onsuccess = function () { try { var tx = rq.result.transaction('kv', doc ? 'readonly' : 'readwrite'); fn(tx.objectStore('kv')); } catch (e) { if (doc) doc(null); } };
+      rq.onerror = function () { if (doc) doc(null); };
+    } catch (e) { if (doc) doc(null); }
+  }
+  function tuDuPhong(m) {   // dựng lại phiên từ bản dự phòng; tiến độ sẽ được tải lại từ trang tính
+    if (!m || !m.ma || !m.token) return false;
+    try { localStorage.setItem(PHIEN, JSON.stringify({ ma: m.ma, ten: '', lop: '', khoa: [], tienDo: {}, soNgay: 0, ngay: [], token: m.token, hetHan: '', tt: null, khoiPhuc: 1 })); return true; } catch (e) { return false; }
+  }
+  try { if (!localStorage.getItem(PHIEN)) { var ck = document.cookie.match(/(?:^|; )ttgp_p=([^;]*)/); if (ck) tuDuPhong(JSON.parse(decodeURIComponent(ck[1]))); } } catch (e) {}
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (x) { if (!x) navigator.storage.persist(); }); } catch (e) {}
   function api(body) {
     return fetch(C.mayChu, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
       .then(function (r) { return r.json(); });
@@ -48,6 +69,14 @@
       return location.origin + location.pathname.replace(/[^\/]*$/, '').replace(/\/games\/$/, '/') + '#dn=' + encodeURIComponent(String(p.ma).toLowerCase()) + '~' + p.token;
     },
     dangXuat: function () { set(PHIEN, null); },
+    /* điện thoại đã xóa phiên: lấy lại từ IndexedDB (nếu còn) */
+    khoiPhuc: function () {
+      if (get(PHIEN)) return Promise.resolve(false);
+      return new Promise(function (ok) {
+        var xong = false, t = setTimeout(function () { if (!xong) { xong = true; ok(false); } }, 1500);
+        idb(function (st) { var r = st.get('phien'); r.onsuccess = function () { if (xong) return; xong = true; clearTimeout(t); ok(!get(PHIEN) && tuDuPhong(r.result)); }; r.onerror = function () { if (!xong) { xong = true; ok(false); } }; }, function () { if (!xong) { xong = true; ok(false); } });
+      });
+    },
     /* lấy tiến độ mới nhất từ trang tính của cô (học trên máy khác cũng được cập nhật) */
     dongBo: function () {
       var p = this.phien(), self = this;
