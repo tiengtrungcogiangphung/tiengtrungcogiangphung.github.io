@@ -650,7 +650,7 @@ function renderHeader(){const s=DATA.settings;$('brand').textContent=s.thuongHie
 function welcome(msg){clearInterval(timer);clearTimeout(retryTimer);mode=-1;$('status').textContent='Chọn vòng chơi';$('score').textContent='0 điểm';$('clock').textContent='⏱ 0 giây';$('game').innerHTML=`<h2>Sẵn sàng chinh phục ${W.length} từ?</h2><p>Chọn một vòng chơi ở phía trên.</p>`;$('feedback').innerHTML=msg||'';$('actions').innerHTML=''}
 function stats(s){$('status').textContent=s;$('score').textContent=points+' điểm'}
 const fmt=s=>s<60?s+' giây':Math.floor(s/60)+' phút '+(s%60)+' giây';
-function card(i){const w=W[i];return `<div class="card">${PY()?'':`<span class="han">${esc(w.chu)}</span>`}${spk(i)}<b${PY()?' class="opt-py" style="font-size:24px"':''}>${esc(w.phienAm)}</b> · ${esc(w.nghia)}${w.congThuc?`<div class="formula">🧩 ${esc(w.congThuc)}</div>`:''}${w.meo?`<div class="hint">💡 ${esc(w.meo)}</div>`:''}${w.ngoaiBo?'<div class="small">★ Chữ này chứa thành phần của bộ nhưng không thuộc bộ đó.</div>':''}</div>`}
+function card(i){const w=W[i];return `<div class="card"><div class="han">${esc(w.chu)}</div>${spk(i)}<b${PY()?' class="opt-py" style="font-size:24px"':''}>${esc(w.phienAm)}</b><div style="margin-top:4px">${esc(w.nghia)}</div>${w.congThuc?`<div class="formula">🧩 ${esc(w.congThuc)}</div>`:''}${w.meo?`<div class="hint">💡 ${esc(w.meo)}</div>`:''}${w.ngoaiBo?'<div class="small">★ Chữ này chứa thành phần của bộ nhưng không thuộc bộ đó.</div>':''}</div>`}
 
 /* ---------- trạng thái ---------- */
 let scopeAll=false,onTap=false,mode=-1,order=[],q=0,points=0,maxPoints=0,seconds=0,timer,retryTimer,locked=false,wrong=new Set(),wrongLast=[],OPTS=[];
