@@ -31,7 +31,22 @@
   }
   try { if (!localStorage.getItem(PHIEN)) { var ck = document.cookie.match(/(?:^|; )ttgp_p=([^;]*)/); if (ck) tuDuPhong(JSON.parse(decodeURIComponent(ck[1]))); } } catch (e) {}
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (x) { if (!x) navigator.storage.persist(); }); } catch (e) {}
+  /* nhận diện thiết bị (giới hạn số thiết bị mỗi tài khoản): mã riêng lưu lâu dài + đặc điểm máy (cùng 1 điện thoại thì Chrome, Safari, Zalo vẫn tính là 1 máy) */
+  function thietBi() {
+    var id = '';
+    try { id = localStorage.getItem('ttgp-tb') || ''; } catch (e) {}
+    if (!id) { var mc = document.cookie.match(/(?:^|; )ttgp_tb=([A-Za-z0-9]+)/); if (mc) id = mc[1]; }
+    if (!id) { id = ''; for (var i = 0; i < 16; i++) id += 'abcdefghijklmnopqrstuvwxyz0123456789'.charAt(Math.floor(Math.random() * 36)); }
+    try { localStorage.setItem('ttgp-tb', id); } catch (e) {}
+    try { document.cookie = 'ttgp_tb=' + id + '; Max-Age=34560000; Path=/; SameSite=Lax; Secure'; } catch (e) {}
+    var ua = navigator.userAgent || '', sc = window.screen || {}, a = Math.min(sc.width || 0, sc.height || 0), b = Math.max(sc.width || 0, sc.height || 0);
+    var os = /iPhone|iPod/.test(ua) ? 'iPhone' : /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'Mac' : 'Khác';
+    var dd = os === 'Windows' || os === 'Mac' ? '' : '|' + (window.devicePixelRatio || 1).toFixed(2);
+    var md = (ua.match(/Android [\d.]+; ([^;)]+)\)/) || [])[1]; if (md === 'K') md = '';
+    return { id: id, fp: os + '|' + a + 'x' + b + dd + '|' + (navigator.hardwareConcurrency || 0) + '|' + (navigator.maxTouchPoints || 0), ten: os + (md ? ' ' + md : '') };
+  }
   function api(body) {
+    try { body.tb = thietBi(); } catch (e) {}
     return fetch(C.mayChu, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
       .then(function (r) { return r.json(); });
   }
