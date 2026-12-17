@@ -227,6 +227,14 @@
         try {
           var m = (typeof mode !== 'undefined') ? mode : -1, k = VONG.indexOf(m);
           if (k < 0) return goc(n);
+          if (m === 5 && /^GIAOTIEP/.test(gC.khoa || '')) {         // Luyện nói (khóa giao tiếp): ưu tiên câu và mẫu câu, hạn chế từ 1 âm tiết vì máy khó nhận giọng
+            var tron5 = function (a) { for (var x = a.length - 1; x > 0; x--) { var y = Math.floor(Math.random() * (x + 1)), z = a[x]; a[x] = a[y]; a[y] = z; } return a; };
+            var cau = [], hai = [], mot = [];
+            W.forEach(function (w, i) { var sc = String(w.chu).replace(/[^\u3400-\u9fff]/g, '').length; (/[。？！?!，,]/.test(w.chu) || sc >= 4 ? cau : sc >= 2 ? hai : mot).push(i); });
+            var ds5 = tron5(cau).concat(tron5(hai), tron5(mot)).slice(0, Math.min(SO_CAU, W.length));
+            try { var SK5 = seenKey(), st5 = JSON.parse(localStorage.getItem(SK5)) || {}; ds5.forEach(function (i) { st5[W[i].chu] = (st5[W[i].chu] || 0) + 1; }); localStorage.setItem(SK5, JSON.stringify(st5)); } catch (e) {}
+            return tron5(ds5);
+          }
           var p = get(PHIEN), ma = (DATA.settings && DATA.settings.maGame) || 'game';
           var K = 'ttgp-vong-' + ma + (p ? '-' + String(p.ma).toLowerCase() : '');
           var dau = W.map(function (w) { return w.chu; }).join('|'), c = get(K);
