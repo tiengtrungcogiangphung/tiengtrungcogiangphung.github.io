@@ -256,11 +256,11 @@
         try {
           var m = (typeof mode !== 'undefined') ? mode : -1, k = VONG.indexOf(m);
           if (k < 0) return goc(n);
-          if (m === 5 && /^GIAOTIEP/.test(gC.khoa || '')) {         // Luyện nói (khóa giao tiếp): ưu tiên câu và mẫu câu, hạn chế từ 1 âm tiết vì máy khó nhận giọng
+          if (m === 5) {         // Luyện nói (mọi khóa): chỉ câu và từ từ 2 âm tiết trở lên, bỏ từ 1 âm tiết vì máy khó nhận giọng
             var tron5 = function (a) { for (var x = a.length - 1; x > 0; x--) { var y = Math.floor(Math.random() * (x + 1)), z = a[x]; a[x] = a[y]; a[y] = z; } return a; };
             var cau = [], hai = [], mot = [];
             W.forEach(function (w, i) { var sc = String(w.chu).replace(/[^\u3400-\u9fff]/g, '').length; (/[。？！?!，,]/.test(w.chu) || sc >= 4 ? cau : sc >= 2 ? hai : mot).push(i); });
-            var ds5 = tron5(cau).concat(tron5(hai), tron5(mot)).slice(0, Math.min(SO_CAU, W.length));
+            var ds5 = tron5(cau).concat(tron5(hai), cau.length + hai.length ? [] : tron5(mot)).slice(0, SO_CAU);
             try { var SK5 = seenKey(), st5 = JSON.parse(localStorage.getItem(SK5)) || {}; ds5.forEach(function (i) { st5[W[i].chu] = (st5[W[i].chu] || 0) + 1; }); localStorage.setItem(SK5, JSON.stringify(st5)); } catch (e) {}
             return tron5(ds5);
           }
@@ -282,6 +282,15 @@
           return ds.slice();
         } catch (e) { return goc(n); }
       };
+      if (typeof window.start === 'function') {   // vòng 5 luôn lấy câu / từ 2 âm tiết, kể cả khi chọn "Ôn tập cả bài"; vẫn tính điểm như thường
+        var gocS = window.start;
+        window.start = function (m, subset) {
+          if (m !== 5) return gocS.apply(this, arguments);
+          if (subset && subset.length) return gocS.call(this, m, subset);
+          var giu; try { giu = scopeAll; scopeAll = false; } catch (e) {}
+          try { return gocS.call(this, m); } finally { try { if (giu !== undefined) scopeAll = giu; } catch (e) {} }
+        };
+      }
       if (typeof window.renderScope === 'function') {
         var gocR = window.renderScope;
         window.renderScope = function () { gocR.apply(this, arguments); var b = document.getElementById('scRand'); if (b) b.textContent = '🎯 Mỗi vòng ' + Math.min(SO_CAU, W.length) + ' câu'; };
