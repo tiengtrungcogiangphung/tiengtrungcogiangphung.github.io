@@ -221,7 +221,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     try {
       if (typeof window.pickWords !== 'function' || typeof W === 'undefined' || typeof DATA === 'undefined') return;
-      var goc = window.pickWords, SO_CAU = +C.soCauMoiVong || 15;
+      var maG = (DATA.settings && DATA.settings.maGame) || '', gC = (C.GAMES || []).filter(function (g) { return g.id === maG; })[0] || {};
+      var goc = window.pickWords, SO_CAU = +gC.soCau || +C.soCauMoiVong || 15;   // số câu mỗi vòng: riêng từng bài (soCau trong cau-hinh.js) hoặc mặc định 15
       window.pickWords = function (n) {
         try {
           var m = (typeof mode !== 'undefined') ? mode : -1, k = VONG.indexOf(m);
@@ -231,7 +232,7 @@
           var dau = W.map(function (w) { return w.chu; }).join('|'), c = get(K);
           if (!c || c.h !== dau || !c.g) c = { h: dau, g: {} };             // bài đổi từ thì chia lại
           var ds = c.g[m];
-          if (!ds || !ds.length || ds.some(function (i) { return i >= W.length; })) {
+          if (!ds || ds.length !== Math.min(SO_CAU, W.length) || ds.some(function (i) { return i >= W.length; })) {
             var dem = W.map(function () { return 0; });
             Object.keys(c.g).forEach(function (v) { if (+v !== m) (c.g[v] || []).forEach(function (i) { if (i < dem.length) dem[i]++; }); });
             var o = W.map(function (_, i) { return i; });
