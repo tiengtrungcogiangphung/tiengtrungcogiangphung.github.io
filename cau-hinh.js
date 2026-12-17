@@ -9,6 +9,9 @@ window.TTGP = {
   // Để trống '' = CHẾ ĐỘ THỬ: ai cũng vào học được, điểm không gửi về cho cô.
   mayChu: 'https://script.google.com/macros/s/AKfycby6eyk84EkaBZeAespcQ7hnXrbidb2L8atpS1dY3nye9prXQim38QNLpoVkyvIMXV6HnQ/exec',
 
+  // Số câu hỏi mỗi vòng chơi (bài nào ghi soCau riêng thì theo bài đó):
+  soCauMoiVong: 10,
+
   // Thông tin liên hệ ở cuối trang (để trống '' thì mục đó không hiện):
   zalo: '',        // ví dụ: '0912345678'
   facebook: '',    // ví dụ: 'https://facebook.com/tiengtrungcogiangphung'
