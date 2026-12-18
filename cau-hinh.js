@@ -85,6 +85,14 @@ window.TTGP = {
     { id: 'gt-a-07', soCau: 10, am: '', nghia: 'Lượng từ', khoa: 'GIAOTIEP-A', bai: 7, file: 'games/gt-a-07.html', han: 'liàngcí', ten: 'Lượng từ', bo: '', tu: 36, vong: 5, mau: '#1d4ed8', san: true },
     { id: 'gt-a-08', soCau: 10, am: '', nghia: 'Đại từ nghi vấn', khoa: 'GIAOTIEP-A', bai: 8, file: 'games/gt-a-08.html', han: 'shéi nǎr', ten: 'Đại từ nghi vấn', bo: '', tu: 35, vong: 5, mau: '#0e7490', san: true },
     { id: 'gt-a-09', soCau: 10, am: '', nghia: 'Ôn tập', khoa: 'GIAOTIEP-A', bai: 9, file: 'games/gt-a-09.html', han: 'fùxí', ten: 'Ôn tập', bo: '', tu: 28, vong: 5, mau: '#4d7c0f', san: true },
-    { id: 'gt-a-10', soCau: 10, am: '', nghia: 'Gia đình (phần 1)', khoa: 'GIAOTIEP-A', bai: 10, file: 'games/gt-a-10.html', han: 'jiārén', ten: 'Gia đình (phần 1)', bo: '', tu: 42, vong: 5, mau: '#c2410c', san: true }
+    { id: 'gt-a-10', soCau: 10, am: '', nghia: 'Gia đình (phần 1)', khoa: 'GIAOTIEP-A', bai: 10, file: 'games/gt-a-10.html', han: 'jiārén', ten: 'Gia đình (phần 1)', bo: '', tu: 42, vong: 5, mau: '#c2410c', san: true },
+    { id: 'gt-a-11', soCau: 10, am: '', nghia: 'Gia đình (phần 2)', khoa: 'GIAOTIEP-A', bai: 11, file: 'games/gt-a-11.html', han: 'méiyǒu', ten: 'Gia đình (phần 2)', bo: '', tu: 36, vong: 5, mau: '#9333ea', san: true },
+    { id: 'gt-a-12', soCau: 10, am: '', nghia: 'Bạn bè', khoa: 'GIAOTIEP-A', bai: 12, file: 'games/gt-a-12.html', han: 'péngyou', ten: 'Bạn bè', bo: '', tu: 24, vong: 5, mau: '#0d9488', san: true },
+    { id: 'gt-a-13', soCau: 10, am: '', nghia: 'Mua bán', khoa: 'GIAOTIEP-A', bai: 13, file: 'games/gt-a-13.html', han: 'duōshao qián', ten: 'Mua bán', bo: '', tu: 55, vong: 5, mau: '#16a34a', san: true },
+    { id: 'gt-a-14', soCau: 10, am: '', nghia: 'Con vật', khoa: 'GIAOTIEP-A', bai: 14, file: 'games/gt-a-14.html', han: 'shǔ shénme', ten: 'Con vật', bo: '', tu: 39, vong: 5, mau: '#b91c1c', san: true },
+    { id: 'gt-a-15', soCau: 10, am: '', nghia: 'Thời gian', khoa: 'GIAOTIEP-A', bai: 15, file: 'games/gt-a-15.html', han: 'jǐ diǎn', ten: 'Thời gian', bo: '', tu: 53, vong: 5, mau: '#1e40af', san: true },
+    { id: 'gt-a-16', soCau: 10, am: '', nghia: 'Thời tiết', khoa: 'GIAOTIEP-A', bai: 16, file: 'games/gt-a-16.html', han: 'tiānqì', ten: 'Thời tiết', bo: '', tu: 51, vong: 5, mau: '#0284c7', san: true },
+    { id: 'gt-a-17', soCau: 10, am: '', nghia: 'Một ngày của tôi', khoa: 'GIAOTIEP-A', bai: 17, file: 'games/gt-a-17.html', han: 'měitiān', ten: 'Một ngày của tôi', bo: '', tu: 44, vong: 5, mau: '#ca8a04', san: true },
+    { id: 'gt-a-18', soCau: 10, am: '', nghia: 'Giới thiệu bản thân', khoa: 'GIAOTIEP-A', bai: 18, file: 'games/gt-a-18.html', han: 'jièshào', ten: 'Giới thiệu bản thân', bo: '', tu: 43, vong: 5, mau: '#be123c', san: true }
   ]
 };
