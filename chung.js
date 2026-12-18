@@ -29,6 +29,13 @@
     if (!m || !m.ma || !m.token) return false;
     try { localStorage.setItem(PHIEN, JSON.stringify({ ma: m.ma, ten: '', lop: '', khoa: [], tienDo: {}, soNgay: 0, ngay: [], token: m.token, hetHan: '', tt: null, khoiPhuc: 1 })); return true; } catch (e) { return false; }
   }
+  /* chẩn đoán vì sao điện thoại không nhớ đăng nhập: ghi lại tình trạng bộ nhớ lúc mở trang (gửi kèm khi đăng nhập) */
+  var CD0 = {};
+  try {
+    CD0 = { ls: localStorage.getItem('ttgp-tb') ? 1 : 0, ph: localStorage.getItem(PHIEN) ? 1 : 0, ck: /(?:^|; )ttgp_tb=/.test(document.cookie) ? 1 : 0, cp: /(?:^|; )ttgp_p=/.test(document.cookie) ? 1 : 0,
+      sa: (navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) ? 1 : 0,
+      ref: String(document.referrer || '').slice(0, 60), dn: /[?#&]dn=/.test(location.href) ? 1 : 0, ua: String(navigator.userAgent || '').slice(0, 180) };
+  } catch (e) { CD0 = { loi: String(e).slice(0, 80) }; }
   try { if (!localStorage.getItem(PHIEN)) { var ck = document.cookie.match(/(?:^|; )ttgp_p=([^;]*)/); if (ck) tuDuPhong(JSON.parse(decodeURIComponent(ck[1]))); } } catch (e) {}
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (x) { if (!x) navigator.storage.persist(); }); } catch (e) {}
   /* nhận diện thiết bị (giới hạn số thiết bị mỗi tài khoản): mã riêng lưu lâu dài + đặc điểm máy (cùng 1 điện thoại thì Chrome, Safari, Zalo vẫn tính là 1 máy) */
@@ -58,7 +65,8 @@
       return p;
     },
     dangNhap: function (ma, mk) {
-      return api({ action: 'login', ma: ma, mk: mk }).then(function (r) {
+      var cd = CD0; try { cd.idb = TK._idb; } catch (e) {}
+      return api({ action: 'login', ma: ma, mk: mk, cd: cd }).then(function (r) {
         if (r.ok) {
           set(PHIEN, { ma: r.ma, ten: r.ten, lop: r.lop, khoa: r.khoa || [], tienDo: r.tienDo || {}, soNgay: +r.soNgay || 0, ngay: r.ngay || [], token: r.token, hetHan: r.hetHan || '', tt: r.thanhTich || null });
           if (r.onTap !== undefined) window.TK.tronOn(r.onTap);
@@ -89,7 +97,7 @@
       if (get(PHIEN)) return Promise.resolve(false);
       return new Promise(function (ok) {
         var xong = false, t = setTimeout(function () { if (!xong) { xong = true; ok(false); } }, 1500);
-        idb(function (st) { var r = st.get('phien'); r.onsuccess = function () { if (xong) return; xong = true; clearTimeout(t); ok(!get(PHIEN) && tuDuPhong(r.result)); }; r.onerror = function () { if (!xong) { xong = true; ok(false); } }; }, function () { if (!xong) { xong = true; ok(false); } });
+        idb(function (st) { var r = st.get('phien'); r.onsuccess = function () { try { TK._idb = r.result ? 1 : 0; } catch (e) {} if (xong) return; xong = true; clearTimeout(t); ok(!get(PHIEN) && tuDuPhong(r.result)); }; r.onerror = function () { if (!xong) { xong = true; ok(false); } }; }, function () { if (!xong) { xong = true; ok(false); } });
       });
     },
     /* lấy tiến độ mới nhất từ trang tính của cô (học trên máy khác cũng được cập nhật) */
