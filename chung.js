@@ -305,6 +305,32 @@
           return ds.slice();
         } catch (e) { return goc(n); }
       };
+      if (typeof window.khopTu === 'function') {   // vòng 5 luyện nói: câu dài chấm dễ hơn (máy nghe sai 1–2 chữ vẫn tính đúng)
+        var gocK = window.khopTu;
+        var soNam = function (a) {   // 1987年 -> 一九八七年; 9:30 -> 九点三十; còn lại để hàm cũ đổi số
+          var D = '零一二三四五六七八九';
+          a = String(a || '').replace(/(\d{4})(?=\s*年)/g, function (m) { return m.split('').map(function (c) { return D[+c]; }).join(''); });
+          a = a.replace(/(\d{1,2})[:：](\d{2})/g, function (m, h, p) { return h + '点' + (+p === 30 ? '半' : +p ? p + '分' : ''); });
+          return typeof soSangChu === 'function' ? soSangChu(a) : a;
+        };
+        var giong = function (x, y, am) { try { return typeof cungAm === 'function' ? cungAm(x, y, am) : x === y; } catch (e) { return x === y; } };
+        var khopCau = function (alts) {
+          var w = W[order[q]], sach = function (z) { return String(z || '').replace(/[\s\p{P}\p{S}A-Za-z0-9]/gu, ''); };
+          var t = sach(w.chu); if (t.length < 4) return false;
+          var ams = null; try { ams = tachAm(w.phienAm, t.length); } catch (e) {}
+          var can = t.length >= 8 ? 0.75 : 0.8;
+          return alts.some(function (a) {
+            var h = sach(soNam(a)); if (!h || h.length > t.length * 2 + 4) return false;
+            var n = h.length, m = t.length, P = new Array(m + 1).fill(0), C;
+            for (var i = 1; i <= n; i++) { C = [0]; for (var j = 1; j <= m; j++) C[j] = giong(h[i - 1], t[j - 1], ams && ams[j - 1]) ? P[j - 1] + 1 : Math.max(P[j], C[j - 1]); P = C; }
+            return P[m] / m >= can;
+          });
+        };
+        window.khopTu = function (alts) {
+          if (gocK(alts)) return true;
+          try { return khopCau((alts || []).concat((alts || []).map(soNam))); } catch (e) { return false; }
+        };
+      }
       if (typeof window.start === 'function') {   // vòng 5 luôn lấy câu / từ 2 âm tiết, kể cả khi chọn "Ôn tập cả bài"; vẫn tính điểm như thường
         var gocS = window.start;
         window.start = function (m, subset) {
