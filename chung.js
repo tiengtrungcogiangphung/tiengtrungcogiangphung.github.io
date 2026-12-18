@@ -233,7 +233,10 @@
       for (var i = 0; i < ds.length; i++) if (!self.hoanThanh(ds[i].id)) return ds[i];
       return ds.length ? ds[ds.length - 1] : null;
     },
-    moKhoa: function (g) { var t = this.baiTruoc(g); return !t || this.hoanThanh(t.id); },
+    moKhoa: function (g) {   // bài em đã làm qua (dù cô đổi thứ tự bài) thì luôn mở
+      if (g && g.id && (this.hoanThanh(g.id) || this.soVongQua(g.id) > 0)) return true;
+      var t = this.baiTruoc(g); return !t || this.hoanThanh(t.id);
+    },
     khoaTienDo: function () { var p = get(PHIEN); return 'ttgp-tien-do' + (p ? '-' + String(p.ma).toLowerCase() : ''); },
     choGui: function () { return (get(CHO) || []).length; },
     /* trả về: 'ok' | 'mang' (chưa gửi được, sẽ gửi lại) | 'phien' (cần đăng nhập lại) | 'khong' (chế độ thử) */
