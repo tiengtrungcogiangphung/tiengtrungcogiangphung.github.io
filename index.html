@@ -259,8 +259,8 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b1a2a22}
         <h3>Đăng nhập để vào học</h3>
         <p class="small">Đăng nhập bằng Gmail em đã đăng ký với cô Giang Phùng. Quên mật khẩu thì em nhắn cô nhé.</p>
         <form id="lform" novalidate>
-          <label>Gmail<input id="lgMa" type="email" inputmode="email" placeholder="tenem@gmail.com" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-          <label>Mật khẩu<input id="lgMk" type="password" autocomplete="current-password" required></label>
+          <label>Gmail<input id="lgMa" name="email" type="email" inputmode="email" placeholder="tenem@gmail.com" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+          <label>Mật khẩu<input id="lgMk" name="password" type="password" autocomplete="current-password" required></label>
           <label class="lnho-cb"><input id="lgNho" type="checkbox" checked> Ghi nhớ mật khẩu, lần sau tự đăng nhập</label>
           <button class="btn b-red" id="lbtn" type="submit">Đăng nhập</button>
           <div id="lmsg" class="lmsg" aria-live="polite"></div>
@@ -664,10 +664,11 @@ function tuDongNho(){
 }
 /* mở trong Zalo / Facebook: yêu cầu mở bằng Chrome hoặc Safari (ở trong đó máy không nhớ đăng nhập) */
 (function(){
-  const UA=navigator.userAgent;if(!/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\//i.test(UA))return;
+  const UA=navigator.userAgent,zl=/[?&](zarsrc=|utm_source=zalo)/i.test(location.search);   // iPhone: Zalo mở link bằng Safari thu nhỏ (không có chữ Zalo), chỉ nhận ra qua ?zarsrc=
+  if(!zl&&!/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|GSA\//i.test(UA))return;
   $('lapp').hidden=false;
   const and=/Android/i.test(UA),ios=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&'ontouchend' in document);
-  const dn=(location.hash.match(/^#dn=([^&]+)/)||[])[1],qs=dn?'?dn='+dn:location.search;   // giữ link đăng nhập nhanh khi chuyển sang Chrome/Safari
+  const sdn=new URLSearchParams(location.search).get('dn'),dn=(location.hash.match(/^#dn=([^&]+)/)||[])[1]||(sdn?encodeURIComponent(sdn).replace(/%7E/gi,'~'):''),qs=dn?'?dn='+dn:'';   // giữ link đăng nhập nhanh, bỏ phần đuôi của Zalo
   const url=location.origin+location.pathname+qs;
   const link=and?'intent://'+location.host+location.pathname+qs+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end'
     :ios?'x-safari-'+url:url;
@@ -678,7 +679,7 @@ function tuDongNho(){
     <a class="btn b-red" id="mtdMo" href="${esc(link)}">Mở bằng ${tb}</a>
     <button class="btn" type="button" id="mtdChep">📋 Sao chép link</button>
     <p class="small" id="mtdTb"></p>
-    <p class="small">Nếu nút trên không mở được: bấm <b>⋯</b> ở góc trên màn hình, chọn <b>“Mở bằng trình duyệt”</b>${ios?' (hoặc “Mở trong Safari”)':''}.</p>
+    <p class="small">Nếu nút trên không mở được: ${ios?'bấm biểu tượng <b>la bàn Safari</b> ở góc dưới bên phải màn hình, hoặc bấm <b>⋯</b> rồi chọn <b>“Mở trong Safari”</b>':'bấm <b>⋯</b> ở góc trên màn hình, chọn <b>“Mở bằng trình duyệt”</b>'}.</p>
     <button class="mtd-o" type="button" id="mtdO">Vẫn học trong Zalo</button></div>`;
   document.body.appendChild(o);
   $('mtdChep').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('mtdTb').textContent='✅ Đã sao chép. Em mở '+tb+', dán link vào ô địa chỉ rồi bấm Đi.'}catch(e){$('mtdTb').textContent='Link: '+url}};
