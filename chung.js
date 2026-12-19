@@ -57,6 +57,18 @@
     return fetch(C.mayChu, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
       .then(function (r) { return r.json(); });
   }
+  /* cô đã xóa kết quả của em (trên trang tính): xóa luôn tiến độ lưu trên máy này để học lại từ đầu */
+  function apDungXoa(ma, xl) {
+    if (!ma || !xl) return; ma = String(ma).trim().toLowerCase();
+    var K = 'ttgp-xoa-' + ma; try { if (localStorage.getItem(K) === String(xl)) return; } catch (e) { return; }
+    try {
+      var bo = [], i, k;
+      for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (/^ttgp-(tien-do|on|vong-|tu-|huy2|kc)/.test(k) && k.slice(-ma.length - 1) === '-' + ma) bo.push(k); }
+      bo.forEach(function (k) { localStorage.removeItem(k); });
+      set(CHO, (get(CHO) || []).filter(function (it) { return String(it.ma).toLowerCase() !== ma; }));
+      localStorage.setItem(K, String(xl));
+    } catch (e) {}
+  }
   window.TK = {
     canDangNhap: function () { return !!C.mayChu; },
     phien: function () {
@@ -68,6 +80,7 @@
       var cd = CD0; try { cd.idb = TK._idb; } catch (e) {}
       return api({ action: 'login', ma: ma, mk: mk, cd: cd }).then(function (r) {
         if (r.ok) {
+          apDungXoa(r.ma, r.xoaLuc);
           set(PHIEN, { ma: r.ma, ten: r.ten, lop: r.lop, khoa: r.khoa || [], tienDo: r.tienDo || {}, soNgay: +r.soNgay || 0, ngay: r.ngay || [], token: r.token, hetHan: r.hetHan || '', tt: r.thanhTich || null });
           if (r.onTap !== undefined) window.TK.tronOn(r.onTap);
           // điểm chưa gửi được của chính em này: gắn phiên mới để gửi lại
@@ -80,6 +93,7 @@
     dangNhapLink: function (ma, token) {
       return api({ action: 'sync', ma: ma, token: token }).then(function (r) {
         if (r.ok) {
+          apDungXoa(ma, r.xoaLuc);
           set(PHIEN, { ma: String(ma).trim().toLowerCase(), ten: r.ten, lop: '', khoa: r.khoa || [], tienDo: r.tienDo || {}, soNgay: +r.soNgay || 0, ngay: r.ngay || [], token: token, hetHan: r.hetHan || '', tt: r.thanhTich || null });
           if (r.onTap !== undefined) window.TK.tronOn(r.onTap);
           set(CHO, (get(CHO) || []).map(function (it) { if (String(it.ma).toLowerCase() === String(ma).toLowerCase()) it.token = token; return it; }));
@@ -107,6 +121,7 @@
       return api({ action: 'sync', ma: p.ma, token: p.token }).then(function (r) {
         if (r.ok) {
           var q = get(PHIEN); if (!q) return 'bo-qua';
+          apDungXoa(q.ma, r.xoaLuc);
           q.tienDo = r.tienDo || {}; q.soNgay = +r.soNgay || 0; q.khoa = r.khoa || q.khoa; q.hetHan = r.hetHan || ''; if (r.ten) q.ten = r.ten;
           if (r.ngay) q.ngay = r.ngay;
           if (r.thanhTich) q.tt = r.thanhTich;
